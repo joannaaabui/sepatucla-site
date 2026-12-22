@@ -1,0 +1,33 @@
+---
+// Alumni: its own route and nav tab (Joanna, 2026-12-22). The copy here is the one approved line
+// that lived on the People page; the Creative direction chat owes the page its lede and the
+// company roster waits on data (docs/foundations-explorations.md, follow-up 7).
+import Base from "../layouts/Base.astro";
+import Hero from "../sections/Hero.astro";
+import CTA from "../sections/CTA.astro";
+import { APPLY } from "../data/site";
+---
+
+<Base
+  title="Alumni"
+  description="Where the alumni of Sigma Eta Pi at UCLA go and what they have started."
+>
+  <Hero title="Alumni">
+    {/* TODO copy: docs/website-copy.md has no alumni section yet. */}
+    Members go on to found companies and work at places like Microsoft, Bain, Palantir and OpenAI.
+    <dl slot="actions" aria-label="Alumni at a glance" class="flex flex-wrap gap-10">
+      <div class="flex flex-col-reverse">
+        <dt class="text-[0.9375rem] text-muted">Alumni destinations</dt>
+        <dd class="text-title font-medium">30+ companies</dd>
+      </div>
+    </dl>
+  </Hero>
+
+  <CTA
+    id="cta-title"
+    title="Want to meet them?"
+    body="Recruitment happens every fall. Come to an info night or apply directly."
+    primary={APPLY}
+    secondary={{ href: "/recruitment", label: "See the schedule" }}
+  />
+</Base>

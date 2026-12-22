@@ -1,0 +1,11 @@
+Clash Display (Medium 500, Bold 700) and Switzer (Medium 500, Semibold 600)
+Indian Type Foundry, distributed free through Fontshare (https://www.fontshare.com).
+
+Licence: ITF Free Font License (FFL), version 2.0, 17 Aug 2026.
+Full text: https://www.fontshare.com/licenses/itf-ffl
+
+The files in this folder are the official woff2 builds served by the Fontshare API, unmodified:
+the licence permits self-hosting "on your own servers or infrastructure for use on your own
+websites ... including through standard webfont technologies such as CSS @font-face", and
+forbids subsetting, format conversion or any other modification. Credit is optional.
+Used by the START YOUR FIRE campaign only (src/campaigns/start-your-fire/theme.css).

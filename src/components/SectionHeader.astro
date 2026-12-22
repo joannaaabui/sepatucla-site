@@ -1,15 +1,18 @@
 ---
-// Heading + one-line subtitle used at the top of every page section.
+// Heading + one-line lede at the top of a page section. The heading sits at the display step so a
+// section opens with the same confidence as the hero (site directions, round 2: "large").
+import Heading from "./Heading.astro";
 interface Props {
   id: string;
   title: string;
   subtitle?: string;
+  size?: "display" | "title";
 }
-const { id, title, subtitle } = Astro.props;
+const { id, title, subtitle, size = "display" } = Astro.props;
 ---
 
-<header class="mb-6">
-  <h2 id={id} class="text-3xl font-bold leading-tight">{title}</h2>
-  {subtitle && <p class="mt-1 text-muted">{subtitle}</p>}
+<header class="mb-10 max-w-[20ch]">
+  <Heading level={2} size={size} id={id}>{title}</Heading>
+  {subtitle && <p class="mt-5 max-w-lede text-lg text-muted">{subtitle}</p>}
   <slot />
 </header>

@@ -1,0 +1,49 @@
+---
+// Things members have made: ventures, events, films, collections. Evidence, not logos.
+// layout: rows (a numbered ruled list with a thumbnail; the homepage, site directions round 2) |
+// grid (portrait media, 2 or 4 across). The slot after the list is for a link to everything.
+import type { Project } from "../data/types";
+import SectionHeader from "../components/SectionHeader.astro";
+import Media from "../components/Media.astro";
+import Link from "../components/Link.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  projects: Project[];
+  layout?: "rows" | "grid";
+  columns?: 2 | 4;
+}
+const { id, title, subtitle, projects, layout = "rows", columns = 4 } = Astro.props;
+const cols = { 2: "grid-cols-1 sm:grid-cols-2", 4: "grid-cols-2 lg:grid-cols-4" };
+const number = (i: number) => `(${String(i + 1).padStart(3, "0")})`;
+---
+
+<section aria-labelledby={id} class="mx-auto max-w-site px-4 py-[var(--spacing-section)]">
+  <SectionHeader id={id} title={title} subtitle={subtitle} />
+  {layout === "rows" ? (
+    <ol class="divide-y divide-line border-y border-line">
+      {projects.map((p, i) => (
+        <li class="grid grid-cols-[3.5rem_1fr] items-center gap-x-6 gap-y-2 py-6 md:grid-cols-[4rem_10rem_1fr_1fr]">
+          <p class="text-[0.9375rem] text-muted tabular-nums">{number(i)}</p>
+          <Media ratio="landscape" src={p.image} alt={p.image ? p.title : ""} placeholder={p.imageNote ?? p.title} class="col-start-2 max-w-48 md:col-start-auto" />
+          <h3 class="col-start-2 text-statement font-medium md:col-start-auto">{p.href ? <Link href={p.href}>{p.title}</Link> : p.title}</h3>
+          <p class="col-start-2 text-[0.9375rem] text-muted md:col-start-auto">{p.byline}<br />{p.outcome}</p>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <ul class:list={["grid gap-4 md:gap-6", cols[columns]]}>
+      {projects.map((p) => (
+        <li>
+          <Media ratio="portrait" src={p.image} alt={p.image ? p.title : ""} placeholder={p.imageNote ?? p.title} />
+          <h3 class="mt-3 font-medium leading-snug">{p.href ? <Link href={p.href}>{p.title}</Link> : p.title}</h3>
+          <p class="mt-0.5 text-sm text-muted">{p.byline}</p>
+          <p class="mt-1 text-sm">{p.outcome}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+  {Astro.slots.has("default") && <div class="mt-8"><slot /></div>}
+</section>

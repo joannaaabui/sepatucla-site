@@ -1,0 +1,35 @@
+---
+// A strip of member cards, six across: the homepage's "Who's in the room" (site directions, round 2).
+// limit caps the count; heading: the size of the title (display for a section of its own, statement
+// when it sits under another section's statement).
+import type { Member } from "../data/members";
+import Heading from "../components/Heading.astro";
+import MemberCard from "../components/MemberCard.vue";
+import Button from "../components/Button.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  members: Member[];
+  limit?: number;
+  moreHref?: string;
+  moreLabel?: string;
+  size?: "display" | "statement";
+  /** false when the strip sits inside another section (no outer padding, no container). */
+  standalone?: boolean;
+}
+const { id, title, subtitle, members, limit, moreHref, moreLabel = "See everyone", size = "display", standalone = true } = Astro.props;
+const shown = limit ? members.slice(0, limit) : members;
+---
+
+<section aria-labelledby={id} class:list={[standalone && "mx-auto max-w-site px-4 py-[var(--spacing-section)]"]}>
+  <header class:list={[size === "display" ? "mb-10" : "mb-6"]}>
+    <Heading level={size === "display" ? 2 : 3} size={size} id={id}>{title}</Heading>
+    {subtitle && <p class="mt-5 max-w-lede text-lg text-muted">{subtitle}</p>}
+  </header>
+  <ul class="grid grid-cols-3 gap-x-4 gap-y-6 md:grid-cols-6">
+    {shown.map((m) => <MemberCard member={m} />)}
+  </ul>
+  {moreHref && <p class="mt-8"><Button href={moreHref} variant="secondary">{moreLabel}</Button></p>}
+</section>

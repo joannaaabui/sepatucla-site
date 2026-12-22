@@ -1,0 +1,42 @@
+---
+// Index of the chapter-foundation directions, by round. Internal; not linked from the site nav.
+import "../../styles/global.css";
+import { DIRECTIONS, ROUNDS } from "../../explorations/foundations/shared";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Foundations – Sigma Eta Pi at UCLA</title>
+  </head>
+  <body class="bg-surface text-ink">
+    <main class="mx-auto max-w-site px-4 py-16">
+      <h1 class="text-3xl font-bold leading-tight">Chapter foundations</h1>
+      <p class="mt-3 max-w-prose text-muted">
+        Each direction is a full page built from the same approved copy and real member data, with its own colour roles,
+        type scale, spacing and navigation. The rationale and the research behind them are in
+        <code>docs/foundations-explorations.md</code>.
+      </p>
+      {ROUNDS.map((r) => (
+        <section class="mt-14" aria-labelledby={`round-${r.n}`}>
+          <h2 id={`round-${r.n}`} class="text-xl font-semibold">{r.title}</h2>
+          <p class="mt-2 max-w-prose text-muted">{r.note}</p>
+          <ol class="mt-6 divide-y divide-line border-y border-line">
+            {DIRECTIONS.filter((d) => d.round === r.n).map((d) => (
+              <li class="grid gap-3 py-6 md:grid-cols-[3rem_14rem_1fr]">
+                <span class="text-muted tabular-nums">{String(d.n).padStart(2, "0")}</span>
+                <a href={`/foundations/${d.slug}`} class="font-semibold">{d.name}</a>
+                <div class="max-w-prose">
+                  <p>{d.premise}</p>
+                  <p class="mt-2 text-sm text-muted">{d.face} · from {d.from}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>

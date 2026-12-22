@@ -1,0 +1,57 @@
+---
+// Direction 2 — "Scattered" (dwell.au): warm footage fills the frame; the three words of the headline
+// sit in three places across it, the way Dwell scatters "a new / way / home"; a small inset window in
+// the middle holds a second piece of footage (a face, mid-conversation); the descriptor and the action
+// are together at the bottom right. Serif swapped for General Sans.
+import { COPY, photo } from "./copy";
+import Button from "../../../../components/Button.astro";
+import Reel from "./Reel.astro";
+import Grain from "./Grain.astro";
+---
+
+<section
+  aria-labelledby="sc-h"
+  class="sc @container relative h-full w-full overflow-hidden bg-[var(--fire-burgundy)] font-['General_Sans'] text-[var(--fire-cream)]"
+>
+  <Reel poster={photo("dwell-field", 1600, 1000)} mediaClass="sc-warm" toggleClass="bottom-5 left-5" />
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[var(--fire-black)]/35"></div>
+  <Grain opacity={0.1} />
+
+  <h1 id="sc-h" class="sc-words pointer-events-none absolute inset-0 z-20 text-[84px] font-semibold leading-none tracking-[-0.03em] @5xl:text-[170px]">
+    <span class="sc-word absolute left-5 top-[9%] @5xl:left-12 @5xl:top-[7%]" style="--i:0">START</span>
+    <span class="sc-word absolute right-5 top-[36%] @5xl:right-16 @5xl:top-[33%]" style="--i:1">YOUR</span>
+    <span class="sc-word absolute left-[14%] top-[58%] @5xl:left-[30%] @5xl:top-[61%]" style="--i:2">FIRE.</span>
+  </h1>
+
+  <!-- the inset: a second piece of footage, a person -->
+  <figure class="sc-inset absolute left-1/2 top-[27%] z-10 aspect-[16/10] w-[62%] overflow-hidden bg-[var(--fire-black)] @5xl:left-[44%] @5xl:top-[28%] @5xl:w-[560px]">
+    <img src={photo("dwell-inset", 900, 560)} alt="" class="sc-warm h-full w-full object-cover" />
+  </figure>
+
+  <div class="sc-copy absolute inset-x-5 bottom-14 z-10 flex flex-col gap-4 @5xl:inset-x-auto @5xl:bottom-10 @5xl:right-12 @5xl:w-[400px]">
+    <p class="text-[17px] font-medium leading-snug @5xl:text-[22px]">{COPY.descriptor}</p>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <Button href={COPY.primary.href} size="lg" class="px-7 text-lg font-semibold">{COPY.primary.label}</Button>
+      <a href={COPY.secondary.href} class="text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-amber)]">{COPY.secondary.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @property --sc-intro { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .sc { animation: sc-intro 2s cubic-bezier(0.3, 0, 0, 1) both; }
+  @keyframes sc-intro { from { --sc-intro: 0; } to { --sc-intro: 1; } }
+  .sc-word {
+    --d: clamp(0, (var(--sc-intro) - 0.15 - var(--i) * 0.14) / 0.4, 1);
+    opacity: var(--d);
+    transform: translateY(calc(24px * (1 - var(--d))));
+  }
+  .sc-inset {
+    --d: clamp(0, (var(--sc-intro) - 0.5) / 0.4, 1);
+    opacity: var(--d);
+    transform: translate(-50%, 0) scale(calc(0.96 + 0.04 * var(--d)));
+  }
+  .sc-copy { opacity: clamp(0, (var(--sc-intro) - 0.7) / 0.3, 1); }
+  /* warm the stand-in toward the flyer palette; the real footage is graded, not filtered */
+  :global(.sc-warm) { filter: sepia(0.55) saturate(1.4) contrast(1.05) brightness(0.9); }
+</style>

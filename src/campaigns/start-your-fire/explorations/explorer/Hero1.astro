@@ -1,0 +1,117 @@
+---
+// The curious explorer — exploration 1: "Light anything."
+// Daylight (cream) hero led by a question, not a qualification. The first thing the visitor can do is
+// light a sticker for something they are even slightly into — a zero-stakes first step, no JS needed.
+// Renders inside a 1440×900 frame (see ExplorationFrame.astro).
+import { CAMPAIGN } from "../../content";
+import Button from "../../../../components/Button.astro";
+
+const supporting = CAMPAIGN.supporting[1]; // "Find people who make your world bigger."
+
+// Sample interests for the sticker board. Campaign copy only — not attributed to any member.
+const stickers = [
+  { label: "film photography", tilt: -5 },
+  { label: "a newsletter", tilt: 3 },
+  { label: "bouldering", tilt: -2 },
+  { label: "house music", tilt: 4 },
+  { label: "a food pop-up", tilt: -4 },
+  { label: "vintage resale", tilt: 2 },
+  { label: "sketch comedy", tilt: -3 },
+  { label: "3D printing", tilt: 5 },
+  { label: "a podcast", tilt: -1 },
+  { label: "trail running", tilt: 3 },
+  { label: "ceramics", tilt: -6 },
+  { label: "chess", tilt: 2 },
+  { label: "a zine", tilt: -3 },
+  { label: "sneaker design", tilt: 4 },
+  { label: "street interviews", tilt: -2 },
+  { label: "fermenting things", tilt: 3 },
+  { label: "none of these yet", tilt: -4 },
+];
+---
+
+<section
+  aria-labelledby="x1-headline"
+  class="relative h-full w-full overflow-hidden bg-[var(--fire-cream)] text-[var(--fire-black)]"
+>
+  <!-- light leak + grain -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-44 -top-64 h-[820px] w-[820px] rounded-full bg-[radial-gradient(closest-side,var(--fire-amber),transparent_72%)] opacity-80"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -bottom-72 -left-40 h-[620px] w-[620px] rounded-full bg-[radial-gradient(closest-side,var(--fire-orange),transparent_72%)] opacity-40"
+  ></div>
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07] mix-blend-multiply">
+    <filter id="x1-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /></filter>
+    <rect width="100%" height="100%" filter="url(#x1-grain)"></rect>
+  </svg>
+
+  <!-- top bar -->
+  <header class="absolute inset-x-0 top-0 flex items-center justify-between px-16 pt-9 font-['Barlow_Condensed'] text-[17px] font-semibold uppercase tracking-[0.18em]">
+    <p>{CAMPAIGN.org} · Fall rush</p>
+    <p>Events {CAMPAIGN.dates.eventsRange} · Apps due {CAMPAIGN.dates.applicationsDue}</p>
+  </header>
+
+  <div class="absolute inset-x-16 top-[132px] grid grid-cols-[560px_1fr] gap-20">
+    <!-- words -->
+    <div>
+      <p class="font-['Barlow_Condensed'] text-[32px] font-bold italic leading-none text-[var(--fire-burgundy)]">
+        Not sure what your thing is yet? Good.
+      </p>
+      <h1 id="x1-headline" class="mt-4 font-display text-[152px] leading-[0.86] tracking-[-0.01em]">
+        {CAMPAIGN.headline}
+      </h1>
+      <p class="mt-6 font-['Barlow_Condensed'] whitespace-nowrap text-[34px] font-semibold leading-none">{CAMPAIGN.descriptor}</p>
+      <p class="mt-3 max-w-[460px] font-['Barlow_Condensed'] text-[22px] leading-snug text-[var(--fire-burgundy)]">{supporting}</p>
+      <div class="mt-8 flex items-center gap-6">
+        <Button href={CAMPAIGN.cta.href} size="lg" class="px-8 font-['Barlow_Condensed'] text-[24px] uppercase tracking-wide">
+          {CAMPAIGN.cta.label}
+        </Button>
+        <a
+          href={CAMPAIGN.secondaryCta.href}
+          class="font-['Barlow_Condensed'] text-[20px] font-medium uppercase tracking-wide text-[var(--fire-black)] no-underline after:ml-1 after:inline-block after:content-['→'] after:transition-transform after:duration-fast after:ease-standard hover:after:translate-x-0.5"
+        >
+          {CAMPAIGN.secondaryCta.label}
+        </a>
+      </div>
+    </div>
+
+    <!-- sticker board: CSS-only. Each sticker is a real checkbox; lighting one reveals the line below. -->
+    <fieldset class="relative mt-2 border-0 p-0 [&:has(:checked)_.x1-reveal]:opacity-100">
+      <legend class="font-['Barlow_Condensed'] text-[22px] font-bold uppercase tracking-[0.12em]">
+        Light anything you're even a little into
+      </legend>
+      <div class="mt-6 flex flex-wrap gap-x-3 gap-y-5">
+        {stickers.map((s) => (
+          <label class="group relative cursor-pointer select-none" style={`--tilt:${s.tilt}deg`}>
+            <input type="checkbox" name="x1-interest" value={s.label} class="peer sr-only" />
+            <span
+              class:list={[
+                "inline-block rotate-[var(--tilt)] rounded-full border-2 border-[var(--fire-black)] bg-[var(--fire-cream)] px-5 py-2",
+                "font-['Barlow_Condensed'] text-[22px] font-bold uppercase tracking-wide",
+                "shadow-[3px_3px_0_var(--fire-black)] transition-all duration-base ease-emphasized",
+                "hover:rotate-0 hover:-translate-y-0.5",
+                "peer-checked:rotate-0 peer-checked:scale-105 peer-checked:border-[var(--fire-vermilion)] peer-checked:bg-[linear-gradient(135deg,var(--fire-amber),var(--fire-orange))] peer-checked:text-[var(--fire-black)] peer-checked:shadow-[0_0_34px_var(--fire-orange)]",
+                "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--fire-vermilion)]",
+              ]}
+            >{s.label}</span>
+          </label>
+        ))}
+      </div>
+      <p
+        aria-live="polite"
+        class="mt-7 max-w-[520px] font-['Barlow_Condensed'] text-[26px] font-semibold italic leading-tight text-[var(--fire-vermilion)] x1-reveal opacity-0 transition-opacity duration-slow ease-standard"
+      >
+        That's a start. Bring it to rush — someone there will want to hear about it.
+      </p>
+    </fieldset>
+  </div>
+
+  <!-- bottom: small, direct, no fine print -->
+  <footer class="absolute inset-x-16 bottom-9 flex items-end justify-between border-t-2 border-[var(--fire-black)] pt-4 font-['Barlow_Condensed'] text-[17px] font-semibold uppercase tracking-[0.14em]">
+    <p>No pitch. No résumé. Just show up curious.</p>
+    <p class="text-[var(--fire-burgundy)]">{CAMPAIGN.positioning}</p>
+  </footer>
+</section>

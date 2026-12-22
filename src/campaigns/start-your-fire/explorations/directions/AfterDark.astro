@@ -1,0 +1,71 @@
+---
+// Direction 1 — "After dark": a rebuild of afterdarktour.nike.com/en for SEP. Black field, one colour of
+// type (vermilion), a giant left-aligned stack in which the four rush events step in under the headline
+// the way the tour cities do, dates as the small superscripts, and the warm orb rising from below. The
+// entrance is one sequence: lines rise in order, then the orb.
+import { COPY } from "./copy";
+import Button from "../../../../components/Button.astro";
+import Grain from "./Grain.astro";
+const [a, b] = ["START YOUR", "FIRE."];
+---
+
+<section
+  aria-labelledby="ad-h"
+  class="ad @container relative h-full w-full overflow-hidden bg-[var(--fire-black)] font-['General_Sans'] text-[var(--fire-vermilion)]"
+  style="--accent: var(--fire-cream); --accent-ink: var(--fire-black);"
+>
+  <!-- the orb: the one gradient, taken from the reference -->
+  <div
+    aria-hidden="true"
+    class="ad-orb pointer-events-none absolute left-[72%] top-[-22%] aspect-square w-[130%] rounded-full @5xl:left-[95%] @5xl:top-[-42%] @5xl:w-[920px]"
+    style="background: radial-gradient(circle at 50% 50%, var(--fire-orange) 0%, var(--fire-vermilion) 30%, var(--fire-burgundy) 52%, rgba(111,23,39,0) 70%);"
+  ></div>
+  <Grain opacity={0.16} />
+
+  <div class="relative z-10 flex h-full flex-col justify-end px-5 pb-6 pt-16 @5xl:px-12 @5xl:pb-10">
+    <h1 id="ad-h" class="text-[64px] font-bold uppercase leading-[0.88] tracking-[-0.03em] @5xl:text-[152px]">
+      <span class="ad-line block" style="--i:0">{a}</span>
+      <span class="ad-line block" style="--i:1">{b}</span>
+    </h1>
+    <p class="ad-line mt-3 text-[16px] font-medium leading-snug text-[var(--fire-cream)] @5xl:mt-4 @5xl:text-[24px]" style="--i:2">
+      {COPY.descriptor}
+    </p>
+
+    <ul class="mt-4 pl-[10%] @5xl:mt-6 @5xl:pl-[9%]" aria-label="Rush week">
+      {COPY.events.map((e, i) => (
+        <li class="ad-line" style={`--i:${3 + i}`}>
+          <a
+            href="#rush"
+            class="inline-flex items-start gap-1 text-[34px] font-bold uppercase leading-[0.9] tracking-[-0.02em] transition-colors duration-fast ease-standard hover:text-[var(--fire-cream)] @5xl:text-[84px]"
+          >
+            {e.title}
+            <span class="mt-[2px] text-[13px] font-semibold tracking-normal @5xl:mt-1 @5xl:text-[24px]">{e.date}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="ad-line mt-7 flex flex-col items-start gap-3 @5xl:mt-10 @5xl:flex-row @5xl:items-center @5xl:gap-8" style="--i:7">
+      <Button href={COPY.primary.href} size="lg" class="px-8 text-lg font-semibold @5xl:text-xl">{COPY.primary.label}</Button>
+      <a href={COPY.secondary.href} class="text-base font-semibold text-[var(--fire-cream)] transition-colors duration-fast ease-standard hover:text-[var(--fire-amber)] @5xl:text-lg">
+        {COPY.secondary.label}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @property --ad-intro { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .ad { animation: ad-intro 2.2s cubic-bezier(0.3, 0, 0, 1) both; }
+  @keyframes ad-intro { from { --ad-intro: 0; } to { --ad-intro: 1; } }
+  .ad-line {
+    --d: clamp(0, (var(--ad-intro) - var(--i) * 0.07) / 0.45, 1);
+    opacity: var(--d);
+    transform: translateY(calc(40px * (1 - var(--d))));
+  }
+  .ad-orb {
+    --d: clamp(0, (var(--ad-intro) - 0.35) / 0.65, 1);
+    opacity: var(--d);
+    transform: translate(-50%, calc(-20% * (1 - var(--d))));
+  }
+</style>

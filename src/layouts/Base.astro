@@ -1,26 +1,39 @@
 ---
-// Shared page shell: <head>, site header, site footer.
-// Every page uses this so nav and footer are defined once.
+// Shared page shell: <head>, nav, the page sheet, footer.
+// The page is a sheet (site directions, scroll, 2026-12-22): an opaque surface that slides over a Curtain
+// opener (the `curtain` slot, rounded top corners) and lifts off the footer at the end (rounded bottom
+// corners; the footer is pinned beneath it). `nav` picks the header variant: "overlay" floats it over the
+// opener. `theme` sets data-theme on <html> for a page that is entirely on a campaign theme; the matching
+// CSS lives in src/campaigns/<slug>/theme.css and must be imported by the page that uses it.
 import "../styles/global.css";
+import type { Action } from "../data/types";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
 
 interface Props {
   title: string;
   description?: string;
+  theme?: string;
+  /** Optional action kept in the header. */
+  navCta?: Action;
+  /** "overlay" for a page that opens with a Curtain; default "sticky". */
+  nav?: "sticky" | "overlay";
+  /** false for a page that is itself the viewport, such as /building; default true. */
+  footer?: boolean;
 }
 
-const { title, description = "UCLA's co-ed entrepreneurship fraternity." } = Astro.props;
-const path = Astro.url.pathname;
-
-const nav = [
-  { href: "/building", label: "Building" },
-  { href: "/recruitment", label: "Recruitment" },
-  { href: "/people", label: "People" },
-];
-
-const year = new Date().getFullYear();
+const {
+  title,
+  description = "UCLA's co-ed entrepreneurship fraternity.",
+  theme,
+  navCta,
+  nav = "sticky",
+  footer = true,
+} = Astro.props;
+const hasCurtain = Astro.slots.has("curtain");
 ---
 
-<html lang="en">
+<html lang="en" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,37 +41,16 @@ const year = new Date().getFullYear();
     <meta name="generator" content={Astro.generator} />
     <title>{title} – Sigma Eta Pi at UCLA</title>
     <meta name="description" content={description} />
+    <slot name="head" />
   </head>
   <body>
-    <header class="mx-auto flex max-w-site items-center justify-between p-4">
-      <a href="/" class="font-bold tracking-widest no-underline" aria-label="Sigma Eta Pi at UCLA – home">ΣΗΠ</a>
-      <nav aria-label="Site" class="flex gap-6">
-        {nav.map((item) => (
-          <a
-            href={item.href}
-            aria-current={path.startsWith(item.href) ? "page" : undefined}
-            class="no-underline aria-[current]:underline"
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-    </header>
-
-    <main id="main">
-      <slot />
+    <Nav current={Astro.url.pathname} cta={navCta} variant={nav} />
+    <main id="main" class="relative z-10">
+      {hasCurtain && <slot name="curtain" />}
+      <div class:list={["relative z-10 bg-surface", hasCurtain && "rounded-t-xl", footer && "rounded-b-xl"]}>
+        <slot />
+      </div>
     </main>
-
-    <footer class="mx-auto mt-16 max-w-site border-t border-line px-4 py-8 text-sm text-muted">
-      <p>
-        Sigma Eta Pi at UCLA ·
-        <a href="mailto:recruitment@sigmaetapi.com">recruitment@sigmaetapi.com</a>
-      </p>
-      <nav aria-label="Footer" class="mt-2 flex gap-4">
-        <a href="/">Home</a>
-        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-      </nav>
-      <p class="mt-2 text-xs">© {year} Sigma Eta Pi. All rights reserved.</p>
-    </footer>
+    {footer && <Footer />}
   </body>
 </html>

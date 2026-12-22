@@ -1,0 +1,396 @@
+---
+// START YOUR FIRE — hero explorations. Nine fixed-size (1440×900) heroes, three per audience,
+// with rationale and references beside each. Internal, not linked from the nav.
+import Base from "../layouts/Base.astro";
+import Heading from "../components/Heading.astro";
+import Link from "../components/Link.astro";
+import ExplorationFrame from "../campaigns/start-your-fire/explorations/ExplorationFrame.astro";
+import "../campaigns/start-your-fire/theme.css";
+
+import { KINETIC, SHARED_LAYER_NEEDS_KINETIC } from "../campaigns/start-your-fire/explorations/kinetic/meta";
+import KineticIntro from "../campaigns/start-your-fire/explorations/kinetic/Intro.astro";
+import KineticCtaOptions from "../campaigns/start-your-fire/explorations/kinetic/CtaOptions.astro";
+import { NIKE_REBUILD, SHARED_LAYER_NEEDS_NIKE } from "../campaigns/start-your-fire/explorations/nike/meta";
+import NikeHero from "../campaigns/start-your-fire/explorations/nike/Hero.astro";
+import { AXES, SHARED_LAYER_NEEDS_ROUND_FOUR } from "../campaigns/start-your-fire/explorations/round4/meta";
+import R4Hero from "../campaigns/start-your-fire/explorations/round4/Hero.astro";
+import { PUSHED, DECIDED_KEY, HANDOFF, SHARED_LAYER_NEEDS_ROUND_THREE } from "../campaigns/start-your-fire/explorations/round3/meta";
+import AfterDark3 from "../campaigns/start-your-fire/explorations/round3/AfterDark.astro";
+import Scattered3 from "../campaigns/start-your-fire/explorations/round3/Scattered.astro";
+import Converged from "../campaigns/start-your-fire/explorations/round3/Converged.astro";
+const PUSHED_HEROES = { afterdark3: AfterDark3, scattered3: Scattered3, converged: Converged } as const;
+import { DIRECTIONS, MOBBIN_FINDS, SHARED_LAYER_NEEDS_DIRECTIONS } from "../campaigns/start-your-fire/explorations/directions/meta";
+import AfterDark from "../campaigns/start-your-fire/explorations/directions/AfterDark.astro";
+import Scattered from "../campaigns/start-your-fire/explorations/directions/Scattered.astro";
+import Sketch from "../campaigns/start-your-fire/explorations/directions/Sketch.astro";
+import Crowd from "../campaigns/start-your-fire/explorations/directions/Crowd.astro";
+import Collage from "../campaigns/start-your-fire/explorations/directions/Collage.astro";
+import Middle from "../campaigns/start-your-fire/explorations/directions/Middle.astro";
+import MobbinList from "../campaigns/start-your-fire/explorations/directions/MobbinList.astro";
+import MobbinPortrait from "../campaigns/start-your-fire/explorations/directions/MobbinPortrait.astro";
+import MobbinDaylight from "../campaigns/start-your-fire/explorations/directions/MobbinDaylight.astro";
+import Letters from "../campaigns/start-your-fire/explorations/directions/Letters.astro";
+import Countdown from "../campaigns/start-your-fire/explorations/directions/Countdown.astro";
+const DIRECTION_HEROES = { afterdark: AfterDark, scattered: Scattered, sketch: Sketch, crowd: Crowd, collage: Collage, middle: Middle, list: MobbinList, portrait: MobbinPortrait, daylight: MobbinDaylight, letters: Letters, deadline: Countdown } as const;
+const DIRECTION_GROUPS = [
+  { key: "reference", title: "Six directions from your references", lead: "One hero per reference you gave: Nike After Dark, Dwell, the unlinked sketch reference, Nite Riot, Cassette and FOLLOW.ART." },
+  { key: "mobbin", title: "Three directions from the Mobbin search", lead: "Built from the finds listed above, chosen to vary: one verbal, one intimate, one daytime." },
+  { key: "divergence", title: "Two further divergences", lead: "Where the Nike reference's giant type and countdown go if pushed past the reference." },
+] as const;
+import { VIDEO, SHARED_LAYER_NEEDS_VIDEO } from "../campaigns/start-your-fire/explorations/video/meta";
+import VideoHero from "../campaigns/start-your-fire/explorations/video/Hero.astro";
+import { REFINED, SHARED_LAYER_NEEDS, REFINED_EVENT, SHARED_LAYER_NEEDS_EVENT } from "../campaigns/start-your-fire/explorations/refined/meta";
+import RefinedHero from "../campaigns/start-your-fire/explorations/refined/Hero.astro";
+import RefinedEventHero from "../campaigns/start-your-fire/explorations/refined/HeroEvent.astro";
+import { AUDIENCE as builder } from "../campaigns/start-your-fire/explorations/builder/meta";
+import B1 from "../campaigns/start-your-fire/explorations/builder/Hero1.astro";
+import B2 from "../campaigns/start-your-fire/explorations/builder/Hero2.astro";
+import B3 from "../campaigns/start-your-fire/explorations/builder/Hero3.astro";
+import { AUDIENCE as enthusiast } from "../campaigns/start-your-fire/explorations/enthusiast/meta";
+import E1 from "../campaigns/start-your-fire/explorations/enthusiast/Hero1.astro";
+import E2 from "../campaigns/start-your-fire/explorations/enthusiast/Hero2.astro";
+import E3 from "../campaigns/start-your-fire/explorations/enthusiast/Hero3.astro";
+import { AUDIENCE as explorer } from "../campaigns/start-your-fire/explorations/explorer/meta";
+import X1 from "../campaigns/start-your-fire/explorations/explorer/Hero1.astro";
+import X2 from "../campaigns/start-your-fire/explorations/explorer/Hero2.astro";
+import X3 from "../campaigns/start-your-fire/explorations/explorer/Hero3.astro";
+
+const audiences = [
+  { meta: builder, heroes: [B1, B2, B3] },
+  { meta: enthusiast, heroes: [E1, E2, E3] },
+  { meta: explorer, heroes: [X1, X2, X3] },
+];
+---
+
+<Base title="Hero explorations — Start Your Fire" description="Nine hero explorations for the START YOUR FIRE recruitment campaign.">
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Oswald:wght@400;600;700&family=Archivo+Black&display=swap"
+      rel="stylesheet"
+    />
+    <!-- General Sans (campaign display face, decided 2026-12-22) for the refined heroes. The nine earlier explorations keep their faces as the historical comparison. -->
+    <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap" rel="stylesheet" />
+    <!-- Round four type candidates (explorations route only; the chosen pair gets self-hosted). -->
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,700&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=sharpie@400,700,800&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@500,600&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet" />
+  </Fragment>
+
+  <div class="mx-auto max-w-site px-4 pt-12">
+    <Heading level={1} size="display">Hero explorations</Heading>
+    <p class="mt-3 max-w-prose text-muted">
+      Nine heroes at a fixed 1440 × 900, three per prospective-member perspective. Each row shares the campaign
+      theme, copy and palette so only the storytelling, hierarchy, composition and interaction differ.
+    </p>
+    <nav aria-label="Audiences" class="mt-6 flex flex-wrap gap-4 text-sm">
+      <Link href="#kinetic">Kinetic intro</Link>
+      <Link href="#rebuilt">After dark, rebuilt</Link>
+      <Link href="#round-four">Round four</Link>
+      <Link href="#round-three">Round three</Link>
+      <Link href="#directions">Round two</Link>
+      <Link href="#video">The reel</Link>
+      <Link href="#refined">Refined</Link>
+      {audiences.map(({ meta }) => <Link href={`#${meta.key}`}>{meta.name}</Link>)}
+    </nav>
+  </div>
+
+  <section id="kinetic" aria-labelledby="kinetic-title" class="mx-auto max-w-[1600px] px-4 pt-16">
+    <header class="mb-4 max-w-prose">
+      <Heading level={2} size="title" id="kinetic-title">Kinetic intro</Heading>
+      <p class="mt-2 text-muted">
+        An isolated motion prototype from the kinetic-typography brief: the lines come up from the bottom edge over the playing reel in held poses, then the reel lifts last to reveal the orange flyer field. Reload to replay. The third frame is the button, five ways.
+      </p>
+    </header>
+    <ExplorationFrame index={1} audienceKey="kinetic" {...KINETIC}>
+      <KineticIntro />
+    </ExplorationFrame>
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <ExplorationFrame index={2} audienceKey="kinetic" width={390} height={844} compact {...KINETIC}>
+        <KineticIntro />
+      </ExplorationFrame>
+      <aside class="pt-10 text-sm">
+        <h4 class="text-lg font-semibold leading-snug">What production needs</h4>
+        <ol class="mt-3 list-decimal space-y-2 pl-5 text-muted">
+          {SHARED_LAYER_NEEDS_KINETIC.map((n) => <li>{n}</li>)}
+        </ol>
+      </aside>
+    </div>
+    <ExplorationFrame index={3} audienceKey="kinetic" height={640} compact {...KINETIC} title="Button options, from Mobbin">
+      <KineticCtaOptions />
+    </ExplorationFrame>
+  </section>
+
+  <section id="rebuilt" aria-labelledby="rebuilt-title" class="mx-auto max-w-[1600px] px-4 pt-16">
+    <header class="mb-4 max-w-prose">
+      <Heading level={2} size="title" id="rebuilt-title">After dark, rebuilt</Heading>
+      <p class="mt-2 text-muted">
+        Nike's After Dark hero remade as ours, beat for beat, with the round-four picks (Clash Display + Switzer, the
+        vermilion flood), springy and staggered like Nike's, with real frames from the reel and the phoenix in the middle. Reload to replay; the sequence runs 4.5 s.
+      </p>
+    </header>
+    <ExplorationFrame index={1} audienceKey="rebuilt" {...NIKE_REBUILD}>
+      <NikeHero />
+    </ExplorationFrame>
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <ExplorationFrame index={2} audienceKey="rebuilt" width={390} height={844} compact {...NIKE_REBUILD}>
+        <NikeHero />
+      </ExplorationFrame>
+      <aside class="pt-10 text-sm">
+        <h4 class="text-lg font-semibold leading-snug">What production needs</h4>
+        <ol class="mt-3 list-decimal space-y-2 pl-5 text-muted">
+          {SHARED_LAYER_NEEDS_NIKE.map((n) => <li>{n}</li>)}
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section id="round-four" aria-labelledby="round-four-title" class="mx-auto max-w-[1600px] px-4 pt-16">
+    <header class="mb-4 max-w-prose">
+      <Heading level={2} size="title" id="round-four-title">Round four: refining “After dark, scattered”</Heading>
+      <p class="mt-2 text-muted">
+        One component, four axes: motion, typography, colour, layout. Each frame below changes one axis and holds the
+        others at the decided state, so a choice can be made per axis and combined. Reload to replay the intros.
+      </p>
+    </header>
+    {AXES.map((axis) => (
+      <div>
+        <header class="mt-12 max-w-prose">
+          <Heading level={3} size="md">{axis.title}</Heading>
+          <p class="mt-2 text-muted">{axis.lead}</p>
+        </header>
+        {axis.variants.map((v) => (
+          <>
+            <ExplorationFrame index={1} audienceKey={v.key} title={v.title} storytelling={v.storytelling} rationale={v.rationale} references={v.references}>
+              <R4Hero {...v.props} />
+            </ExplorationFrame>
+            <ExplorationFrame index={2} audienceKey={v.key} width={390} height={844} compact title={v.title} storytelling={v.storytelling} rationale={v.rationale} references={v.references}>
+              <R4Hero {...v.props} />
+            </ExplorationFrame>
+          </>
+        ))}
+      </div>
+    ))}
+    <aside class="mt-10 max-w-prose text-sm">
+      <h3 class="text-lg font-semibold leading-snug">What production needs for round four</h3>
+      <ol class="mt-3 list-decimal space-y-2 pl-5 text-muted">
+        {SHARED_LAYER_NEEDS_ROUND_FOUR.map((n) => <li>{n}</li>)}
+      </ol>
+    </aside>
+  </section>
+
+  <section id="round-three" aria-labelledby="round-three-title" class="mx-auto max-w-[1600px] px-4 pt-16">
+    <header class="mb-4 max-w-prose">
+      <Heading level={2} size="title" id="round-three-title">Round three: decided</Heading>
+      <p class="mt-2 text-muted">
+        “After dark, scattered” goes forward (decided 2026-12-22). It converges the two directions chosen from round
+        two, which follow it below as the record of where it came from. What changed from the round-two version is
+        listed beside each phone frame. Reload to replay the intros.
+      </p>
+    </header>
+    {[...PUSHED].sort((a, b) => (a.key === DECIDED_KEY ? -1 : b.key === DECIDED_KEY ? 1 : 0)).map((d, n) => {
+      const Hero = PUSHED_HEROES[d.key as keyof typeof PUSHED_HEROES];
+      return (
+        <>
+          {n === 1 && (
+            <header class="mt-12 max-w-prose">
+              <Heading level={3} size="md">Where it came from</Heading>
+              <p class="mt-2 text-muted">After dark and Scattered, each pushed one step from round two before they were merged.</p>
+            </header>
+          )}
+          <ExplorationFrame index={1} audienceKey={d.key} {...d}>
+            <Hero />
+          </ExplorationFrame>
+          <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+            <ExplorationFrame index={2} audienceKey={d.key} width={390} height={844} compact {...d}>
+              <Hero />
+            </ExplorationFrame>
+            <aside class="pt-10 text-sm">
+              {d.key === DECIDED_KEY && (
+                <>
+                  <h4 class="text-lg font-semibold leading-snug">Handoff: what production builds</h4>
+                  <ol class="mt-3 list-decimal space-y-2 pl-5 text-muted">
+                    {HANDOFF.map((h) => <li>{h}</li>)}
+                  </ol>
+                </>
+              )}
+              <h4 class:list={["text-lg font-semibold leading-snug", d.key === DECIDED_KEY && "mt-8"]}>What changed</h4>
+              <ul class="mt-3 list-disc space-y-2 pl-5 text-muted">
+                {d.changes.map((c) => <li>{c}</li>)}
+              </ul>
+              <h4 class="mt-8 text-lg font-semibold leading-snug">How it serves the four goals</h4>
+              <dl class="mt-3 space-y-3 text-muted">
+                <div><dt class="font-semibold text-ink">Positions</dt><dd>{d.goals.position}</dd></div>
+                <div><dt class="font-semibold text-ink">Converts</dt><dd>{d.goals.convert}</dd></div>
+                <div><dt class="font-semibold text-ink">Convinces</dt><dd>{d.goals.convince}</dd></div>
+                <div><dt class="font-semibold text-ink">Builds trust</dt><dd>{d.goals.trust}</dd></div>
+              </dl>
+            </aside>
+          </div>
+        </>
+      );
+    })}
+    <aside class="mt-10 max-w-prose text-sm">
+      <h3 class="text-lg font-semibold leading-snug">What production needs for round three</h3>
+      <ol class="mt-3 list-decimal space-y-2 pl-5 text-muted">
+        {SHARED_LAYER_NEEDS_ROUND_THREE.map((n) => <li>{n}</li>)}
+      </ol>
+    </aside>
+  </section>
+
+  <section id="directions" aria-labelledby="directions-title" class="mx-auto max-w-[1600px] px-4 pt-16">
+    <header class="mb-4 max-w-prose">
+      <Heading level={2} size="title" id="directions-title">Round two: eleven directions</Heading>
+      <p class="mt-2 text-muted">
+        Set in General Sans. Each hero is one component at 1440 × 900 and 390 × 844, with how it serves the four goals
+        (position, convert, convince, trust) beside the phone frame. Photos are seeded stand-ins; the rush footage is not
+        in the repo yet. Reload to replay the intros.
+      </p>
+      <h3 class="mt-6 text-lg font-semibold">What the Mobbin search turned up</h3>
+      <ul class="mt-2 space-y-1 text-sm">
+        {MOBBIN_FINDS.map((r) => (
+          <li><a href={r.url} rel="noopener" target="_blank" class="underline underline-offset-2">{r.label}</a><span class="text-muted"> — {r.note}</span></li>
+        ))}
+      </ul>
+    </header>
+    {DIRECTION_GROUPS.map((g) => (
+      <div>
+        <header class="mt-12 max-w-prose">
+          <Heading level={3} size="md">{g.title}</Heading>
+          <p class="mt-2 text-muted">{g.lead}</p>
+        </header>
+        {DIRECTIONS.filter((d) => d.source === g.key).map((d) => {
+          const Hero = DIRECTION_HEROES[d.key as keyof typeof DIRECTION_HEROES];
+          return (
+            <>
+              <ExplorationFrame index={1} audienceKey={d.key} {...d}>
+                <Hero />
+              </ExplorationFrame>
+              <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+                <ExplorationFrame index={2} audienceKey={d.key} width={390} height={844} compact {...d}>
+                  <Hero />
+                </ExplorationFrame>
+                <aside class="pt-10 text-sm">
+                  <h4 class="text-lg font-semibold leading-snug">How “{d.title}” serves the four goals</h4>
+                  <dl class="mt-3 space-y-3 text-muted">
+                    <div><dt class="font-semibold text-ink">Positions</dt><dd>{d.goals.position}</dd></div>
+                    <div><dt class="font-semibold text-ink">Converts</dt><dd>{d.goals.convert}</dd></div>
+                    <div><dt class="font-semibold text-ink">Convinces</dt><dd>{d.goals.convince}</dd></div>
+                    <div><dt class="font-semibold text-ink">Builds trust</dt><dd>{d.goals.trust}</dd></div>
+                  </dl>
+                </aside>
+              </div>
+            </>
+          );
+        })}
+      </div>
+    ))}
+    <aside class="mt-10 max-w-prose text-sm">
+      <h3 class="text-lg font-semibold leading-snug">What production needs for round two</h3>
+      <ol class="mt-3 list-decimal space-y-2 pl-5 text-muted">
+        {SHARED_LAYER_NEEDS_DIRECTIONS.map((n) => <li>{n}</li>)}
+      </ol>
+    </aside>
+  </section>
+
+  <section id="video" aria-labelledby="video-title" class="mx-auto max-w-[1600px] px-4 pt-16">
+    <header class="mb-4 max-w-prose">
+      <Heading level={2} size="title" id="video-title">The reel</Heading>
+      <p class="mt-2 text-muted">
+        The rush video as the field, the mark animated over it, the primary action under the mark. Set in General
+        Sans. The footage is not in the repo yet: drop it at <code>public/campaign/start-your-fire/rush.mp4</code>
+        and the dark field underneath gives way to it. Reload to replay the entrance.
+      </p>
+    </header>
+    <ExplorationFrame index={1} audienceKey="video" {...VIDEO}>
+      <VideoHero />
+    </ExplorationFrame>
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <ExplorationFrame index={2} audienceKey="video" width={390} height={844} compact {...VIDEO}>
+        <VideoHero />
+      </ExplorationFrame>
+      <aside class="pt-10 text-sm">
+        <h3 class="text-lg font-semibold leading-snug">What production needs for the reel</h3>
+        <ol class="mt-3 list-decimal space-y-2 pl-5 text-muted">
+          {SHARED_LAYER_NEEDS_VIDEO.map((n) => <li>{n}</li>)}
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section id="refined" aria-labelledby="refined-title" class="mx-auto max-w-[1600px] px-4 pt-16">
+    <header class="mb-4 max-w-prose">
+      <Heading level={2} size="title" id="refined-title">The chosen direction</Heading>
+      <p class="mt-2 text-muted">
+        Event-first, on the flyer palette: the hero advertises the recruitment event, with the ledger composition
+        underneath as the earlier step. Each is one component rendered at 1440 × 900 and at 390 × 844; the layout
+        switches with a container query, not a second file.
+      </p>
+    </header>
+    <ExplorationFrame index={1} audienceKey="event" {...REFINED_EVENT}>
+      <RefinedEventHero />
+    </ExplorationFrame>
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <ExplorationFrame index={2} audienceKey="event" width={390} height={844} compact {...REFINED_EVENT}>
+        <RefinedEventHero />
+      </ExplorationFrame>
+      <aside class="pt-10 text-sm">
+        <h3 class="text-lg font-semibold leading-snug">What production needs for the event hero</h3>
+        <ol class="mt-3 list-decimal space-y-2 pl-5 text-muted">
+          {SHARED_LAYER_NEEDS_EVENT.map((n) => <li>{n}</li>)}
+        </ol>
+      </aside>
+    </div>
+    <ExplorationFrame index={1} audienceKey="refined" {...REFINED}>
+      <RefinedHero />
+    </ExplorationFrame>
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <ExplorationFrame index={2} audienceKey="refined" width={390} height={844} compact {...REFINED}>
+        <RefinedHero />
+      </ExplorationFrame>
+      <aside class="pt-10 text-sm">
+        <h3 class="text-lg font-semibold leading-snug">What production needs from the shared layer</h3>
+        <ol class="mt-3 list-decimal space-y-2 pl-5 text-muted">
+          {SHARED_LAYER_NEEDS.map((n) => <li>{n}</li>)}
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  {audiences.map(({ meta, heroes }) => (
+    <section id={meta.key} aria-labelledby={`${meta.key}-title`} class="mx-auto max-w-[1600px] px-4 pt-16">
+      <header class="mb-4 max-w-prose">
+        <Heading level={2} size="title" id={`${meta.key}-title`}>{meta.name}</Heading>
+        <p class="mt-2 text-muted">{meta.motivations}</p>
+      </header>
+      {heroes.map((Hero, i) => (
+        <ExplorationFrame index={i + 1} audienceKey={meta.key} {...meta.explorations[i]}>
+          <Hero />
+        </ExplorationFrame>
+      ))}
+    </section>
+  ))}
+</Base>
+
+<script>
+  // Scale each 1440×900 frame to the width of its viewport box.
+  const fit = () => {
+    document.querySelectorAll<HTMLElement>(".exploration-viewport").forEach((box) => {
+      const w = Number(box.dataset.w), h = Number(box.dataset.h);
+      const s = box.clientWidth / w;
+      const inner = box.querySelector<HTMLElement>(".exploration-scale");
+      if (!inner) return;
+      inner.style.transform = `scale(${s})`;
+      box.style.height = `${h * s}px`;
+    });
+  };
+  fit();
+  addEventListener("resize", fit);
+</script>

@@ -1,0 +1,53 @@
+---
+// Chrome shared by the site directions: the document shell, the campaign theme (for the locked hero), and one
+// slim switcher bar. Nothing here is part of a direction.
+import "../../styles/global.css";
+import "../../campaigns/start-your-fire/theme.css";
+import { DIRECTIONS } from "./shared";
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const d = DIRECTIONS.find((x) => x.slug === slug)!;
+const list = DIRECTIONS.filter((x) => x.round === d.round);
+const i = list.indexOf(d);
+const prev = list[(i + list.length - 1) % list.length];
+const next = list[(i + 1) % list.length];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{d.n}. {d.name} – Site directions – Sigma Eta Pi at UCLA</title>
+    <link rel="preload" href="/fonts/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <nav aria-label="Site directions" class="fx">
+      <a href="/directions">Directions</a>
+      <span class="fx-round">Round {d.round}</span>
+      <ol>
+        {list.map((x) => (
+          <li><a href={`/directions/${x.slug}`} aria-current={x.slug === slug ? "page" : undefined}>{x.n}</a></li>
+        ))}
+      </ol>
+      <span class="fx-name">{d.name}</span>
+      <a href={`/directions/${prev.slug}`} rel="prev">Previous</a>
+      <a href={`/directions/${next.slug}`} rel="next">Next</a>
+    </nav>
+    <slot />
+  </body>
+</html>
+
+<style>
+  .fx { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 1.25rem; height: 2.25rem; padding: 0 1rem; background: #1b1b1b; color: #cfcfcf; font: 500 0.75rem/1 system-ui, sans-serif; letter-spacing: 0.01em; }
+  .fx a { color: inherit; text-decoration: none; }
+  .fx a:hover { color: #fff; }
+  .fx ol { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+  .fx ol a { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; }
+  .fx ol a[aria-current] { background: #fff; color: #1b1b1b; }
+  .fx-round { color: #8a8a8a; }
+  .fx-name { color: #fff; margin-right: auto; }
+  @media (max-width: 640px) { .fx-name, .fx-round { display: none; } }
+</style>

@@ -1,0 +1,42 @@
+---
+// Button options for the kinetic hero, from Mobbin (2026-12-22). Treatments of the same label:
+//   block   — after Slush: the label set big and bold in the display face on a solid block.
+//   light   — after Figma's "Get started for free": the same block, the label at medium weight and the box
+//             slimmer; brutal by shape, light by weight.
+//   frame   — after Oatly: a 1px rectangle in the ink, square corners, display type, nothing filled.
+//   line    — after Analogue Agency and Studio Freight: no box; the label is one more line of the stack in the
+//             display face, with an arrow; hover slides it like the nights.
+//   outline — after Speakeasy: a 1px pill in the ink, small caps in Switzer.
+// All sit on the orange field, so the ink is burgundy (docs/design-decisions.md: no vermilion text on
+// orange). No shadow, no gradient, no glow; hover is a colour change (or the slide) only.
+export type CtaVariant = "block" | "light" | "frame" | "line" | "outline";
+interface Props { href: string; label: string; variant?: CtaVariant; class?: string }
+const { href, label, variant = "light", class: extra = "" } = Astro.props;
+
+const base =
+  "kt-cta inline-flex items-center no-underline whitespace-nowrap uppercase transition-colors duration-base ease-standard active:translate-y-px";
+const variants: Record<CtaVariant, string> = {
+  block:
+    "kt-cta-display bg-[var(--fire-burgundy)] px-5 py-3 text-[26px] leading-none tracking-[-0.02em] text-[var(--fire-cream)] hover:bg-[var(--fire-vermilion)] @5xl:px-7 @5xl:py-4 @5xl:text-[40px]",
+  light:
+    "kt-cta-display kt-cta-medium bg-[var(--fire-burgundy)] px-5 py-2.5 text-[24px] leading-none tracking-[-0.01em] text-[var(--fire-cream)] hover:bg-[var(--fire-vermilion)] @5xl:px-6 @5xl:py-3 @5xl:text-[36px]",
+  frame:
+    "kt-cta-display kt-cta-medium border border-current px-5 py-2.5 text-[24px] leading-none tracking-[-0.01em] text-[var(--kt-ink)] hover:bg-[var(--fire-burgundy)] hover:text-[var(--fire-cream)] @5xl:px-6 @5xl:py-3 @5xl:text-[36px]",
+  line:
+    "kt-cta-display kt-cta-slide gap-3 text-[32px] leading-none tracking-[-0.02em] text-[var(--kt-ink)] hover:text-[var(--fire-cream)] @5xl:gap-4 @5xl:text-[56px]",
+  outline:
+    "font-['Switzer'] h-11 rounded-full border border-current px-5 text-[13px] font-semibold tracking-[0.08em] text-[var(--kt-ink)] hover:border-[var(--fire-burgundy)] hover:bg-[var(--fire-burgundy)] hover:text-[var(--fire-cream)] @5xl:h-12 @5xl:px-6 @5xl:text-[14px]",
+};
+---
+
+<a href={href} class:list={[base, variants[variant], extra]}>
+  {label}{variant === "line" && <span aria-hidden="true">→</span>}
+</a>
+
+<style>
+  .kt-cta-display { font-family: "Clash Display", sans-serif; font-weight: 700; }
+  .kt-cta-medium { font-weight: 500; }
+  /* the line slides like the nights do: Nike's distance on Nike's curve */
+  .kt-cta-slide { transition: translate 0.4s cubic-bezier(0.34, 0.19, 0.15, 1), color 0.2s; }
+  @container (min-width: 64rem) { .kt-cta-slide:hover, .kt-cta-slide:focus-visible { translate: 8.5cqw 0; } }
+</style>

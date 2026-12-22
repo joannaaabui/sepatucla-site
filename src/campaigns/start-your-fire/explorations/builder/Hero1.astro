@@ -1,0 +1,107 @@
+---
+// The ambitious builder — exploration 1: "The ledger".
+// Headline leads; beside it, a typeset index of what members are actually building is the proof.
+// Renders inside a 1440×900 frame (see ExplorationFrame.astro).
+import { CAMPAIGN } from "../../content";
+import { MEMBERS, CLASSES } from "../../../../data/members";
+import Button from "../../../../components/Button.astro";
+
+// TODO: replace with each member's real `building` line once members.ts has them.
+// Placeholder pursuits, written to show the range a builder would want to see.
+const PURSUITS = [
+  "A consumer app, two co-founders, first 400 users",
+  "Undergraduate research in a materials lab",
+  "A vintage resale account that pays rent",
+  "A tutoring nonprofit in Westwood",
+  "A documentary short, shooting this quarter",
+  "A hardware prototype with a mech-e friend",
+  "A podcast about first-generation founders",
+  "A climbing collective with a merch line",
+];
+const rows = MEMBERS.slice(0, PURSUITS.length).map((m, i) => ({ ...m, pursuit: PURSUITS[i] }));
+const className = (key: string) => CLASSES.find((c) => c.key === key)?.name ?? "";
+const words = CAMPAIGN.headline.split(" ");
+---
+
+<div class="relative grid h-full w-full grid-cols-[1fr_560px] overflow-hidden">
+  <!-- light leak, top right of the type column -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-40 left-[520px] h-[720px] w-[480px] rotate-[18deg] bg-[radial-gradient(ellipse_at_center,var(--fire-orange)_0%,transparent_65%)] opacity-30 blur-3xl"
+  >
+  </div>
+
+  <section class="relative flex flex-col justify-between px-16 pb-14 pt-12" aria-labelledby="b1-h">
+    <p class="font-['Barlow_Condensed'] text-lg font-semibold uppercase tracking-[0.2em] text-muted">
+      {CAMPAIGN.org} · Fall rush · {CAMPAIGN.dates.eventsRange}
+    </p>
+
+    <div class="relative">
+      <h1 id="b1-h" class="font-display text-[188px] uppercase leading-[0.84] tracking-[-0.01em]">
+        {words.map((w, i) => (
+          <span class:list={["block", i === words.length - 1 && "text-[var(--fire-vermilion)]"]}>{w}</span>
+        ))}
+      </h1>
+      <span
+        aria-hidden="true"
+        class="absolute left-[392px] top-[104px] -rotate-6 rounded-sm bg-[var(--fire-amber)] px-3 py-1 font-['Barlow_Condensed'] text-base font-bold uppercase tracking-[0.2em] text-[var(--fire-black)] shadow-md"
+      >
+        Fall rush
+      </span>
+      <p class="mt-8 max-w-[560px] font-['Barlow_Condensed'] text-[34px] font-semibold leading-tight">
+        {CAMPAIGN.descriptor}
+      </p>
+    </div>
+
+    <div class="flex items-center gap-8">
+      <Button href={CAMPAIGN.cta.href} size="lg" class="px-8 font-['Barlow_Condensed'] text-2xl uppercase tracking-wider">
+        {CAMPAIGN.cta.label}
+      </Button>
+      <p class="font-['Barlow_Condensed'] text-lg uppercase tracking-wider text-muted">
+        Applications due {CAMPAIGN.dates.applicationsDue}
+      </p>
+    </div>
+  </section>
+
+  <aside class="relative flex flex-col border-l border-line" aria-labelledby="b1-ledger">
+    <div class="flex items-baseline justify-between border-b border-line px-10 pb-4 pt-12">
+      <h2 id="b1-ledger" class="font-['Barlow_Condensed'] text-lg font-bold uppercase tracking-[0.2em]">What's going on</h2>
+      <p class="font-['Barlow_Condensed'] text-sm uppercase tracking-[0.2em] text-muted">
+        {MEMBERS.length} members · {CLASSES.length} classes
+      </p>
+    </div>
+    <ol class="flex-1">
+      {rows.map((m, i) => (
+        <li class="group relative grid grid-cols-[56px_1fr] items-center gap-4 border-b border-line px-10 py-[18px] transition-colors duration-fast ease-standard hover:bg-[var(--fire-burgundy)]">
+          <span class="font-['Barlow_Condensed'] text-2xl font-bold tabular-nums text-muted transition-colors duration-fast ease-standard group-hover:text-[var(--fire-amber)]">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div class="min-w-0 pr-20">
+            <p class="font-['Barlow_Condensed'] text-[22px] font-bold uppercase leading-none tracking-wide">
+              {m.name}
+              <span class="ml-2 text-sm font-semibold tracking-[0.15em] text-muted">{className(m.cls)}</span>
+            </p>
+            <p class="mt-1 truncate font-['Barlow_Condensed'] text-lg text-muted transition-colors duration-fast ease-standard group-hover:text-ink">
+              {m.pursuit}
+            </p>
+          </div>
+          <img
+            src={m.photo}
+            alt=""
+            loading="lazy"
+            class="absolute right-10 top-1/2 h-[68px] w-[52px] -translate-y-1/2 translate-x-3 rotate-3 object-cover opacity-0 shadow-lg transition-all duration-base ease-emphasized group-hover:translate-x-0 group-hover:rotate-0 group-hover:opacity-100"
+          />
+        </li>
+      ))}
+    </ol>
+    <p class="px-10 py-6 font-['Barlow_Condensed'] text-xl font-bold italic text-[var(--fire-amber)]">
+      {CAMPAIGN.supporting[1]}
+    </p>
+  </aside>
+
+  <!-- analog grain -->
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.08] mix-blend-overlay">
+    <filter id="b1-grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" /></filter>
+    <rect width="100%" height="100%" filter="url(#b1-grain)"></rect>
+  </svg>
+</div>

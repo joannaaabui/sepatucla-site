@@ -1,0 +1,162 @@
+---
+// "Kinetic intro" (Joanna's brief + notes, 2026-12-22). This cut:
+//   - the type layout of "After dark, rebuilt": the title line top-left with a star for rank, the four nights
+//     huge under it stepped in to the right, their dates as superscripts, the action last;
+//   - jenga: every line's box is trimmed cap height to baseline (text-box), one step of the 4px scale between
+//     lines (4px phone, 8px desktop); the nights step in from the title's edge by the hover distance;
+//   - the reel plays full-bleed while the lines come up from the bottom edge over it, in held poses (stop
+//     motion), each landing on a soft spring; every line launches from the same edge, so the higher it sits
+//     the further it travels; a landing nudges the lines above;
+//   - the reel is the last domino: it slides up in the same held poses, timed to clear right before COFFEE
+//     CHATS finishes its rise, and reveals the orange flyer field (Field.astro); the ink snaps from vermilion
+//     to burgundy as it clears (no vermilion text on orange: docs/design-decisions.md);
+//   - hover on a night slides it sideways after a 100 ms beat, Nike's move on Nike's curve, and lights its date
+//     (the title's star, likewise) in cream; the button is one of five Mobbin
+//     treatments (Cta.astro), the light block by default.
+// Markup = settled state (field, burgundy ink, cover hidden). Reduced motion: the same, video paused.
+import { COPY, REEL } from "../directions/copy";
+import Grain from "../directions/Grain.astro";
+import Footage from "../round3/Footage.astro";
+import Field from "./Field.astro";
+import Cta, { type CtaVariant } from "./Cta.astro";
+import { KINETIC_LABELS } from "./meta";
+
+interface Props { cta?: CtaVariant }
+const { cta = "light" } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+---
+
+<section
+  data-kt
+  data-footage
+  aria-labelledby={`kt-h-${uid}`}
+  class="kt @container relative h-full w-full overflow-hidden bg-[var(--fire-black)] text-[var(--kt-ink)]"
+  style="--kt-ink: var(--fire-burgundy);"
+>
+  <!-- under everything: the orange flyer field the reel will reveal -->
+  <Field class="z-0" />
+
+  <!-- the reel, full-bleed, over the field; it lifts away last, like one more line -->
+  <div aria-hidden="true" class="kt-cover pointer-events-none absolute inset-0 z-10 hidden [.kt[data-kt-ready]_&]:block">
+    <Footage src={REEL.src} poster={REEL.poster} mediaClass="kt-grade" />
+    <div class="absolute inset-0 bg-[var(--fire-burgundy)]/35 mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-[var(--fire-black)]/35"></div>
+  </div>
+
+  <!-- the type, over the reel -->
+  <div class="kt-scroll absolute inset-0 z-20 overflow-y-auto overflow-x-hidden">
+    <div class="px-5 pb-6 pt-[72px] @5xl:px-12 @5xl:pb-10 @5xl:pt-[96px]">
+      <h1 id={`kt-h-${uid}`} class="kt-line kt-display whitespace-nowrap text-[34px] tracking-[-0.03em] @5xl:text-[96px]">
+        START YOUR FIRE<span aria-hidden="true" class="kt-star">*</span>
+      </h1>
+      <ul class="kt-stack mt-1 pl-4 @5xl:mt-2 @5xl:pl-[8.5cqw]" aria-label="Rush week">
+        {COPY.events.map((e) => (
+          <li class="kt-item">
+            <a href="#rush" class="kt-line kt-display block text-[40px] tracking-[-0.025em] @5xl:text-[94px]">
+              {e.title}<span class="kt-date relative ml-2 inline-block font-['Switzer'] text-[13px] font-semibold tracking-normal @5xl:ml-3 @5xl:text-[22px]">{e.date}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="kt-cta-row mt-8 flex items-center gap-6 font-['Switzer'] @5xl:mt-12">
+        <Cta href={COPY.primary.href} label={KINETIC_LABELS.primary} variant={cta} />
+        <a href={COPY.secondary.href} class="whitespace-nowrap text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-cream)] @5xl:text-xl">{KINETIC_LABELS.secondary} ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <Grain opacity={0.18} class="z-30" />
+</section>
+
+<style>
+  .kt-display { font-family: "Clash Display", sans-serif; font-weight: 700; text-transform: uppercase; }
+  /* jenga: each line's box is cap height to baseline; line-height 0.76 = cap height + ~4px at the phone size */
+  .kt-line { line-height: 0.76; text-box: trim-both cap alphabetic; }
+  /* one step of the 4px scale between lines: 4px on a phone, 8px on desktop */
+  .kt-item + .kt-item { margin-top: 4px; }
+  @container (min-width: 64rem) { .kt-item + .kt-item { margin-top: 8px; } }
+  /* the date rides at the cap line, the same distance up on every line */
+  .kt-date { top: -1.5em; }
+  @container (min-width: 64rem) { .kt-date { top: -2.2em; } }
+  /* the star: bigger than the type it follows, pulled down so it sits on the cap height, not above it */
+  .kt-star { display: inline-block; font-size: 1.45em; line-height: 0; vertical-align: top; translate: 0.02em 0.2em; }
+  :global(.kt-grade) { filter: grayscale(0.6) contrast(1.1) brightness(0.85); }
+  :global(.kt .footage-video) { opacity: 1; }
+  .kt-scroll { scrollbar-width: none; }
+  .kt-scroll::-webkit-scrollbar { display: none; }
+  /* Nike's hover: the line slides sideways 8.5% of the width on Nike's curve, after a beat; none on a phone.
+     The date (and the title's star) lights up in cream with it. */
+  .kt-item { transition: translate 0.4s cubic-bezier(0.34, 0.19, 0.15, 1) 0.1s; }
+  .kt-date, .kt-star { transition: color 0.2s ease-out 0.1s; }
+  @container (min-width: 64rem) {
+    .kt-item:hover, .kt-item:has(:focus-visible) { translate: 8.5cqw 0; }
+  }
+  .kt-item:hover .kt-date, .kt-item:has(:focus-visible) .kt-date, h1:hover .kt-star { color: var(--fire-cream); }
+</style>
+
+<script is:inline>
+  // One timeline per [data-kt]; everything tunable is in CONFIG (real seconds).
+  (() => {
+    if (window.__ktInit) return;
+    window.__ktInit = true;
+    const CONFIG = {
+      start: 2.0,                        // the reel plays alone this long before the first line launches
+      poses: 7,                          // held poses on the way up: stop motion
+      rise: 0.6,                         // from the bottom edge to just past the line's place
+      land: 0.32,                        // the drop back: a soft spring, one small overshoot
+      landEase: "M0,0 C0.2,0 0.3,1.12 0.55,1.02 C0.75,1 0.85,1 1,1",
+      over: 0.1,                         // overshoot, as a fraction of the line's height
+      stagger: 0.3,                      // title first, then each night
+      knock: { amount: 0.06, duration: 0.25, ease: "M0,0 C0.1,0 0.2,1.15 0.45,1 C0.6,0.97 0.8,1 1,1" },
+      cover: { lag: 0.15, lift: 0.45 },  // the reel is the last domino: it launches after COFFEE CHATS and clears just before it lands
+      cta: 0.3,
+    };
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const init = () => {
+      const gsap = window.gsap;
+      if (!gsap) return;
+      let landEase = "back.out(1.2)", knockEase = "back.out(1.2)";
+      if (window.CustomEase) {
+        gsap.registerPlugin(window.CustomEase);
+        landEase = window.CustomEase.create("ktLand", CONFIG.landEase);
+        knockEase = window.CustomEase.create("ktKnock", CONFIG.knock.ease);
+      }
+      document.querySelectorAll("[data-kt]:not([data-kt-ready])").forEach((root) => {
+        root.setAttribute("data-kt-ready", "");
+        const cover = root.querySelector(".kt-cover");
+        const scroll = root.querySelector(".kt-scroll");
+        // the links, not the items: GSAP folds an element's own translate into its transform, and the hover slide lives on the item
+        const lines = [root.querySelector("h1"), ...root.querySelectorAll(".kt-item > .kt-line")];
+        const cta = root.querySelector(".kt-cta-row");
+        if (reduce) { root.querySelectorAll("video").forEach((v) => v.pause()); gsap.set(cover, { yPercent: -100 }); return; }
+        const H = scroll.clientHeight;
+        const ink = (v) => root.style.setProperty("--kt-ink", v);
+        const tl = gsap.timeline();
+        tl.call(() => ink("var(--fire-vermilion)"), null, 0);
+        const t0 = CONFIG.start;
+        lines.forEach((el, i) => {
+          // launch from the bottom edge of the viewport: the higher the line sits, the further it travels
+          const from = ((H - el.offsetTop) / el.offsetHeight) * 100 + 10;
+          const at = t0 + i * CONFIG.stagger;
+          tl.set(el, { opacity: 1 }, at);
+          tl.fromTo(el, { yPercent: from }, { yPercent: -CONFIG.over * 100, duration: CONFIG.rise, ease: `steps(${CONFIG.poses})` }, at);
+          const landAt = at + CONFIG.rise;
+          tl.to(el, { yPercent: 0, duration: CONFIG.land, ease: landEase }, landAt);
+          for (let j = i - 1; j >= 0; j--) {
+            tl.fromTo(lines[j], { yPercent: (-CONFIG.knock.amount * 100) / (i - j) }, { yPercent: 0, duration: CONFIG.knock.duration, ease: knockEase }, landAt + 0.05 * (i - j));
+          }
+        });
+        // the reel lifts in the same held poses, ending right before the last line finishes its rise
+        const lastRiseEnd = t0 + (lines.length - 1) * CONFIG.stagger + CONFIG.rise;
+        const coverAt = lastRiseEnd - CONFIG.cover.lift;
+        tl.to(cover, { yPercent: -100, duration: CONFIG.cover.lift, ease: `steps(${CONFIG.poses})` }, coverAt);
+        tl.call(() => ink("var(--fire-burgundy)"), null, lastRiseEnd);
+        tl.fromTo(cta, { opacity: 0 }, { opacity: 1, duration: CONFIG.cta, ease: "none" }, lastRiseEnd + 0.2);
+        gsap.set(lines, { opacity: 0 });
+        tl.play(0);
+        (window.__kt ||= []).push({ root, tl });
+      });
+    };
+    if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+  })();
+</script>

@@ -1,0 +1,110 @@
+/* ============================================================================
+   CHAPTER FOUNDATIONS — permanent. Every page inherits these.
+
+   Three groups:
+   1. Primitives  (@theme)         raw palette, type, radii, motion. Named by what they ARE.
+   2. Semantic    (@theme inline)  what components USE: surface, ink, accent… Named by ROLE.
+                                   They resolve to runtime CSS variables so a campaign theme can
+                                   override them under [data-theme="…"] without touching components.
+   3. Defaults    (:root)          the chapter's own values for the semantic variables.
+
+   Rule: components reference SEMANTIC names only (bg-surface, text-ink, border-line…).
+   Campaign themes (src/campaigns/<slug>/theme.css) override the :root variables, nothing else.
+   ========================================================================== */
+
+/* --- chapter face: Geist, self-hosted (public/fonts, SIL OFL). Decided 2026-12-22, see
+   docs/foundations-explorations.md "Tokens proposal". ------------------------------------------ */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* --- primitives: palette ------------------------------------------------ */
+  --color-white: #ffffff;
+  --color-black: #0a0a0a;
+  --color-ucla-blue: #2774ae;
+  --color-ucla-gold: #ffd100;
+  /* Tailwind's neutral-50…950 scale stays available as primitives. */
+
+  /* --- primitives: type --------------------------------------------------- */
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Six steps: giant (the closing statement), display, title, statement, body (Tailwind base, 16px),
+     small (text-sm). Sizes decided in the site directions (docs/site-directions.md, round 2: "large").
+     A campaign may override --text-display under [data-theme] for its own hero. */
+  --text-giant: clamp(3rem, 8vw, 7rem);
+  --text-giant--line-height: 0.95;
+  --text-giant--letter-spacing: -0.04em;
+  --text-display: clamp(2.5rem, 5.5vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.75rem, 3.5vw, 3rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.03em;
+  --text-statement: 1.625rem;
+  --text-statement--line-height: 1.15;
+  --text-statement--letter-spacing: -0.02em;
+
+  /* --- primitives: shape -------------------------------------------------- */
+  --radius-sm: 0.5rem;   /* images */
+  --radius-md: 0.75rem;  /* wells (the search field) */
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;   /* the page sheet and the curtain opener (site directions, scroll) */
+  /* Buttons are pills: Tailwind's rounded-full. Tiles (the schedule) are square-cornered. */
+
+  /* --- primitives: motion ------------------------------------------------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+
+  /* --- primitives: layout ------------------------------------------------- */
+  --container-site: 1280px;
+  --container-prose: 42rem;
+  --container-lede: 34rem;
+  /* Vertical rhythm: sections are separated by whitespace, not rules (site directions, round 2). */
+  --spacing-section: 6rem;
+}
+
+@theme inline {
+  /* --- semantic: resolved at runtime so [data-theme] can override --------- */
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-display: var(--display-font);
+}
+
+:root {
+  /* --- chapter defaults for the semantic variables ------------------------ */
+  --surface: #ffffff;
+  --surface-alt: #f4f4f2;
+  --ink: #111111;
+  --muted: #6e6e6a;
+  --line: #e6e6e2;
+  --accent: #111111;
+  --accent-ink: #ffffff;
+  --display-font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* --- motion utilities: duration-* has no theme namespace in Tailwind 4 ----- */
+@utility duration-fast { transition-duration: var(--duration-fast); }
+@utility duration-base { transition-duration: var(--duration-base); }
+@utility duration-slow { transition-duration: var(--duration-slow); }
+
+/* --- reduced motion: collapse every transition and animation --------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

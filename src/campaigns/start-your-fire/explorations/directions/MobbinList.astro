@@ -1,0 +1,54 @@
+---
+// Mobbin A — "The list" (A24's homepage: a film still fills the frame, a list of titles sits in the
+// lower left and the current one is lit). One candid still; the headline and descriptor at the top
+// left; the five supporting lines as the list, one lit at a time; the action under the list.
+import { COPY, photo } from "./copy";
+import Button from "../../../../components/Button.astro";
+import Grain from "./Grain.astro";
+---
+
+<section
+  aria-labelledby="ls-h"
+  class="ls @container relative h-full w-full overflow-hidden bg-[var(--fire-black)] font-['General_Sans'] text-[var(--fire-cream)]"
+>
+  <img src={photo("list-still", 1600, 1000)} alt="" class="absolute inset-0 h-full w-full object-cover saturate-[0.8] contrast-[1.05]" />
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[var(--fire-black)]/40"></div>
+  <Grain opacity={0.12} />
+
+  <div class="relative z-10 flex h-full flex-col justify-between px-5 py-7 @5xl:px-12 @5xl:py-10">
+    <div class="ls-in" style="--i:0">
+      <h1 id="ls-h" class="text-[40px] font-bold uppercase leading-[0.9] tracking-[-0.03em] @5xl:text-[64px]">{COPY.headline}</h1>
+      <p class="mt-2 text-[15px] font-medium leading-snug @5xl:mt-3 @5xl:text-[20px]">{COPY.descriptor}</p>
+    </div>
+
+    <div>
+      <ul class="ls-in" style="--i:1">
+        {COPY.supporting.map((line, i) => (
+          <li class="ls-item text-[21px] font-semibold leading-[1.05] tracking-[-0.02em] @5xl:text-[54px]" style={`--k:${i}`}>{line}</li>
+        ))}
+      </ul>
+      <div class="ls-in mt-5 flex flex-col items-start gap-3 @5xl:mt-8 @5xl:flex-row @5xl:items-center @5xl:gap-8" style="--i:2">
+        <Button href={COPY.primary.href} size="lg" class="px-8 text-lg font-semibold @5xl:text-xl">{COPY.primary.label}</Button>
+        <a href={COPY.secondary.href} class="text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-amber)] @5xl:text-lg">{COPY.secondary.label}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @property --ls-intro { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .ls { animation: ls-intro 1.4s cubic-bezier(0.3, 0, 0, 1) both; }
+  @keyframes ls-intro { from { --ls-intro: 0; } to { --ls-intro: 1; } }
+  .ls-in {
+    --d: clamp(0, (var(--ls-intro) - var(--i) * 0.2) / 0.5, 1);
+    opacity: var(--d);
+    transform: translateY(calc(14px * (1 - var(--d))));
+  }
+  /* one line lit at a time, 3 s each, the first line first (negative delays start every item mid-cycle); the end state is lit, so reduced motion shows the whole list lit */
+  .ls-item { animation: ls-cycle 15s linear infinite; animation-delay: calc(var(--k) * 3s - 15s); }
+  @keyframes ls-cycle {
+    0%, 19% { opacity: 1; }
+    21%, 98% { opacity: 0.38; }
+    100% { opacity: 1; }
+  }
+</style>

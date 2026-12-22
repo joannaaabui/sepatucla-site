@@ -1,0 +1,32 @@
+---
+// The button treatments side by side on the orange field, each with the secondary link beside it.
+import { COPY } from "../directions/copy";
+import Cta from "./Cta.astro";
+import Field from "./Field.astro";
+import Grain from "../directions/Grain.astro";
+import { KINETIC_LABELS } from "./meta";
+
+const OPTIONS = [
+  { variant: "block", after: "Slush" },
+  { variant: "light", after: "Figma" },
+  { variant: "frame", after: "Oatly" },
+  { variant: "line", after: "Analogue Agency" },
+  { variant: "outline", after: "Speakeasy" },
+] as const;
+---
+
+<section aria-label="Button options" class="kt @container relative h-full w-full overflow-hidden" style="--kt-ink: var(--fire-burgundy);">
+  <Field />
+  <Grain opacity={0.18} class="z-30" />
+  <div class="relative z-20 grid h-full grid-cols-2 gap-x-16 gap-y-12 px-12 py-12 text-[var(--kt-ink)]">
+    {OPTIONS.map((o) => (
+      <div class="flex flex-col justify-between gap-8">
+        <p class="font-['Switzer'] text-[14px] font-semibold uppercase tracking-[0.08em]">{o.variant} · after {o.after}</p>
+        <div class="flex items-center gap-6 font-['Switzer']">
+          <Cta href={COPY.primary.href} label={KINETIC_LABELS.primary} variant={o.variant} />
+          <a href={COPY.secondary.href} class="whitespace-nowrap text-xl font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-cream)]">{KINETIC_LABELS.secondary} ↗</a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

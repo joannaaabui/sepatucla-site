@@ -1,0 +1,91 @@
+---
+// Round three — "After dark, scattered": the two chosen directions as one hero. From Scattered: the
+// footage as the whole field, the three words in three places, the 9:16 inset of a person. From After
+// dark: the black-and-vermilion register (the reel's own opening frame), the four nights stepped as a
+// stack with their dates, venue on hover, the cream action. The field is duotoned so vermilion type sits
+// on it cleanly; the words are vermilion, the people are the field, the programme is the proof.
+import { COPY, REEL, photo } from "../directions/copy";
+import Button from "../../../../components/Button.astro";
+import Grain from "../directions/Grain.astro";
+import Footage from "./Footage.astro";
+import FootageToggle from "./FootageToggle.astro";
+---
+
+<section
+  data-footage
+  aria-labelledby="cv-h"
+  class="cv @container relative h-full w-full overflow-hidden bg-[var(--fire-black)] font-['General_Sans'] text-[var(--fire-vermilion)]"
+  style="--accent: var(--fire-cream); --accent-ink: var(--fire-black);"
+>
+  <div class="cv-field absolute inset-0">
+    <Footage poster={photo("dwell-field", 1600, 1000)} mediaClass="cv-grade" />
+  </div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[var(--fire-burgundy)]/40"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[var(--fire-black)]/45"></div>
+  <Grain opacity={0.14} />
+
+  <h1 id="cv-h" class="pointer-events-none absolute inset-0 z-20 text-[72px] font-bold uppercase leading-none tracking-[-0.03em] @5xl:text-[150px]">
+    <span class="cv-word absolute left-5 top-[7%] @5xl:left-12 @5xl:top-[6%]" style="--i:0">START</span>
+    <span class="cv-word absolute right-5 top-[27%] @5xl:right-16 @5xl:top-[28%]" style="--i:1">YOUR</span>
+    <span class="cv-word absolute left-[12%] top-[44%] @5xl:left-[30%] @5xl:top-[50%]" style="--i:2">FIRE.</span>
+  </h1>
+
+  <figure class="cv-inset absolute left-[42%] top-[19%] z-10 aspect-[9/16] w-[46%] overflow-hidden bg-[var(--fire-black)] @5xl:left-[48%] @5xl:top-[12%] @5xl:w-[300px]">
+    <Footage src={`${REEL.src}-inset`} poster={photo("dwell-inset", 720, 1280)} mediaClass="cv-grade" />
+  </figure>
+
+  <div class="absolute inset-x-5 bottom-6 z-20 flex flex-col gap-5 @5xl:inset-x-12 @5xl:bottom-10 @5xl:flex-row @5xl:items-end @5xl:justify-between @5xl:gap-10">
+    <ul aria-label="Rush week" class="cv-stack">
+      {COPY.events.map((e, i) => (
+        <li class="cv-line" style={`--i:${i}`}>
+          <a
+            href="#rush"
+            class="cv-event inline-flex items-start gap-1 text-[24px] font-bold uppercase leading-[0.95] tracking-[-0.02em] transition-colors duration-fast ease-standard hover:text-[var(--fire-cream)] focus-visible:text-[var(--fire-cream)] @5xl:text-[44px]"
+          >
+            {e.title}
+            <span class="mt-[1px] relative inline-block whitespace-nowrap text-[11px] font-semibold tracking-normal @5xl:mt-1 @5xl:text-[14px]">
+              <span class="cv-date">{e.date}</span>
+              <span class="cv-venue absolute left-0 top-0" aria-hidden="true">{e.location}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="cv-copy flex flex-col gap-3 text-[var(--fire-cream)] @5xl:w-[400px] @5xl:gap-4">
+      <p class="text-[17px] font-medium leading-snug @5xl:text-[22px]">{COPY.descriptor}</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button href={COPY.primary.href} size="lg" class="px-7 text-lg font-semibold">{COPY.primary.label}</Button>
+        <a href={COPY.secondary.href} class="text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-amber)]">{COPY.secondary.label}</a>
+      </div>
+    </div>
+  </div>
+  <FootageToggle class="right-5 top-5 @5xl:right-12 @5xl:top-8" />
+</section>
+
+<style>
+  @property --cv-intro { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .cv { animation: cv-intro 2.8s cubic-bezier(0.3, 0, 0, 1) both; }
+  @keyframes cv-intro { from { --cv-intro: 0; } to { --cv-intro: 1; } }
+  .cv-field { opacity: clamp(0, var(--cv-intro) / 0.3, 1); }
+  .cv-word {
+    --d: clamp(0, (var(--cv-intro) - 0.18 - var(--i) * 0.12) / 0.3, 1);
+    opacity: var(--d);
+    transform: translateY(calc(24px * (1 - var(--d))));
+  }
+  .cv-inset {
+    --d: clamp(0, (var(--cv-intro) - 0.5) / 0.25, 1);
+    opacity: var(--d);
+    transform: scale(calc(0.96 + 0.04 * var(--d)));
+  }
+  .cv-line {
+    --d: clamp(0, (var(--cv-intro) - 0.6 - var(--i) * 0.05) / 0.25, 1);
+    opacity: var(--d);
+    transform: translateY(calc(16px * (1 - var(--d))));
+  }
+  .cv-copy { opacity: clamp(0, (var(--cv-intro) - 0.8) / 0.2, 1); }
+  :global(.cv-grade) { filter: grayscale(1) contrast(1.15) brightness(0.8); }
+  .cv-date, .cv-venue { transition: opacity var(--duration-fast) var(--ease-standard); }
+  .cv-venue { opacity: 0; }
+  .cv-event:hover .cv-venue, .cv-event:focus-visible .cv-venue { opacity: 1; }
+  .cv-event:hover .cv-date, .cv-event:focus-visible .cv-date { opacity: 0; }
+</style>

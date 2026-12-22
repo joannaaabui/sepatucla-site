@@ -1,0 +1,37 @@
+---
+// The recruitment schedule. layout: tiles (the four nights as a two-pixel grid of date-first tiles,
+// alternating ink and off-white; site directions, round 2) | rows (one ruled list, for a schedule that
+// sits beside other text). The slot after the list is for the closing line and the action.
+import type { Event } from "../data/types";
+import SectionHeader from "../components/SectionHeader.astro";
+import EventCard from "../components/EventCard.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  events: Event[];
+  layout?: "tiles" | "rows";
+}
+const { id, title, subtitle, events, layout = "tiles" } = Astro.props;
+---
+
+<section aria-labelledby={id} class="mx-auto max-w-site px-4 py-[var(--spacing-section)]">
+  <SectionHeader id={id} title={title} subtitle={subtitle} />
+  {layout === "tiles" ? (
+    <ol class="grid grid-cols-2 gap-0.5 lg:grid-cols-4">
+      {events.map((event, i) => (
+        <li class="contents"><EventCard {...event} variant="tile" tone={i % 2 === 0 ? "ink" : "alt"} /></li>
+      ))}
+    </ol>
+  ) : (
+    <ol class="divide-y divide-line border-y border-line">
+      {events.map((event) => (
+        <li><EventCard {...event} variant="row" /></li>
+      ))}
+    </ol>
+  )}
+  {Astro.slots.has("default") && (
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 font-medium"><slot /></div>
+  )}
+</section>

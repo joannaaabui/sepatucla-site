@@ -1,0 +1,29 @@
+{
+  "note": "Written to the taste-director playbook's shape (research/decisions.json) so another chat can pick it up once the Taste Engine MCP is connected. Searches here were Mobbin and live sites, not the Taste Engine.",
+  "client_identity": {
+    "source": "supplied",
+    "material": ["docs/creative-brief.md", "src/campaigns/start-your-fire/theme.css", "campaign reel https://www.instagram.com/p/Ddw7RumSZve/", "favicon wing mark"],
+    "fixes": {
+      "colours": { "vermilion": "#e43c20", "orange": "#ff7a24", "amber": "#ffb64d", "burgundy": "#6f1727", "black": "#171311", "cream": "#fff3de", "rule": "vermilion never as text on the orange field" },
+      "type": "General Sans (decided 2026-12-22); sans only",
+      "logo": "ΣΗΠ wing mark, raster in the flyers, vector only as the favicon"
+    },
+    "open": ["layout", "the one visual idea", "display face (General Sans is the default, alternatives allowed if sans)"]
+  },
+  "references": {
+    "supplied": [
+      { "label": "Nike After Dark Tour", "url": "https://www.afterdarktour.nike.com/en", "role": "layout + motion" },
+      { "label": "Dwell", "url": "https://dwell.au/", "role": "layout" },
+      { "label": "Nite Riot (Mobbin preview)", "role": "people as the field" },
+      { "label": "Cassette about (Mobbin a00103f5)", "role": "intro motion, sans" },
+      { "label": "FOLLOW.ART (Mobbin 1b62b571)", "role": "person in the middle" }
+    ],
+    "searched": "see explorations/directions/meta.ts MOBBIN_FINDS"
+  },
+  "sources": {
+    "layout": { "from": "Dwell (scattered words, inset) merged with Nike (stepped stack)", "kept_close": "word placement, inset position, stack at the foot" },
+    "colour": { "from": "campaign reel opening frame + creative brief", "values": "client palette, hex unchanged; derived tints via color-mix only" },
+    "type": { "from": "Nike (Helvetica Now Display, giant, stepped) and the reel's orange captions", "shortlist": ["General Sans tight", "Clash Display + Switzer", "Sharpie + General Sans", "Cabinet Grotesk + Satoshi"], "never": ["Inter + Space Grotesk", "any serif"] }
+  },
+  "decided": { "direction": "After dark, scattered (round three)", "open_axes": ["motion", "type", "palette", "layout"], "date": "2026-12-22" }
+}

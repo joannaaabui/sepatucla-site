@@ -1,0 +1,25 @@
+---
+// Heading with the semantic level decoupled from the visual size.
+// level: 1–6 picks the HTML tag.  size: giant | display | title | statement | md | sm picks the step.
+// All steps are weight 500 with the tracking of the token (site directions, round 2). No eyebrow: the
+// chapter layer has no labels above headings (docs/design-decisions.md, "no filler labels").
+interface Props {
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
+  size?: "giant" | "display" | "title" | "statement" | "md" | "sm";
+  id?: string;
+  class?: string;
+}
+const { level = 2, size = "title", id, class: extra = "" } = Astro.props;
+const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+
+const sizes = {
+  giant: "text-giant font-medium",
+  display: "text-display font-medium",
+  title: "text-title font-medium",
+  statement: "text-statement font-medium",
+  md: "text-xl font-medium leading-snug tracking-[-0.01em]",
+  sm: "text-base font-medium leading-snug",
+};
+---
+
+<Tag id={id} class:list={[sizes[size], extra]}><slot /></Tag>

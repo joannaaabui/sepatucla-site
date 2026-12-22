@@ -1,0 +1,23 @@
+---
+// Site footer. Appears once per page via Base.astro, pinned beneath the page sheet: the sheet lifts off it
+// at the end of the page (site directions, scroll, 2026-12-22; after the giant-wordmark footers of MOUTHWASH
+// Studio, Studio Freight and KOBU on Mobbin). One row of links, the email and the copyright, then the
+// wordmark cut off the bottom of the page. The wordmark is decorative (aria-hidden); the home link is the
+// "Sigma Eta Pi" in the header. On the alt surface so the sheet's edge reads; no rule.
+import { NAV_ITEMS } from "./Nav.astro";
+const year = new Date().getFullYear();
+---
+
+<footer class="sticky bottom-0 z-0 overflow-hidden bg-surface-alt">
+  <div class="mx-auto flex max-w-site flex-wrap items-center gap-x-8 gap-y-3 px-4 pb-4 pt-10 text-[0.9375rem] text-muted">
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-1">
+      <a href="/" class="transition-colors duration-fast ease-standard hover:text-ink">Home</a>
+      {NAV_ITEMS.map((item) => <a href={item.href} class="transition-colors duration-fast ease-standard hover:text-ink">{item.label}</a>)}
+    </nav>
+    <a href="mailto:recruitment@sigmaetapi.com" class="transition-colors duration-fast ease-standard hover:text-ink">recruitment@sigmaetapi.com</a>
+    <p class="text-xs sm:ml-auto">© {year} Sigma Eta Pi at UCLA. All rights reserved.</p>
+  </div>
+  <p aria-hidden="true" class="m-0 translate-y-[0.14em] whitespace-nowrap text-center text-[17vw] font-medium leading-[0.78] tracking-[-0.05em] text-ink">
+    SIGMA ETA PI
+  </p>
+</footer>

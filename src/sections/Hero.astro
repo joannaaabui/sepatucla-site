@@ -1,0 +1,38 @@
+---
+// Page opener for the chapter pages. align: left | center.  With a `media` slot it becomes two columns.
+// Slots: default (lede paragraph), actions (buttons), media (optional image/video).
+import Heading from "../components/Heading.astro";
+
+interface Props {
+  title: string;
+  align?: "left" | "center";
+  size?: "giant" | "display";
+}
+const { title, align = "left", size = "display" } = Astro.props;
+const hasMedia = Astro.slots.has("media");
+const centred = align === "center" && !hasMedia;
+---
+
+<section
+  aria-labelledby="hero-title"
+  class:list={[
+    "mx-auto max-w-site px-4 pb-12 pt-16 md:pt-24",
+    hasMedia && "grid items-center gap-10 md:grid-cols-2",
+    centred && "text-center",
+  ]}
+>
+  <div class:list={[centred && "mx-auto"]}>
+    <Heading level={1} size={size} id="hero-title">{title}</Heading>
+    {Astro.slots.has("default") && (
+      <div class:list={["mt-5 max-w-lede text-lg text-muted", centred && "mx-auto"]}>
+        <slot />
+      </div>
+    )}
+    {Astro.slots.has("actions") && (
+      <div class:list={["mt-8 flex flex-wrap gap-3", centred && "justify-center"]}>
+        <slot name="actions" />
+      </div>
+    )}
+  </div>
+  {hasMedia && <div><slot name="media" /></div>}
+</section>

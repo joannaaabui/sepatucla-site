@@ -1,0 +1,136 @@
+---
+// START YOUR FIRE — the refined hero ("The ledger, refined").
+// Builder 1 "The ledger" merged with enthusiast 1 "Contributors": monumental stacked headline over a
+// candid-photo field on the left, a ruled, numbered index of real people and their two things on the right.
+// One file for every width: the root is a container, and `@5xl:` (64rem) switches from the stacked mobile
+// layout to the two-column desktop one. No script. Rows are real links; portraits colour on hover/focus.
+// Renders inside ExplorationFrame at 1440×900 and 390×844.
+import { CAMPAIGN, HOMEPAGE } from "../../content";
+import { MEMBERS, CLASSES } from "../../../../data/members";
+import Button from "../../../../components/Button.astro";
+
+// ILLUSTRATIVE "two things going on" per person. members.ts has no `building` data yet.
+// TODO: replace with each member's real `building` line (two pursuits separated by " · ") before this ships.
+const THINGS = [
+  "Film photography · a consumer fintech app",
+  "DJ sets at Smokehouse · supply chain research",
+  "Ceramics · a climate-data startup",
+  "Vintage resale · product design",
+  "Choir · biotech lab on Thursdays",
+  "Streetwear archive · venture",
+  "Screenwriting · growth marketing",
+  "Marathons · a hardware prototype",
+];
+const rows = MEMBERS.slice(0, THINGS.length).map((m, i) => ({ ...m, things: m.building || THINGS[i] }));
+const className = (key: string) => CLASSES.find((c) => c.key === key)?.name ?? "";
+// Approved eyebrow is "Sigma Eta Pi · UCLA · Fall rush"; content.ts still carries the shorter draft.
+const EYEBROW = HOMEPAGE.hero.eyebrow.includes("Fall rush") ? HOMEPAGE.hero.eyebrow : `${HOMEPAGE.hero.eyebrow} · Fall rush`;
+const words = CAMPAIGN.headline.split(" ");
+const last = words.length - 1;
+---
+
+<section
+  aria-labelledby="r-h"
+  class="@container relative h-full w-full overflow-hidden bg-[var(--fire-black)] text-[var(--fire-cream)]"
+>
+  <!-- Photo field: placeholder for a candid, direct-flash photograph. Sits behind the type column. -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[62%] @5xl:inset-y-0 @5xl:right-[520px] @5xl:h-auto">
+    <div
+      class="absolute inset-0"
+      style="background:
+        radial-gradient(ellipse 70% 60% at 30% 70%, var(--fire-orange) 0%, var(--fire-vermilion) 28%, var(--fire-burgundy) 55%, var(--fire-black) 86%),
+        linear-gradient(180deg, transparent 0%, var(--fire-black) 100%);
+        background-blend-mode: normal, multiply;"
+    ></div>
+    <div class="absolute inset-0 opacity-60 mix-blend-screen" style="background: linear-gradient(100deg, transparent 58%, var(--fire-amber) 80%, transparent 94%);"></div>
+    <!-- darken the lower third so the headline sits on the darkest part of the frame -->
+    <div class="absolute inset-x-0 bottom-0 h-1/2" style="background: linear-gradient(180deg, transparent, var(--fire-black) 95%);"></div>
+    <p class="absolute right-8 top-20 hidden max-w-[250px] border border-[var(--fire-cream)]/40 px-3 py-2 font-mono text-[11px] uppercase leading-snug tracking-wider text-[var(--fire-cream)]/80 @5xl:block">
+      candid photo: a gathering outside at night, direct flash, people mid-conversation, subject low-left
+    </p>
+  </div>
+
+  <!-- analog grain over everything -->
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 z-20 h-full w-full opacity-[0.1] mix-blend-overlay">
+    <filter id="r-grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" /></filter>
+    <rect width="100%" height="100%" filter="url(#r-grain)"></rect>
+  </svg>
+
+  <div class="relative z-10 grid h-full grid-rows-[auto_minmax(0,1fr)] @5xl:grid-cols-[minmax(0,1fr)_520px] @5xl:grid-rows-1">
+    <!-- Words -->
+    <div class="flex flex-col justify-between px-5 pb-6 pt-5 @5xl:px-14 @5xl:pb-12 @5xl:pt-10">
+      <header class="flex items-center justify-between font-['General_Sans'] text-[13px] font-semibold uppercase tracking-[0.2em] @5xl:text-base">
+        <p>{EYEBROW}</p>
+      </header>
+
+      <div class="mt-8 @5xl:mt-0">
+        <h1 id="r-h" class="font-['General_Sans'] font-bold text-[80px] uppercase leading-[0.86] tracking-[-0.03em] @5xl:text-[160px]">
+          {words.map((w, i) => (
+            <span class:list={["block", i === last && "text-[var(--fire-vermilion)]"]}>{w}</span>
+          ))}
+        </h1>
+        <p class="mt-4 max-w-[560px] font-['General_Sans'] text-[24px] font-semibold leading-[1.05] @5xl:mt-7 @5xl:text-[38px]">
+          {CAMPAIGN.descriptor}
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 @5xl:mt-8">
+          <Button href={HOMEPAGE.hero.primary.href} size="lg" class="px-7 font-['General_Sans'] text-xl uppercase tracking-wider @5xl:text-2xl">
+            {HOMEPAGE.hero.primary.label}
+          </Button>
+          <a
+            href="#rush"
+            class="font-['General_Sans'] text-lg font-semibold uppercase tracking-wider text-[var(--fire-cream)] underline decoration-[var(--fire-amber)] underline-offset-[6px] transition-colors duration-fast ease-standard hover:text-[var(--fire-amber)] @5xl:text-xl"
+          >
+            {CAMPAIGN.secondaryCta.label}
+          </a>
+          <p class="basis-full font-['General_Sans'] text-[13px] uppercase tracking-[0.18em] text-[var(--fire-cream)]/60 @5xl:basis-auto @5xl:text-base">
+            {CAMPAIGN.dates.eventsRange} · {HOMEPAGE.rush.closes}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The index -->
+    <aside
+      aria-labelledby="r-index"
+      class="flex min-h-0 flex-col border-t border-[var(--fire-cream)]/20 bg-[var(--fire-black)] @5xl:border-l @5xl:border-t-0"
+    >
+      <div class="flex items-baseline justify-between border-b border-[var(--fire-cream)]/20 px-5 py-3 @5xl:px-8 @5xl:py-5">
+        <h2 id="r-index" class="font-['General_Sans'] text-[13px] font-bold uppercase tracking-[0.25em] @5xl:text-sm">Who's in the room</h2>
+        <p class="font-['General_Sans'] text-[13px] uppercase tracking-[0.15em] text-[var(--fire-cream)]/55">
+          {MEMBERS.length} members · {CLASSES.length} classes
+        </p>
+      </div>
+      <ol class="min-h-0 flex-1 overflow-hidden">
+        {rows.map((m, i) => (
+          <li class:list={[i >= 4 && "hidden @5xl:block"]}>
+            <a
+              href="/people"
+              class="group flex items-center gap-4 border-b border-[var(--fire-cream)]/15 px-5 py-2.5 no-underline transition-colors duration-base ease-standard hover:bg-[var(--fire-burgundy)]/40 @5xl:gap-5 @5xl:px-8 @5xl:py-[17px]"
+            >
+              <span class="w-6 font-['General_Sans'] text-base font-bold tabular-nums text-[var(--fire-cream)]/45 transition-colors duration-fast ease-standard group-hover:text-[var(--fire-amber)] group-focus-visible:text-[var(--fire-amber)] @5xl:text-xl">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <img
+                src={m.photo}
+                alt=""
+                width="44"
+                height="56"
+                loading="lazy"
+                class="h-12 w-10 shrink-0 object-cover object-top grayscale contrast-125 transition-[filter] duration-base ease-standard group-hover:grayscale-0 group-focus-visible:grayscale-0 @5xl:h-14 @5xl:w-11"
+              />
+              <span class="min-w-0">
+                <span class="block font-['General_Sans'] text-[20px] font-bold uppercase leading-none tracking-wide transition-colors duration-fast ease-standard group-hover:text-[var(--fire-amber)] @5xl:text-[24px]">
+                  {m.name}
+                  <span class="ml-2 text-[11px] font-semibold tracking-[0.15em] text-[var(--fire-cream)]/45 @5xl:text-xs">{className(m.cls)}</span>
+                </span>
+                <span class="mt-1 block truncate font-['General_Sans'] text-[15px] text-[var(--fire-cream)]/65 transition-colors duration-fast ease-standard group-hover:text-[var(--fire-cream)] @5xl:text-[17px]">
+                  {m.things}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+// The campaign's block button: the "light" treatment from the kinetic exploration (after Figma's "Get started
+// for free", Mobbin, 2026-12-22). A solid, square-cornered block in the display face, the label at medium
+// weight on a slim box: brutal by shape, light by weight. It is campaign-only (Clash Display, square corners)
+// so it lives here rather than as a variant of the chapter's pill Button (DESIGN.md: a campaign never edits a
+// shared file to get its look). No shadow, no gradient, no glow; hover is a colour change only.
+//   tone "field" — on the orange field: burgundy block, cream label, vermilion on hover (no vermilion text on
+//                  orange: docs/design-decisions.md).
+//   tone "dark"  — on the black field: vermilion block, cream label, burgundy on hover.
+interface Props { href: string; label: string; tone?: "field" | "dark"; class?: string }
+const { href, label, tone = "field", class: extra = "" } = Astro.props;
+
+const base =
+  "campaign-cta inline-flex items-center no-underline whitespace-nowrap uppercase leading-none tracking-[-0.01em] " +
+  "px-5 py-2.5 text-[24px] transition-colors duration-base ease-standard active:translate-y-px @5xl:px-6 @5xl:py-3 @5xl:text-[36px]";
+const tones = {
+  field: "bg-[var(--fire-burgundy)] text-[var(--fire-cream)] hover:bg-[var(--fire-vermilion)]",
+  dark: "bg-[var(--fire-vermilion)] text-[var(--fire-cream)] hover:bg-[var(--fire-burgundy)]",
+};
+---
+
+<a href={href} class:list={[base, tones[tone], extra]}>{label}</a>
+
+<style>
+  .campaign-cta { font-family: var(--font-campaign-display); font-weight: 500; }
+</style>

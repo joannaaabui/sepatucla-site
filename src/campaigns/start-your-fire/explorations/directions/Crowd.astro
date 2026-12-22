@@ -1,0 +1,51 @@
+---
+// Direction 4 — "The crowd" (Nite Riot): a wall of people. Twelve tiles of footage the chapter has
+// filmed, each a face or a moment, duotoned to the palette so they read as one; the headline and the
+// action sit on top of the whole wall. Tiles arrive one after another.
+import { COPY, photo } from "./copy";
+import Button from "../../../../components/Button.astro";
+import Grain from "./Grain.astro";
+const tiles = Array.from({ length: 12 }, (_, i) => photo(`crowd-${i}`, 600, 500));
+---
+
+<section
+  aria-labelledby="cw-h"
+  class="cw @container relative h-full w-full overflow-hidden bg-[var(--fire-black)] font-['General_Sans'] text-[var(--fire-cream)]"
+>
+  <div aria-hidden="true" class="absolute inset-0 grid grid-cols-3 grid-rows-4 gap-[3px] @5xl:grid-cols-4 @5xl:grid-rows-3">
+    {tiles.map((src, i) => (
+      <figure class="cw-tile relative overflow-hidden bg-[var(--fire-burgundy)]" style={`--i:${i}`}>
+        <img src={src} alt="" class="h-full w-full object-cover grayscale contrast-125" />
+        <div class="absolute inset-0 bg-[var(--fire-vermilion)] mix-blend-multiply"></div>
+      </figure>
+    ))}
+  </div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[var(--fire-black)]/45"></div>
+  <Grain opacity={0.14} />
+
+  <div class="cw-copy relative z-10 flex h-full flex-col items-center justify-center px-5 text-center @5xl:px-12">
+    <h1 id="cw-h" class="text-[66px] font-bold uppercase leading-[0.88] tracking-[-0.03em] @5xl:text-[150px]">
+      {COPY.headline}
+    </h1>
+    <p class="mt-4 max-w-[340px] text-[17px] font-medium leading-snug @5xl:mt-6 @5xl:max-w-[560px] @5xl:text-[24px]">{COPY.descriptor}</p>
+    <div class="mt-7 flex flex-col items-center gap-3 @5xl:mt-9 @5xl:flex-row @5xl:gap-8">
+      <Button href={COPY.primary.href} size="lg" class="px-8 text-lg font-semibold @5xl:text-xl">{COPY.primary.label}</Button>
+      <a href={COPY.secondary.href} class="text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-amber)] @5xl:text-lg">{COPY.secondary.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @property --cw-intro { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .cw { animation: cw-intro 2.4s cubic-bezier(0.3, 0, 0, 1) both; }
+  @keyframes cw-intro { from { --cw-intro: 0; } to { --cw-intro: 1; } }
+  .cw-tile {
+    --d: clamp(0, (var(--cw-intro) - var(--i) * 0.045) / 0.35, 1);
+    opacity: var(--d);
+  }
+  .cw-copy {
+    --d: clamp(0, (var(--cw-intro) - 0.55) / 0.4, 1);
+    opacity: var(--d);
+    transform: translateY(calc(20px * (1 - var(--d))));
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+// Round three: footage without its control. The hero marks its root with `data-footage` and places one
+// <FootageToggle /> wherever the control should sit; that one button drives every video under the root,
+// so a hero with a field and an inset still has a single pause (WCAG 2.2.2). Poster underneath, video
+// over it once it plays, no autoplay under reduced motion.
+import { REEL } from "../directions/copy";
+
+interface Props {
+  src?: string;
+  poster: string;
+  mediaClass?: string;
+}
+const { src = REEL.src, poster, mediaClass = "" } = Astro.props;
+---
+
+<img src={poster} alt="" class:list={["absolute inset-0 h-full w-full object-cover", mediaClass]} />
+<video
+  class:list={["footage-video absolute inset-0 h-full w-full object-cover", mediaClass]}
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="metadata"
+  aria-hidden="true"
+  tabindex="-1"
+>
+  <source src={`${src}.webm`} type="video/webm" />
+  <source src={`${src}.mp4`} type="video/mp4" />
+</video>
+
+<style>
+  .footage-video { opacity: 0; transition: opacity var(--duration-slow) var(--ease-standard); }
+  .footage-video[data-playing="true"] { opacity: 1; }
+</style>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>("[data-footage]").forEach((root) => {
+    const videos = [...root.querySelectorAll<HTMLVideoElement>("video.footage-video")];
+    const toggle = root.querySelector<HTMLButtonElement>("[data-footage-toggle]");
+    const label = toggle?.querySelector<HTMLElement>("span");
+    if (!videos.length || !toggle || !label) return;
+    const paused = () => videos.every((v) => v.paused);
+    const sync = () => {
+      label.textContent = paused() ? "Play video" : "Pause video";
+      toggle.setAttribute("aria-pressed", String(!paused()));
+    };
+    const ready = () => { root.dataset.footageReady = "true"; sync(); };
+    videos.forEach((v) => {
+      v.addEventListener("loadedmetadata", ready);
+      if (v.readyState >= HTMLMediaElement.HAVE_METADATA) ready();
+      v.addEventListener("playing", () => { v.dataset.playing = "true"; sync(); });
+      v.addEventListener("pause", sync);
+      if (reduce) { v.pause(); v.removeAttribute("autoplay"); }
+    });
+    toggle.addEventListener("click", () => {
+      const p = paused();
+      videos.forEach((v) => { if (p) v.play(); else v.pause(); });
+    });
+    sync();
+  });
+</script>
