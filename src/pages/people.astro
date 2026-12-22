@@ -12,17 +12,19 @@ import { APPLY } from "../data/site";
   description="The active members of Sigma Eta Pi, UCLA's co-ed entrepreneurship fraternity."
 >
   <!-- 1. Hero: say what this page is and why it matters -->
-  <Hero title="People">
+  <Hero title="People" size="display" align="center">
     {/* TODO copy: one sentence that frames the chapter for a prospective member. */}
-    The students building Sigma Eta Pi at UCLA right now: who is in it and what they are working on.
-    <dl slot="actions" aria-label="Chapter at a glance" class="flex flex-wrap gap-10">
+    <p class="text-statement">
+      The students building Sigma Eta Pi at UCLA right now: who is in it and what they are working on.
+    </p>
+    <dl slot="actions" aria-label="Chapter at a glance" class="flex flex-wrap justify-center gap-x-16 gap-y-6">
       <div class="flex flex-col-reverse">
-        <dt class="text-sm text-muted">Active members</dt>
-        <dd class="text-3xl font-semibold">{MEMBERS.length}</dd>
+        <dt class="text-muted">Active members</dt>
+        <dd class="text-title font-medium">{MEMBERS.length}</dd>
       </div>
       <div class="flex flex-col-reverse">
-        <dt class="text-sm text-muted">Active classes</dt>
-        <dd class="text-3xl font-semibold">{CLASSES.length}</dd>
+        <dt class="text-muted">Active classes</dt>
+        <dd class="text-title font-medium">{CLASSES.length}</dd>
       </div>
     </dl>
   </Hero>
