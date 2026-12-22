@@ -1,7 +1,8 @@
 ---
 // /recruitment: rush schedule and application details for the current cycle, on the same system as the
-// homepage. The kinetic stack opens the page on the campaign's black field (the ink stays vermilion; no reel),
-// then the schedule tiles and the closing, on the chapter tokens, all from the campaign's content.ts.
+// homepage. The whole page is on the campaign theme (Joanna, 2026-12-22: dark throughout, nav included):
+// the kinetic stack opens on the black field (the ink stays vermilion; no reel), then the schedule tiles and
+// the closing on the same field, all from the campaign's content.ts.
 import Base from "../layouts/Base.astro";
 import KineticHero from "../campaigns/start-your-fire/KineticHero.astro";
 import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
@@ -13,23 +14,21 @@ import { CAMPAIGN, HOMEPAGE, RECRUITMENT } from "../campaigns/start-your-fire/co
 const { hero, rush, finalCta } = RECRUITMENT;
 ---
 
-<Base title={RECRUITMENT.title} description={RECRUITMENT.description} navCta={HOMEPAGE.navCta}>
+<Base title={RECRUITMENT.title} description={RECRUITMENT.description} theme={CAMPAIGN.slug} navCta={HOMEPAGE.navCta}>
   <Fragment slot="head">
     <link rel="preload" href="/fonts/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   </Fragment>
 
   <!-- The opener: the kinetic stack on the dark field -->
-  <div data-theme={CAMPAIGN.slug}>
-    <KineticHero
-      title={hero.title}
-      nights={hero.nights}
-      nightsHref={hero.nightsHref}
-      primary={hero.primary}
-      secondary={hero.secondary}
-      field="dark"
-    />
-  </div>
+  <KineticHero
+    title={hero.title}
+    nights={hero.nights}
+    nightsHref={hero.nightsHref}
+    primary={hero.primary}
+    secondary={hero.secondary}
+    field="dark"
+  />
 
   <!-- The schedule -->
   <RecruitmentTimeline id="rush" title={rush.title} subtitle={rush.body} events={rush.events}>
@@ -40,3 +39,11 @@ const { hero, rush, finalCta } = RECRUITMENT;
   <!-- The application -->
   <CTA id="apply" title={finalCta.title} body={finalCta.body} primary={finalCta.primary} note={finalCta.closes} />
 </Base>
+
+<style is:global>
+  /* Lighter secondary text on the dark field, for legibility (Joanna, 2026-12-22). Scoped to this page
+     by Astro's per-page CSS; fold into theme.css when that file is next edited. */
+  html[data-theme="start-your-fire"] {
+    --muted: #d3c6b5;
+  }
+</style>

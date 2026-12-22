@@ -25,7 +25,7 @@ export const CAMPAIGN = {
   ],
   // One primary label everywhere (website-copy.md, Global) and one secondary label; the secondary
   // points at the homepage schedule from other pages, and at /recruitment from the nav.
-  cta: { href: "https://airtable.com/appSnX1iSjVDpRnfu/pagx7m7xtSaUQWM4S/form", label: "Apply to SEP" } as Action,
+  cta: { href: "https://airtable.com/appSnX1iSjVDpRnfu/pagx7m7xtSaUQWM4S/form", label: "Apply" } as Action,
   secondaryCta: { href: "/#rush", label: "See the schedule" } as Action,
   // Fall 2026 (docs/creative-brief.md, Dates).
   dates: { applicationsDue: "Sep 29, 11:30 PM", eventsRange: "Sep 28 – Oct 1" },
@@ -67,7 +67,7 @@ export const HERO = {
 // and who make each other's lives more interesting. Event first, then the chapter.
 // Everything in [brackets] is a placeholder to replace with verified SEP assets before publishing.
 export const HOMEPAGE = {
-  navCta: { href: CAMPAIGN.cta.href, label: "Apply to SEP" } as Action,
+  navCta: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
 
   // §01 as approved: the kinetic hero renders only the stack (HERO above), but these rows are approved copy
   // and the explorations read them, so they stay transcribed here.
@@ -75,7 +75,7 @@ export const HOMEPAGE = {
     eyebrow: "Sigma Eta Pi · UCLA · Fall rush",
     eventLine: `${CAMPAIGN.dates.eventsRange} · Applications close ${CAMPAIGN.dates.applicationsDue}`,
     lede: "UCLA's entrepreneurship fraternity, for founders, musicians, designers and people who haven't decided yet.",
-    primary: { href: CAMPAIGN.cta.href, label: "Apply to SEP" } as Action,
+    primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
     secondary: { href: "#rush", label: "See the schedule" } as Action,
     indexHeading: "Who's in the room",
   },
@@ -134,7 +134,7 @@ export const HOMEPAGE = {
   finalCta: {
     title: "Start somewhere.",
     body: "Whether you're pursuing something you love or still figuring out what that is, we'd love to meet you.",
-    primary: { href: CAMPAIGN.cta.href, label: "Apply to SEP" } as Action,
+    primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
     secondary: { href: "#rush", label: "See the schedule" } as Action,
     closes: `Applications close ${CAMPAIGN.dates.applicationsDue}.`,
   },
