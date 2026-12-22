@@ -17,16 +17,10 @@ const { hero, rush, positioning, work, community, finalCta } = HOMEPAGE;
 ---
 
 <Base title="Start your fire" description={CAMPAIGN.positioning} theme={CAMPAIGN.slug} navCta={HOMEPAGE.navCta}>
-  <Fragment slot="head">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
-  </Fragment>
-
   <!-- 01 Hero: who are these people? -->
   <Hero title={CAMPAIGN.headline} eyebrow={hero.eyebrow} size="display">
-    <p class="font-display text-2xl leading-tight md:text-3xl">{CAMPAIGN.descriptor}</p>
-    <p class="mt-4 text-muted">{hero.lede}</p>
+    <p class="text-statement font-medium">{CAMPAIGN.descriptor}</p>
+    <p class="mt-5 text-muted">{hero.lede}</p>
     <Fragment slot="actions">
       <Button href={hero.primary.href} size="lg">{hero.primary.label}</Button>
       <Link href={hero.secondary.href} variant="arrow" class="self-center">{hero.secondary.label}</Link>

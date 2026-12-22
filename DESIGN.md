@@ -74,11 +74,12 @@ fetches or knows which campaign it is on.
 | --- | --- | --- |
 | `Button` | `primary` `secondary` `ghost` × `sm` `md` `lg`, `disabled` | Pills at weight 500; `secondary` is a surface-alt pill. Renders `<a>` with `href`, else `<button>` |
 | `Link` | `default` (weight 500, no underline) `arrow` | `external` adds rel/target |
-| `Heading` | `level` 1–6 × `size` display/xl/lg/md/sm, `eyebrow` | Level is semantics, size is looks |
+| `Heading` | `level` 1–6 × `size` display/xl/lg/md/sm, `eyebrow` | Level is semantics, size is looks. `display` is the Gallery step at weight 500 |
 | `SectionHeader` | — | Heading + subtitle at the top of a section |
 | `EventCard` | `card` `row` | `card` is a flat surface-alt tile, 12px radius, title at the statement step; `inviteOnly` is a muted line; `row` is used inside timelines |
 | `Media` | `video` `square` `portrait` `wide` | Image via `src`, anything else via slot |
 | `MemberCard` | filled / with `role` / placeholder | Vue, shared by directory and sections. 4:5 photo at 8px, no well, no border; name at 600 over one muted line. The directory lays cards in a regular 2 / 3 / 4 grid under a title-step class heading |
+| `ProjectReel` | `fit` viewport/parent | Vue. The Building page's looping, scroll-driven list of projects, after auge-xp.com/works: wheel, drag and arrow keys move it, a click jumps, the active title grows to the title step beside the media, a band of ink tracks progress and the text inverts over it. Takes `projects: Project[]`, `title`, `subtitle` |
 | `Nav`, `Footer` | — | Rendered once by `Base.astro`. Header: People, Alumni and Recruitment left, wordmark centred, Apply to SEP right (default from `src/data/site.ts`, overridable per campaign), no rule; footer: centred column under the one rule |
 
 Variant pattern: a `base` class string plus a `variants` map keyed by prop. Add a variant by
@@ -135,7 +136,9 @@ added later, stories replace the component half of this page; the token and sect
 - **No content collections.** Typed TS modules (`members.ts`, `content.ts`) are simpler for a
   handful of pages and give autocomplete. Revisit if campaigns grow past a few files each.
 - **No icon, animation or component library.** Nothing yet needs one.
-- **Vue only for interaction.** Astro components are zero-JS; the directory's search is the only
-  thing that needs a framework.
+- **Vue only for interaction.** Astro components are zero-JS; the directory's search and the
+  Building reel are the only things that need a framework.
+- **A page may be the viewport.** `Base.astro` takes `footer={false}` for a page that fills the window
+  under the header and takes the wheel itself (`/building`); every other page keeps the footer.
 - **Photos are hotlinked from the old Framer site.** Move them to `public/people/` before the
   Framer site is shut down.

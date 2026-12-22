@@ -55,7 +55,7 @@ Approved by Joanna and applied as one change. Checked on `/design-system`, `/`, 
 (70 KB, from the `geist` npm package 1.10.0, SIL OFL, licence beside it), body tracking is on,
 and the chapter display step measures at its new size. One addition the proposal did not list:
 the homepage still uses the shared `Hero` section at the display size, so
-`src/campaigns/start-your-fire/theme.css` now carries the old display values under its
+`src/campaigns/start-your-fire/theme.css` now carries the old display values under its (Superseded 2026-12-22: the homepage is on the foundations and the theme is colour only.)
 `[data-theme]` to keep the campaign headline exactly as it was. That override goes when the
 bespoke hero replaces the shared section.
 
