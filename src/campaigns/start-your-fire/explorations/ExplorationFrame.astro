@@ -1,0 +1,49 @@
+---
+// Fixed-size comparison frame: renders a hero at exactly 1440×900 and scales it to fit,
+// with the rationale beside it. Every exploration uses this so they compare like for like.
+import type { ExplorationMeta } from "./types";
+
+interface Props extends ExplorationMeta {
+  index: number;
+  audienceKey: string;
+}
+const { index, audienceKey, title, rationale, storytelling, references = [] } = Astro.props;
+const id = `${audienceKey}-${index}`;
+---
+
+<article id={id} class="grid gap-6 border-t border-line py-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+  <div class="min-w-0">
+    <p class="mb-3 text-xs uppercase tracking-widest text-muted">
+      {audienceKey} · {index} · 1440 × 900
+    </p>
+    <div class="exploration-viewport overflow-hidden rounded-lg border border-line" data-w="1440" data-h="900">
+      <div class="exploration-scale origin-top-left" style="width:1440px;height:900px">
+        <div data-theme="start-your-fire" class="relative h-[900px] w-[1440px] overflow-hidden bg-surface text-ink">
+          <slot />
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="text-sm">
+    <h3 class="text-lg font-semibold leading-snug">{title}</h3>
+    {storytelling && <p class="mt-2 font-medium">{storytelling}</p>}
+    <p class="mt-3 text-muted">{rationale}</p>
+    {references.length > 0 && (
+      <div class="mt-4">
+        <p class="text-xs uppercase tracking-widest text-muted">References</p>
+        <ul class="mt-1 space-y-1">
+          {references.map((r) => (
+            <li>
+              {r.url ? (
+                <a href={r.url} rel="noopener" target="_blank" class="underline underline-offset-2">{r.label}</a>
+              ) : (
+                r.label
+              )}
+              {r.note && <span class="text-muted"> — {r.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </aside>
+</article>

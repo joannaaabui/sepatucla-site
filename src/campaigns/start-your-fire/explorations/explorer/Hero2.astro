@@ -1,0 +1,112 @@
+---
+// The curious explorer — exploration 2: "Passed along."
+// Night hero. The promise line leads the secondary hierarchy, and a strip of real people stands along the
+// bottom like a room you have just walked into. A warm light follows the cursor and whoever it reaches
+// lights up — fire as something handed to you, not something you need to arrive with.
+// Member headshots stand in for candid, flash-lit group photography that does not exist yet.
+// Renders inside a 1440×900 frame (see ExplorationFrame.astro).
+import { CAMPAIGN } from "../../content";
+import { MEMBERS } from "../../../../data/members";
+import Button from "../../../../components/Button.astro";
+
+// Nine people spread across pledge classes; alternating tilt so the row reads as a crowd, not a grid.
+const picks = [0, 8, 14, 23, 31, 40, 48, 55, 63].map((i) => MEMBERS[i % MEMBERS.length]);
+const tilts = [-4, 3, -2, 5, -3, 2, -5, 4, -1];
+---
+
+<section
+  id="x2-hero"
+  aria-labelledby="x2-headline"
+  class="relative h-full w-full overflow-hidden bg-surface text-ink [--mx:1100px] [--my:700px]"
+>
+  <!-- cursor-following heat. Sits under the text, over the backdrop; blends with the portraits. -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute left-[var(--mx)] top-[var(--my)] h-[720px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--fire-orange)_0%,var(--fire-vermilion)_35%,transparent_72%)] opacity-70 mix-blend-screen blur-2xl transition-[left,top] duration-slow ease-standard"
+  ></div>
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.12] mix-blend-overlay">
+    <filter id="x2-grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" /></filter>
+    <rect width="100%" height="100%" filter="url(#x2-grain)"></rect>
+  </svg>
+
+  <header class="absolute inset-x-0 top-0 flex items-center justify-between px-16 pt-9 font-['Barlow_Condensed'] text-[17px] font-semibold uppercase tracking-[0.18em] text-muted">
+    <p>{CAMPAIGN.org} · Fall rush</p>
+    <p>Events {CAMPAIGN.dates.eventsRange} · Apps due {CAMPAIGN.dates.applicationsDue}</p>
+  </header>
+
+  <!-- words: headline monumental, promise as the lead secondary line -->
+  <div class="absolute left-16 top-[112px] right-16">
+    <h1 id="x2-headline" class="font-display text-[176px] leading-[0.9] tracking-[-0.01em] text-[var(--fire-cream)]">
+      {CAMPAIGN.headline}
+    </h1>
+    <div class="mt-5 grid grid-cols-[1fr_380px] items-end gap-12">
+      <div>
+        <p class="font-['Barlow_Condensed'] text-[38px] font-semibold leading-none text-[var(--fire-amber)]">{CAMPAIGN.descriptor}</p>
+        <p class="mt-5 max-w-[720px] font-['Barlow_Condensed'] text-[34px] font-normal leading-[1.1]">{CAMPAIGN.promise}</p>
+      </div>
+      <div class="flex flex-col items-start gap-3 pb-1">
+        <Button href={CAMPAIGN.cta.href} size="lg" class="px-8 font-['Barlow_Condensed'] text-[24px] uppercase tracking-wide">
+          {CAMPAIGN.cta.label}
+        </Button>
+        <p class="font-['Barlow_Condensed'] text-[16px] uppercase tracking-[0.14em] text-muted">
+          Move your cursor across the room. That's roughly how it works here.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- the room: nine people along the bottom, lit by whatever is near them -->
+  <ul class="absolute inset-x-12 bottom-14 flex items-end justify-between" aria-label="Members of SEP">
+    {picks.map((m, i) => (
+      <li
+        data-card
+        class:list={[
+          "group relative w-[132px] rotate-[var(--tilt)] transition-transform duration-base ease-emphasized",
+          "hover:rotate-0 hover:-translate-y-3 [&.is-lit]:rotate-0 [&.is-lit]:-translate-y-3",
+        ]}
+        style={`--tilt:${tilts[i]}deg`}
+      >
+        <div class="aspect-[3/4] overflow-hidden rounded-sm border border-line bg-surface-alt shadow-[0_18px_40px_rgba(0,0,0,0.5)] transition-[box-shadow] duration-base ease-standard group-hover:shadow-[0_0_0_2px_var(--fire-amber),0_18px_40px_rgba(0,0,0,0.5)] group-[.is-lit]:shadow-[0_0_0_2px_var(--fire-amber),0_18px_40px_rgba(0,0,0,0.5)]">
+          <img
+            src={m.photo}
+            alt=""
+            loading="lazy"
+            class="h-full w-full object-cover grayscale contrast-125 transition-[filter] duration-slow ease-standard group-hover:grayscale-0 group-hover:contrast-100 group-[.is-lit]:grayscale-0 group-[.is-lit]:contrast-100"
+          />
+        </div>
+        <p class="mt-2 truncate font-['Barlow_Condensed'] text-[15px] font-semibold uppercase tracking-[0.1em] text-muted transition-colors duration-base ease-standard group-hover:text-[var(--fire-amber)] group-[.is-lit]:text-[var(--fire-amber)]">
+          {m.name}
+        </p>
+      </li>
+    ))}
+  </ul>
+  <p class="absolute bottom-5 left-12 font-['Barlow_Condensed'] text-[12px] uppercase tracking-[0.18em] text-muted/70">
+    Placeholder: member headshots stand in for candid flash-lit group photos
+  </p>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-[linear-gradient(90deg,transparent,var(--fire-vermilion),var(--fire-amber),transparent)]"></div>
+</section>
+
+<script>
+  // Cursor-following heat: moves the glow and lights whichever portraits are within reach.
+  // The frame is CSS-scaled to fit, so pointer coordinates are converted back into the 1440-wide design space.
+  const root = document.getElementById("x2-hero");
+  if (root) {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-card]"));
+    const REACH = 230;
+    root.addEventListener("pointermove", (e) => {
+      const r = root.getBoundingClientRect();
+      const scale = r.width / 1440 || 1;
+      const x = (e.clientX - r.left) / scale;
+      const y = (e.clientY - r.top) / scale;
+      root.style.setProperty("--mx", `${x}px`);
+      root.style.setProperty("--my", `${y}px`);
+      for (const card of cards) {
+        const c = card.getBoundingClientRect();
+        const cx = (c.left + c.width / 2 - r.left) / scale;
+        const cy = (c.top + c.height / 2 - r.top) / scale;
+        card.classList.toggle("is-lit", Math.hypot(cx - x, cy - y) < REACH);
+      }
+    });
+    root.addEventListener("pointerleave", () => cards.forEach((c) => c.classList.remove("is-lit")));
+  }
+</script>

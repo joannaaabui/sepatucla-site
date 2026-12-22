@@ -1,0 +1,98 @@
+---
+// The cultural enthusiast — exploration 1: "Contributors".
+// An editorial cover: one cinematic frame, a masthead of real people listed like a magazine's contributors.
+// Renders inside a 1440×900 frame (see ExplorationFrame.astro).
+import { CAMPAIGN } from "../../content";
+import { MEMBERS } from "../../../../data/members";
+import Button from "../../../../components/Button.astro";
+
+// ILLUSTRATIVE "two things going on" per contributor. members.ts has no `building` data yet;
+// TODO: replace with each member's real pursuits before this ships.
+const THINGS = [
+  "Film photography · consumer fintech",
+  "DJ sets at Smokehouse · supply chain",
+  "Ceramics · a climate-data startup",
+  "Vintage resale · product design",
+  "Choir · biotech research",
+  "Streetwear archive · venture",
+  "Screenwriting · growth marketing",
+  "Marathons · a hardware company",
+];
+const contributors = MEMBERS.slice(0, 8).map((m, i) => ({ ...m, things: m.building || THINGS[i] }));
+---
+
+<div class="relative h-full w-full overflow-hidden bg-[var(--fire-black)] text-[var(--fire-cream)]">
+  <!-- Masthead strip -->
+  <header class="absolute inset-x-0 top-0 z-20 flex h-14 items-center justify-between border-b border-[var(--fire-cream)]/25 px-8 font-['Barlow_Condensed'] text-sm font-semibold uppercase tracking-[0.2em]">
+    <span>{CAMPAIGN.org}</span>
+    <span class="text-[var(--fire-amber)]">Issue 01 · {CAMPAIGN.positioning}</span>
+    <span>Rush · {CAMPAIGN.dates.eventsRange}</span>
+  </header>
+
+  <!-- Feature photograph (placeholder) -->
+  <div class="absolute inset-y-0 left-0 w-[960px]">
+    <div
+      class="absolute inset-0"
+      style="background:
+        radial-gradient(ellipse 70% 60% at 28% 72%, var(--fire-orange) 0%, var(--fire-vermilion) 28%, var(--fire-burgundy) 55%, var(--fire-black) 85%),
+        linear-gradient(180deg, transparent 0%, var(--fire-black) 100%);
+        background-blend-mode: normal, multiply;"
+      role="img"
+      aria-label="Placeholder for a candid photograph"
+    ></div>
+    <!-- light leak -->
+    <div class="absolute inset-0 opacity-70 mix-blend-screen" style="background: linear-gradient(100deg, transparent 55%, var(--fire-amber) 78%, transparent 92%);"></div>
+    <!-- grain -->
+    <svg class="absolute inset-0 h-full w-full opacity-[0.18] mix-blend-overlay" aria-hidden="true">
+      <filter id="grain-1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /></filter>
+      <rect width="100%" height="100%" filter="url(#grain-1)" />
+    </svg>
+    <p class="absolute right-6 top-20 max-w-[260px] border border-[var(--fire-cream)]/40 px-3 py-2 font-mono text-[11px] uppercase leading-snug tracking-wider text-[var(--fire-cream)]/80">
+      candid photo: four members outside a Westwood storefront at night, direct flash, motion blur on the edges
+    </p>
+  </div>
+
+  <!-- Cover lines -->
+  <div class="absolute bottom-14 left-12 z-10 w-[880px]">
+    <p class="mb-4 font-['Barlow_Condensed'] text-xl font-semibold uppercase tracking-[0.25em] text-[var(--fire-amber)]">
+      Fall rush · applications due {CAMPAIGN.dates.applicationsDue}
+    </p>
+    <h1 class="font-display text-[196px] uppercase leading-[0.84] tracking-[-0.01em]">
+      {CAMPAIGN.headline}
+    </h1>
+    <p class="mt-6 font-['Barlow_Condensed'] text-[40px] font-semibold leading-none text-[var(--fire-cream)]">
+      {CAMPAIGN.descriptor}
+    </p>
+    <div class="mt-8 flex items-center gap-6">
+      <Button href={CAMPAIGN.cta.href} size="lg" class="px-8 uppercase tracking-wider font-['Barlow_Condensed'] text-xl">{CAMPAIGN.cta.label}</Button>
+      <a href={CAMPAIGN.secondaryCta.href} class="font-['Barlow_Condensed'] text-xl font-semibold uppercase tracking-wider underline decoration-[var(--fire-amber)] underline-offset-[6px] transition-colors duration-fast ease-standard hover:text-[var(--fire-amber)]">
+        {CAMPAIGN.secondaryCta.label}
+      </a>
+    </div>
+  </div>
+
+  <!-- Contributors masthead -->
+  <aside class="absolute inset-y-14 right-0 z-10 flex w-[480px] flex-col border-l border-[var(--fire-cream)]/25 bg-[var(--fire-black)]" aria-labelledby="contributors-1">
+    <div class="flex items-baseline justify-between border-b border-[var(--fire-cream)]/25 px-8 py-5">
+      <h2 id="contributors-1" class="font-['Barlow_Condensed'] text-sm font-semibold uppercase tracking-[0.25em]">In this issue</h2>
+      <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--fire-cream)]/50">{MEMBERS.length} contributors</span>
+    </div>
+    <ol class="flex-1">
+      {contributors.map((m, i) => (
+        <li>
+          <a href="/people" class="group flex items-center gap-5 border-b border-[var(--fire-cream)]/15 px-8 py-[14px] no-underline transition-colors duration-base ease-standard hover:bg-[var(--fire-burgundy)]/40">
+            <span class="w-6 font-mono text-[11px] text-[var(--fire-cream)]/50">{String(i + 1).padStart(2, "0")}</span>
+            <img src={m.photo} alt="" width="48" height="60" class="h-[60px] w-12 shrink-0 object-cover grayscale contrast-125 transition-[filter,transform] duration-base ease-emphasized group-hover:scale-110 group-hover:grayscale-0 group-focus-visible:grayscale-0" />
+            <span class="min-w-0">
+              <span class="block font-['Barlow_Condensed'] text-[26px] font-bold uppercase leading-none transition-colors duration-fast ease-standard group-hover:text-[var(--fire-amber)]">{m.name}</span>
+              <span class="mt-1 block truncate text-sm text-[var(--fire-cream)]/60">{m.things}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="border-t border-[var(--fire-cream)]/25 px-8 py-6 font-['Barlow_Condensed'] text-[28px] font-bold italic leading-tight text-[var(--fire-orange)]">
+      {CAMPAIGN.supporting[1]}
+    </p>
+  </aside>
+</div>

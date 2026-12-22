@@ -1,0 +1,93 @@
+---
+// The cultural enthusiast — exploration 3: "Matchbooks".
+// The promise leads: a trade between two people's worlds. Members are matchbooks you pick up and turn over.
+// Cream panel for the conversation, dark panel for the objects. Interaction: cards flip on hover / focus.
+// Renders inside a 1440×900 frame (see ExplorationFrame.astro).
+import { CAMPAIGN } from "../../content";
+import { MEMBERS } from "../../../../data/members";
+import Button from "../../../../components/Button.astro";
+
+// ILLUSTRATIVE "I'll take you to…" lines. members.ts has no `building` data yet; TODO: replace with real ones.
+const TAKES = [
+  "a 35mm darkroom in Culver City",
+  "a Tuesday set at Smokehouse",
+  "the ceramics studio after hours",
+  "the Rose Bowl flea at 6 a.m.",
+  "a choir rehearsal in Schoenberg",
+  "an archive of 90s Japanese denim",
+];
+const books = MEMBERS.slice(16, 22).map((m, i) => ({ ...m, take: TAKES[i] }));
+const lean = [-2, 1.5, -1, 2, -1.5, 1];
+---
+
+<div class="relative grid h-full w-full grid-cols-[600px_840px] overflow-hidden">
+  <!-- Conversation -->
+  <section class="relative flex flex-col justify-between bg-[var(--fire-cream)] px-14 py-12 text-[var(--fire-black)]" aria-labelledby="hero3-headline">
+    <p class="font-['Barlow_Condensed'] text-base font-semibold uppercase tracking-[0.3em] text-[var(--fire-burgundy)]">{CAMPAIGN.org} · Fall rush</p>
+
+    <div>
+      <p class="max-w-[500px] font-['Barlow_Condensed'] text-[52px] font-bold leading-[0.98] tracking-tight">
+        {CAMPAIGN.promise}
+      </p>
+      <h1 id="hero3-headline" class="font-display mt-10 text-[118px] uppercase leading-[0.86] text-[var(--fire-vermilion)]">
+        {CAMPAIGN.headline}
+      </h1>
+      <p class="mt-5 font-['Barlow_Condensed'] text-[28px] font-semibold leading-none text-[var(--fire-burgundy)]">
+        {CAMPAIGN.descriptor}
+      </p>
+      <div class="mt-9 flex items-center gap-5">
+        <Button href={CAMPAIGN.cta.href} size="lg" class="px-8 font-['Barlow_Condensed'] text-xl uppercase tracking-wider">{CAMPAIGN.cta.label}</Button>
+        <a href={CAMPAIGN.secondaryCta.href} class="font-['Barlow_Condensed'] text-xl font-semibold uppercase tracking-wider text-[var(--fire-black)] underline decoration-[var(--fire-vermilion)] underline-offset-[6px] transition-colors duration-fast ease-standard hover:text-[var(--fire-vermilion)]">
+          {CAMPAIGN.secondaryCta.label}
+        </a>
+      </div>
+    </div>
+
+    <!-- Dates as a sticker -->
+    <p class="inline-flex w-max -rotate-3 items-center gap-3 border-2 border-[var(--fire-black)] bg-[var(--fire-amber)] px-4 py-2 font-['Barlow_Condensed'] text-lg font-bold uppercase tracking-wider shadow-[4px_4px_0_var(--fire-black)]">
+      <span>Events {CAMPAIGN.dates.eventsRange}</span>
+      <span aria-hidden="true">·</span>
+      <span>Apps due {CAMPAIGN.dates.applicationsDue}</span>
+    </p>
+  </section>
+
+  <!-- Objects -->
+  <section class="relative bg-[var(--fire-black)] px-12 py-12 text-[var(--fire-cream)]" aria-labelledby="hero3-books">
+    <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14] mix-blend-overlay" aria-hidden="true">
+      <filter id="grain-3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" /></filter>
+      <rect width="100%" height="100%" filter="url(#grain-3)" />
+    </svg>
+    <div class="relative flex items-end justify-between">
+      <h2 id="hero3-books" class="font-['Barlow_Condensed'] text-[30px] font-bold uppercase leading-none">
+        Pick one up. <span class="text-[var(--fire-cream)]/55">Every match is a person and the place they'd take you.</span>
+      </h2>
+      <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--fire-cream)]/50">{MEMBERS.length} in the box</p>
+    </div>
+
+    <ul class="relative mt-9 grid grid-cols-3 gap-x-8 gap-y-7">
+      {books.map((m, i) => (
+        <li class="h-[310px] [perspective:1400px]" style={`transform: rotate(${lean[i]}deg)`}>
+          <a href="/people" class="group relative block h-full no-underline [transform-style:preserve-3d] transition-transform duration-slow ease-emphasized hover:[transform:rotateY(180deg)] focus-visible:[transform:rotateY(180deg)]">
+            <!-- Front: the cover -->
+            <div class="absolute inset-0 flex flex-col overflow-hidden rounded-sm bg-[var(--fire-cream)] text-[var(--fire-black)] [backface-visibility:hidden]">
+              <div class="flex items-center justify-between px-4 pt-3 font-['Barlow_Condensed'] text-xs font-bold uppercase tracking-[0.2em]">
+                <span>{CAMPAIGN.org}</span><span class="text-[var(--fire-vermilion)]">No. {String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <!-- Headshot stands in for a candid portrait printed on the cover. -->
+              <img src={m.photo} alt="" class="mx-4 mt-3 h-[150px] w-[calc(100%-2rem)] object-cover object-top grayscale contrast-125 mix-blend-multiply" />
+              <p class="px-4 pt-3 font-['Barlow_Condensed'] text-[24px] font-bold uppercase leading-none">{m.name}</p>
+              <p class="px-4 pt-1 font-['Barlow_Condensed'] text-[17px] leading-snug text-[var(--fire-burgundy)]">Will take you to {m.take}.</p>
+              <div class="mt-auto h-7 w-full" style="background: repeating-linear-gradient(90deg, var(--fire-burgundy) 0 6px, var(--fire-vermilion) 6px 8px);" aria-hidden="true"></div>
+            </div>
+            <!-- Back: the trade -->
+            <div class="absolute inset-0 flex flex-col justify-between rounded-sm border border-[var(--fire-amber)] bg-[var(--fire-vermilion)] p-4 text-[var(--fire-cream)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+              <p class="font-['Barlow_Condensed'] text-xs font-bold uppercase tracking-[0.2em] text-[var(--fire-amber)]">Your turn</p>
+              <p class="font-['Barlow_Condensed'] text-[34px] font-extrabold uppercase leading-[0.95]">Wants in on whatever you've got going on.</p>
+              <p class="font-['Barlow_Condensed'] text-[17px] italic leading-snug">{CAMPAIGN.supporting[2]}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>

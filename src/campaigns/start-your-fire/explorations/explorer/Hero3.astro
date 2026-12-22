@@ -1,0 +1,109 @@
+---
+// The curious explorer — exploration 3: "The unfinished list."
+// Burgundy editorial hero where the supporting line "There is still so much you haven't discovered." leads
+// and the locked headline arrives as a street-sign plate underneath it. A running list of things worth
+// getting carried away by scrolls past on the right and ends with a blank for yours.
+// Renders inside a 1440×900 frame (see ExplorationFrame.astro).
+import { CAMPAIGN } from "../../content";
+import Button from "../../../../components/Button.astro";
+import Link from "../../../../components/Link.astro";
+
+const lead = CAMPAIGN.supporting[3]; // "There is still so much you haven't discovered."
+
+// Sample pursuits for the running list. Campaign copy, not claims about members.
+const list = [
+  "a short film", "a supper club", "a running crew", "a zine", "a DJ set", "a coffee cart",
+  "a comic", "a thrift archive", "a podcast with your roommate", "an app nobody asked for",
+  "a nonprofit", "a clothing drop", "a photo series", "a newsletter about one tiny subject",
+  "a pop-up gallery", "a board game", "a cookbook", "a band",
+];
+---
+
+<section
+  aria-labelledby="x3-headline"
+  class="relative h-full w-full overflow-hidden bg-[var(--fire-burgundy)] text-[var(--fire-cream)]"
+>
+  <!-- heat from below + grain -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -bottom-80 -left-32 h-[900px] w-[1100px] rounded-full bg-[radial-gradient(closest-side,var(--fire-vermilion),transparent_70%)] opacity-60"
+  ></div>
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.1] mix-blend-overlay">
+    <filter id="x3-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" /></filter>
+    <rect width="100%" height="100%" filter="url(#x3-grain)"></rect>
+  </svg>
+
+  <header class="absolute inset-x-0 top-0 flex items-center justify-between px-16 pt-9 font-['Barlow_Condensed'] text-[17px] font-semibold uppercase tracking-[0.18em] text-[var(--fire-amber)]">
+    <p>{CAMPAIGN.org} · Fall rush</p>
+    <p>Events {CAMPAIGN.dates.eventsRange} · Apps due {CAMPAIGN.dates.applicationsDue}</p>
+  </header>
+
+  <!-- left: the lead line, then the sign -->
+  <div class="absolute left-16 top-[124px] w-[880px]">
+    <p class="font-['Bebas_Neue'] text-[124px] leading-[0.88] tracking-[0.005em]">{lead}</p>
+
+    <div class="mt-9 flex items-end gap-10">
+      <!-- street-sign plate: the locked headline. Straightens on hover. -->
+      <div class="relative inline-block -rotate-2 bg-[var(--fire-vermilion)] px-7 pb-3 pt-4 shadow-[0_22px_50px_rgba(0,0,0,0.45)] ring-4 ring-[var(--fire-cream)] transition-transform duration-base ease-emphasized hover:rotate-0">
+        <span aria-hidden="true" class="absolute left-2 top-2 h-2 w-2 rounded-full bg-[var(--fire-cream)] opacity-80"></span>
+        <span aria-hidden="true" class="absolute right-2 top-2 h-2 w-2 rounded-full bg-[var(--fire-cream)] opacity-80"></span>
+        <h1 id="x3-headline" class="font-display text-[84px] leading-none tracking-[0.01em] text-[var(--fire-cream)]">
+          {CAMPAIGN.headline}
+        </h1>
+      </div>
+      <p class="max-w-[300px] pb-2 font-['Barlow_Condensed'] text-[30px] font-semibold leading-[1.05]">{CAMPAIGN.descriptor}</p>
+    </div>
+  </div>
+
+  <!-- bottom-left: matchbook strike strip carrying the CTA -->
+  <div class="absolute bottom-12 left-16 flex w-[880px] items-center gap-8 border-y-4 border-[var(--fire-black)] bg-[repeating-linear-gradient(135deg,var(--fire-black)_0_10px,var(--fire-amber)_10px_14px)] py-4 pl-6 pr-4">
+    <p class="font-['Barlow_Condensed'] text-[20px] font-extrabold uppercase tracking-[0.2em] text-[var(--fire-amber)] [text-shadow:0_1px_0_var(--fire-black),0_-1px_0_var(--fire-black),1px_0_0_var(--fire-black),-1px_0_0_var(--fire-black)]">
+      Strike here →
+    </p>
+    <Button href={CAMPAIGN.cta.href} size="lg" class="px-8 font-['Barlow_Condensed'] text-[24px] uppercase tracking-wide ring-4 ring-[var(--fire-black)]">
+      {CAMPAIGN.cta.label}
+    </Button>
+    <Link href={CAMPAIGN.secondaryCta.href} variant="arrow" class="bg-[var(--fire-black)] px-3 py-1 font-['Barlow_Condensed'] text-[20px] uppercase tracking-wide text-[var(--fire-cream)]">
+      {CAMPAIGN.secondaryCta.label}
+    </Link>
+  </div>
+
+  <!-- right: the running list. Pauses on hover; ends with a blank for yours. -->
+  <aside class="absolute bottom-0 right-16 top-[104px] w-[400px]" aria-label="Things worth getting carried away by">
+    <p class="font-['Barlow_Condensed'] text-[17px] font-bold uppercase tracking-[0.18em] text-[var(--fire-amber)]">
+      Things worth getting carried away by
+    </p>
+    <div class="x3-mask mt-4 h-[720px] overflow-hidden">
+      <ul class="x3-marquee">
+        {[...list, ...list].map((item, i) => (
+          <li class="flex items-baseline gap-4 border-b border-[var(--fire-cream)]/20 py-3 font-['Barlow_Condensed'] text-[36px] font-bold leading-none">
+            <span class="w-9 shrink-0 text-[18px] font-semibold tracking-[0.1em] text-[var(--fire-amber)]">{String((i % list.length) + 1).padStart(2, "0")}</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="absolute bottom-12 left-0 right-0 flex items-baseline gap-4 border-2 border-dashed border-[var(--fire-amber)] bg-[var(--fire-burgundy)] px-4 py-3 font-['Barlow_Condensed'] text-[36px] font-bold leading-none">
+      <span class="w-9 shrink-0 text-[18px] font-semibold tracking-[0.1em] text-[var(--fire-amber)]">??</span>
+      <span class="text-[var(--fire-amber)]">yours — still to come</span>
+    </p>
+  </aside>
+</section>
+
+<style>
+  /* Vertical ticker. The list is rendered twice, so -50% is a seamless loop.
+     Reduced motion collapses the animation globally, leaving the list static at its first items. */
+  @keyframes x3-scroll {
+    to { transform: translateY(-50%); }
+  }
+  .x3-marquee {
+    animation: x3-scroll 36s linear infinite;
+  }
+  .x3-mask:hover .x3-marquee,
+  .x3-mask:focus-within .x3-marquee {
+    animation-play-state: paused;
+  }
+  .x3-mask {
+    mask-image: linear-gradient(to bottom, transparent, black 8%, black 72%, transparent 96%);
+  }
+</style>

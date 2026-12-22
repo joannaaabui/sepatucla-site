@@ -1,0 +1,110 @@
+---
+// The cultural enthusiast — exploration 2: "The lineup".
+// A concert-poster bill of real people. The descriptor opens the conversation; the headline runs as a street-sign marquee.
+// Interaction: a warm glow follows the pointer and the portraits nearest it ignite from monochrome to colour.
+// Renders inside a 1440×900 frame (see ExplorationFrame.astro).
+import { CAMPAIGN } from "../../content";
+import { MEMBERS } from "../../../../data/members";
+import Button from "../../../../components/Button.astro";
+
+// ILLUSTRATIVE pairings. members.ts has no `building` data yet; TODO: replace with real pursuits.
+const THINGS = [
+  ["Film photography", "Consumer fintech"],
+  ["DJ sets", "Supply chain"],
+  ["Ceramics", "Climate data"],
+  ["Vintage resale", "Product design"],
+  ["Choir", "Biotech research"],
+  ["Streetwear archive", "Venture"],
+  ["Screenwriting", "Growth marketing"],
+];
+const lineup = MEMBERS.slice(8, 15).map((m, i) => ({ ...m, things: THINGS[i] }));
+const tilt = [-3, 2, -2, 3, -3, 2, -2];
+---
+
+<div data-lineup class="relative h-full w-full overflow-hidden bg-[var(--fire-black)] text-[var(--fire-cream)]" style="--mx:720px; --my:520px;">
+  <!-- Pointer-following heat -->
+  <div class="pointer-events-none absolute left-0 top-0 z-0 h-[720px] w-[720px] rounded-full opacity-80 mix-blend-screen transition-transform duration-base ease-standard" style="transform: translate(calc(var(--mx) - 360px), calc(var(--my) - 360px)); background: radial-gradient(circle, var(--fire-orange) 0%, var(--fire-vermilion) 22%, transparent 62%);" aria-hidden="true"></div>
+
+  <!-- Opening statement -->
+  <div class="relative z-10 flex h-[200px] items-end justify-between px-12 pb-6">
+    <div>
+      <p class="mb-3 font-['Barlow_Condensed'] text-base font-semibold uppercase tracking-[0.3em] text-[var(--fire-amber)]">{CAMPAIGN.org} · Fall rush · {CAMPAIGN.dates.eventsRange}</p>
+      <p class="max-w-[860px] font-['Barlow_Condensed'] text-[66px] font-extrabold uppercase leading-[0.92]">
+        {CAMPAIGN.descriptor}
+      </p>
+    </div>
+    <div class="flex flex-col items-end gap-3 pb-1">
+      <Button href={CAMPAIGN.cta.href} size="lg" class="px-8 font-['Barlow_Condensed'] text-xl uppercase tracking-wider">{CAMPAIGN.cta.label}</Button>
+      <p class="font-['Barlow_Condensed'] text-base uppercase tracking-widest text-[var(--fire-cream)]/60">Applications due {CAMPAIGN.dates.applicationsDue}</p>
+    </div>
+  </div>
+
+  <!-- The bill -->
+  <ul class="relative z-10 flex h-[440px] border-y border-[var(--fire-cream)]/30" aria-label="Some of the people you would meet">
+    {lineup.map((m, i) => (
+      <li data-panel class="relative flex-1 border-r border-[var(--fire-cream)]/30 last:border-r-0" style="--heat:0">
+        <a href="/people" class="group block h-full no-underline">
+          <!-- Headshot stands in for a candid, full-body street portrait. -->
+          <img src={m.photo} alt="" class="panel-img h-full w-full object-cover object-top" />
+          <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[var(--fire-black)] to-transparent"></div>
+          <div class="absolute inset-x-3 bottom-4">
+            <p class="font-['Barlow_Condensed'] text-[28px] font-bold uppercase leading-none">{m.name}</p>
+            <p class="sticker mt-2 inline-block bg-[var(--fire-amber)] px-2 py-1 font-['Barlow_Condensed'] text-sm font-bold uppercase leading-none tracking-wider text-[var(--fire-black)]" style={`--tilt:${tilt[i]}deg`}>
+              {m.things[0]} <span class="text-[var(--fire-vermilion)]">&amp;</span> {m.things[1]}
+            </p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <!-- Street-sign marquee -->
+  <div class="relative z-10 flex h-[260px] flex-col justify-center overflow-hidden">
+    <div class="marquee flex w-max items-center whitespace-nowrap">
+      <h1 class="font-display px-6 text-[190px] uppercase leading-none">{CAMPAIGN.headline}</h1>
+      {[0, 1, 2].map((n) => (
+        <span aria-hidden="true" class:list={["font-display px-6 text-[190px] uppercase leading-none", n % 2 === 0 ? "outline-text" : ""]}>{CAMPAIGN.headline}</span>
+      ))}
+    </div>
+    <p class="absolute bottom-5 left-12 font-['Barlow_Condensed'] text-[22px] font-semibold uppercase tracking-[0.2em] text-[var(--fire-amber)]">{CAMPAIGN.supporting[0]}</p>
+    <p class="absolute bottom-5 right-12 max-w-[520px] text-right font-['Barlow_Condensed'] text-[20px] leading-tight text-[var(--fire-cream)]/70">{CAMPAIGN.promise}</p>
+  </div>
+</div>
+
+<style>
+  .panel-img {
+    filter: grayscale(calc(100% - var(--heat) * 100%)) contrast(1.15);
+    transform: scale(calc(1 + var(--heat) * 0.06));
+    transition: filter var(--duration-base) var(--ease-standard), transform var(--duration-slow) var(--ease-emphasized);
+  }
+  [data-panel] a:hover .panel-img,
+  [data-panel] a:focus-visible .panel-img { filter: grayscale(0) contrast(1.15); transform: scale(1.06); }
+  .sticker {
+    transform: rotate(var(--tilt)) translateY(calc(var(--heat) * -6px));
+    transition: transform var(--duration-base) var(--ease-emphasized);
+  }
+  .outline-text { color: transparent; -webkit-text-stroke: 2px var(--fire-cream); }
+  .marquee { animation: lineup-marquee 28s linear infinite; }
+  @keyframes lineup-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+
+<script>
+  // Heat follows the pointer; the portraits nearest it ignite. Works under the frame's CSS scale.
+  document.querySelectorAll<HTMLElement>("[data-lineup]").forEach((root) => {
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-panel]"));
+    root.addEventListener("pointermove", (e) => {
+      const r = root.getBoundingClientRect();
+      const s = r.width / root.offsetWidth || 1;
+      const x = (e.clientX - r.left) / s;
+      const y = (e.clientY - r.top) / s;
+      root.style.setProperty("--mx", `${x}px`);
+      root.style.setProperty("--my", `${y}px`);
+      for (const p of panels) {
+        const pr = p.getBoundingClientRect();
+        const cx = (pr.left + pr.width / 2 - r.left) / s;
+        p.style.setProperty("--heat", Math.max(0, 1 - Math.abs(cx - x) / 330).toFixed(2));
+      }
+    });
+    root.addEventListener("pointerleave", () => panels.forEach((p) => p.style.setProperty("--heat", "0")));
+  });
+</script>

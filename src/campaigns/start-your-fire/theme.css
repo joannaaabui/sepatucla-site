@@ -1,0 +1,25 @@
+/* ============================================================================
+   START YOUR FIRE — Fall recruitment campaign theme.
+   Overrides the semantic variables from src/styles/tokens.css. Palette from the creative brief.
+   Campaign-only primitives are exposed as --fire-* so bespoke sections can use them directly
+   (e.g. bg-[var(--fire-amber)]); shared components keep using the semantic names.
+   ========================================================================== */
+[data-theme="start-your-fire"] {
+  /* campaign primitives (brief palette) */
+  --fire-vermilion: #e43c20;
+  --fire-orange: #ff7a24;
+  --fire-amber: #ffb64d;
+  --fire-burgundy: #6f1727;
+  --fire-black: #171311;
+  --fire-cream: #fff3de;
+
+  /* semantic overrides */
+  --surface: var(--fire-black);
+  --surface-alt: #241c19;
+  --ink: var(--fire-cream);
+  --muted: #b8a999;
+  --line: #3a2f2a;
+  --accent: var(--fire-vermilion);
+  --accent-ink: var(--fire-cream);
+  --display-font: "Anton", "Bebas Neue", "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
+}

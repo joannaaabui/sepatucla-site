@@ -1,17 +1,67 @@
 ---
+// Homepage for the current cycle: START YOUR FIRE. Copy and data live in the campaign's content.ts;
+// to run a new cycle, point this page at a new campaign folder.
 import Base from "../layouts/Base.astro";
+import Hero from "../sections/Hero.astro";
+import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
+import EditorialSplit from "../sections/EditorialSplit.astro";
+import ProjectShowcase from "../sections/ProjectShowcase.astro";
+import CTA from "../sections/CTA.astro";
 import Button from "../components/Button.astro";
+import Link from "../components/Link.astro";
+import Media from "../components/Media.astro";
+import "../campaigns/start-your-fire/theme.css";
+import { CAMPAIGN, HOMEPAGE } from "../campaigns/start-your-fire/content";
+
+const { hero, rush, positioning, work, community, finalCta } = HOMEPAGE;
 ---
 
-<Base title="Home">
-  <section class="mx-auto max-w-site px-4 py-24">
-    <p class="text-sm uppercase tracking-widest text-muted">Sigma Eta Pi at UCLA</p>
-    <h1 class="mt-2 max-w-3xl text-5xl font-bold leading-none md:text-6xl">
-      UCLA's co-ed entrepreneurship fraternity.
-    </h1>
-    <p class="mt-6 flex flex-wrap gap-3">
-      <Button href="/people">Meet the people</Button>
-      <Button href="/recruitment" variant="secondary">Recruitment</Button>
-    </p>
-  </section>
+<Base title="Start your fire" description={CAMPAIGN.positioning} theme={CAMPAIGN.slug} navCta={HOMEPAGE.navCta}>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  </Fragment>
+
+  <!-- 01 Hero: who are these people? -->
+  <Hero title={CAMPAIGN.headline} eyebrow={hero.eyebrow} size="display">
+    <p class="font-display text-2xl leading-tight md:text-3xl">{CAMPAIGN.descriptor}</p>
+    <p class="mt-4 text-muted">{hero.lede}</p>
+    <Fragment slot="actions">
+      <Button href={hero.primary.href} size="lg">{hero.primary.label}</Button>
+      <Link href={hero.secondary.href} variant="arrow" class="self-center">{hero.secondary.label}</Link>
+    </Fragment>
+    <Media slot="media" ratio="portrait" placeholder={hero.photo} />
+  </Hero>
+
+  <!-- 02 Rush week: how can I meet them? Functional first. -->
+  <RecruitmentTimeline id="rush" eyebrow={rush.eyebrow} title={rush.title} subtitle={rush.body} events={rush.events}>
+    <p class="font-semibold">{rush.closes}</p>
+    <p class="mt-4"><Button href={CAMPAIGN.cta.href}>Apply now</Button></p>
+  </RecruitmentTimeline>
+
+  <!-- 03 Positioning: what makes SEP different? Shown, not declared. -->
+  <EditorialSplit id="positioning" title={positioning.title}>
+    {positioning.paragraphs.map((p) => <p>{p}</p>)}
+    <div slot="media" class="grid grid-cols-2 gap-3">
+      <Media ratio="portrait" placeholder={positioning.photos[0]} class="row-span-2" />
+      <Media ratio="square" placeholder={positioning.photos[1]} />
+      <Media ratio="square" placeholder={positioning.photos[2]} />
+    </div>
+  </EditorialSplit>
+
+  <!-- 04 Social proof: are they actually doing interesting things? -->
+  <ProjectShowcase id="work" title={work.title} subtitle={work.subtitle} projects={work.projects} />
+
+  <!-- 05 Community: would I enjoy being around them? -->
+  <EditorialSplit id="community" title={community.title} reverse>
+    {community.paragraphs.map((p) => <p>{p}</p>)}
+    <div slot="media" class="grid grid-cols-2 gap-3">
+      {community.photos.map((label, i) => <Media ratio={i % 3 === 0 ? "portrait" : "square"} placeholder={label} />)}
+    </div>
+  </EditorialSplit>
+
+  <!-- 06 Final CTA: should I apply? -->
+  <CTA id="apply" title={finalCta.title} body={finalCta.body} primary={finalCta.primary} secondary={finalCta.secondary} tone="accent" />
+  <p class="mx-auto max-w-site px-4 pb-16 pt-4 text-sm text-muted">{finalCta.closes}</p>
 </Base>
