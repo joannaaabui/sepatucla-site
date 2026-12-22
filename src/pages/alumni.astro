@@ -1,11 +1,17 @@
 ---
 // Alumni: its own route and nav tab (Joanna, 2026-12-22). The copy here is the one approved line
-// that lived on the People page; the Creative direction chat owes the page its lede and the
-// company roster waits on data (docs/foundations-explorations.md, follow-up 7).
+// that lived on the People page; the Creative direction chat owes the page its lede. The roster below
+// is PLACEHOLDER DATA (2026-12-22): fictional alumni from src/data/members.ts (ALUMNI), grouped by
+// graduation year so the structure needs no copy of its own; replace with real data.
 import Base from "../layouts/Base.astro";
 import Hero from "../sections/Hero.astro";
+import Heading from "../components/Heading.astro";
 import CTA from "../sections/CTA.astro";
+import { ALUMNI } from "../data/members";
 import { APPLY } from "../data/site";
+
+const years = [...new Set(ALUMNI.map((a) => a.year))].sort((a, b) => b - a);
+const byYear = years.map((year) => ({ year, id: `class-of-${year}`, alumni: ALUMNI.filter((a) => a.year === year) }));
 ---
 
 <Base
@@ -22,6 +28,29 @@ import { APPLY } from "../data/site";
       </div>
     </dl>
   </Hero>
+
+  <!-- The roster: one band per graduating class, newest first, the way the People page is banded by
+       pledge class; inside it a ruled list, name at the statement step, role and company right. -->
+  <section id="alumni" aria-label="Alumni by graduating class" class="mx-auto max-w-site px-4">
+    {byYear.map((g) => (
+      <section id={g.id} aria-labelledby={`${g.id}-title`} class="pt-16">
+        <header class="mb-6">
+          <Heading level={2} size="title" id={`${g.id}-title`}>Class of {g.year}</Heading>
+        </header>
+        <ol class="divide-y divide-line border-y border-line">
+          {g.alumni.map((a) => (
+            <li class="grid gap-y-1 py-5 md:grid-cols-[1fr_1fr_8rem] md:items-baseline md:gap-x-6">
+              <h3 class="text-statement font-medium leading-snug">
+                {a.link ? <a href={a.link} rel="noopener" target="_blank" class="no-underline hover:text-muted">{a.name}</a> : a.name}
+              </h3>
+              <p class="text-[0.9375rem] text-muted">{a.role}, {a.company}</p>
+              <p class="text-[0.9375rem] text-muted md:text-right">{a.cls}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </section>
 
   <CTA
     id="cta-title"

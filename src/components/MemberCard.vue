@@ -24,7 +24,7 @@ const sub = () => {
 <template>
   <li class="flex flex-col">
     <div class="aspect-[4/5] overflow-hidden rounded-sm bg-surface-alt">
-      <img v-if="member" :src="member.photo" alt="" loading="lazy" width="400" height="500" class="h-full w-full object-cover" />
+      <img v-if="member?.photo" :src="member.photo" alt="" loading="lazy" width="400" height="500" class="h-full w-full object-cover" />
     </div>
 
     <div class="pt-3">

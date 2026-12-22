@@ -1,144 +1,150 @@
-﻿export interface PledgeClass {
-  key: string;
-  name: string;
-  /** Term they joined, e.g. "Fall 2025". Shown when filled in. */
-  term: string;
-}
-
-export interface LeadershipSeat {
-  role: string;
-  /** Must match a `name` in MEMBERS exactly. Empty = seat shown as TBD. */
-  name: string;
-}
-
-export interface Member {
-  name: string;
-  cls: string;
-  photo: string;
-  major: string;
-  year: string | number;
-  role: string;
-  building: string;
-  link: string;
-}
+﻿// PLACEHOLDER DATA (2026-12-22): fictional members, companies and projects for the interview demo; replace with real data.
+//
+// Every person below is invented. The real roster (names + Framer headshots, no other fields) is in git:
+//   git show 6a8b5ba:src/data/members.ts
+// Headshots are deliberately empty: MemberCard renders the plain alt-surface box when `photo` is "".
+//
 // Member data for the People page. Edit this file to update the site.
-// One record per person. Empty strings are fields the current site never filled in;
+// One record per person. Empty strings are fields the site has not filled in;
 // they are hidden in the UI until populated, never rendered as placeholder text.
 //
 // Fields:
 //   name     - display name
 //   cls      - pledge class key (see CLASSES below)
-//   photo    - headshot URL (currently hotlinked from the Framer site; move to /people/img/ before launch)
+//   photo    - headshot URL ("" until the real photo lands in /people/img/)
 //   major    - e.g. "Computer Science"
 //   year     - graduation year, e.g. 2027
 //   role     - chapter role, e.g. "President", "VP Recruitment". Anyone with a role appears in Leadership.
-//   building - one line: what they are working on, or where they have interned/worked
+//   building - one line: what they are working on, and the other thing they do
 //   link     - LinkedIn / personal site (optional)
+import type { Alum, LeadershipSeat, Member, PledgeClass } from "./types";
+export type { Alum, LeadershipSeat, Member, PledgeClass } from "./types";
 
 export const CLASSES: PledgeClass[] = [
-  // Newest first. `term` is the semester they joined; fill it in and the UI shows it.
-  { key: "theta",   name: "Alpha Theta",   term: "" },
-  { key: "eta",     name: "Alpha Eta",     term: "" },
-  { key: "zeta",    name: "Alpha Zeta",    term: "" },
-  { key: "epsilon", name: "Alpha Epsilon", term: "" },
-  { key: "delta",   name: "Alpha Delta",   term: "" },
-  { key: "gamma",   name: "Alpha Gamma",   term: "" },
+  // Newest first. `term` is the quarter they joined; the UI shows it when filled in.
+  { key: "theta",   name: "Alpha Theta",   term: "Fall 2026" },
+  { key: "eta",     name: "Alpha Eta",     term: "Spring 2026" },
+  { key: "zeta",    name: "Alpha Zeta",    term: "Fall 2025" },
+  { key: "epsilon", name: "Alpha Epsilon", term: "Spring 2025" },
+  { key: "delta",   name: "Alpha Delta",   term: "Fall 2024" },
+  { key: "gamma",   name: "Alpha Gamma",   term: "Spring 2024" },
 ];
 
-// Executive board. The current site has no leadership information at all;
-// these are structural placeholders so the section exists. Replace name/role with real data
-// (or delete entries). A member listed here is looked up by name in MEMBERS for their photo.
+// Executive board. A member listed here is looked up by name in MEMBERS for their photo.
 export const LEADERSHIP: LeadershipSeat[] = [
-  { role: "President",            name: "" },
-  { role: "Vice President",       name: "" },
-  { role: "VP Recruitment",       name: "" },
-  { role: "VP Professional",      name: "" },
-  { role: "VP Finance",           name: "" },
-  { role: "VP Marketing",         name: "" },
+  { role: "President",            name: "Jasmine Thornton" },
+  { role: "Vice President",       name: "Katherine Zhao" },
+  { role: "VP Recruitment",       name: "Maya Castellano" },
+  { role: "VP Professional",      name: "Matteo Rinaldi" },
+  { role: "VP Finance",           name: "Benjamin Adler" },
+  { role: "VP Marketing",         name: "Camila Ortega" },
 ];
-
-const F = "https://framerusercontent.com/images/";
 
 export const MEMBERS: Member[] = [
   // ---- Alpha Theta (newest) ----
-  { name: "Aiera Mohsin",        cls: "theta", photo: F + "VFAHWeLvy6FYMjHgQZXn1hGhCTc.jpg?scale-down-to=1024&width=905&height=1304", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Alexandru Cismaru",   cls: "theta", photo: F + "YGYnArEKdnoYZC70OqNLRvVdZY.png?scale-down-to=1024&width=796&height=1083", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Hannah He",           cls: "theta", photo: F + "lT9eOOIhyB9AHl6tc5HwEhotB6E.jpg?scale-down-to=1024&width=3601&height=4845", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Jasmin Jabara",       cls: "theta", photo: F + "98dpazlFwSN7sjIdruVJqsGmmT4.jpg?scale-down-to=1024&width=3537&height=4786", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Jason Yu",            cls: "theta", photo: F + "K1qtyNU8IQGJWJKYXRmh7XrgFXk.jpg?scale-down-to=1024&width=3312&height=3800", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Jerry Vo",            cls: "theta", photo: F + "rOfUbydxcry0DMjXnwPvIcwl1ak.jpg?scale-down-to=1024&width=3780&height=6101", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Kavin Ramesh",        cls: "theta", photo: F + "a2Qr1fzWcoRvqu2EAc9rcbNTA.jpg?scale-down-to=1024&width=3686&height=5162", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Navya Rawal",         cls: "theta", photo: F + "ue7tOtQdfxQ4fIh0t3HjWkXju2I.jpg?scale-down-to=1024&width=3154&height=4235", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Rena Kim",            cls: "theta", photo: F + "YAjBXTLxixao0ufqf5s1lAY0wco.png?width=889&height=1360", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Nikhil Sakthirajan",  cls: "theta", photo: F + "sV7UYQG8JOTUaHRpiC9ptz8txxY.jpg?scale-down-to=1024&width=2843&height=4491", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Sofia Llabres",       cls: "theta", photo: F + "BG9yxiO39RBnv9kljvTBzGbgCk.jpg?width=639&height=836", major: "", year: "", role: "", building: "", link: "" },
+  { name: "Priya Natarajan",      cls: "theta", photo: "", major: "Computer Science",        year: 2030, role: "", building: "Building a study-group matcher for lower-division CS; shoots 35mm on weekends", link: "" },
+  { name: "Marcus Oyelaran",      cls: "theta", photo: "", major: "Business Economics",      year: 2029, role: "", building: "Runs a resale account for vintage running shoes; learning Portuguese", link: "" },
+  { name: "Elena Vasquez-Ruiz",   cls: "theta", photo: "", major: "Design Media Arts",       year: 2030, role: "", building: "Designing the posters for a Westwood house-show series; sews her own jackets", link: "" },
+  { name: "Daniel Chao",          cls: "theta", photo: "", major: "Electrical Engineering",  year: 2029, role: "", building: "Prototyping a solar charging bench for Bruin Plaza; plays club volleyball", link: "" },
+  { name: "Hana Okafor",          cls: "theta", photo: "", major: "Cognitive Science",       year: 2030, role: "", building: "Researching attention in a Franz Hall lab; writes a weekly newsletter on sleep", link: "" },
+  { name: "Tomás Reyes",          cls: "theta", photo: "", major: "Economics",               year: 2029, role: "", building: "Building a pricing model for a friend's coffee cart; coaches youth soccer in Palms", link: "" },
+  { name: "Grace Lindqvist",      cls: "theta", photo: "", major: "Microbiology, Immunology & Molecular Genetics", year: 2030, role: "", building: "Working on a low-cost water-testing kit with a Boelter lab; sings alto in a chamber choir", link: "" },
+  { name: "Arjun Mehta-Collins",  cls: "theta", photo: "", major: "Computer Science",        year: 2029, role: "", building: "Writing a bot that tracks enrollment openings; training for a first marathon", link: "" },
+  { name: "Naomi Takeda",         cls: "theta", photo: "", major: "Communication",           year: 2030, role: "", building: "Producing a podcast about students who work full-time; bakes sourdough for the floor", link: "" },
+  { name: "Caleb Osei",           cls: "theta", photo: "", major: "Business Economics",      year: 2029, role: "", building: "Treasurer of a student-run venture fund; plays pickup at the Wooden Center", link: "" },
+  { name: "Isabel Ferreira",      cls: "theta", photo: "", major: "Statistics & Data Science", year: 2030, role: "", building: "Mapping bike-theft reports around campus; teaches a beginner salsa class", link: "" },
+  { name: "Owen Marchetti",       cls: "theta", photo: "", major: "Mechanical Engineering",  year: 2029, role: "", building: "Building an electric longboard from scratch; films skate edits", link: "" },
 
   // ---- Alpha Eta ----
-  { name: "Anannya Shah",        cls: "eta", photo: F + "4iM6qMEMZlQJok68q7YCYGPlgY.jpg?scale-down-to=1024&width=2848&height=4272", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Ani Kishore",         cls: "eta", photo: F + "QlB5lq8v9WuAqnqxTS707jhEsA8.png?scale-down-to=1024&width=1024&height=1536", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Darren Le",           cls: "eta", photo: F + "r5HMD4r3aN9Z1a0ujYRT4XXvI.jpg?scale-down-to=1024&width=2848&height=4272", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Evan Rose",           cls: "eta", photo: F + "dvtpwEfxm8mmPvsyntniwUDIlM.jpg?scale-down-to=1024&width=2848&height=4272", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Harrison Nguyen",     cls: "eta", photo: F + "rqddVAjKiYXbr5q2RJsMUFZzBDM.png?scale-down-to=1024&width=1024&height=1536", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Henry McNamara",      cls: "eta", photo: F + "mKpQfCNEdECt9q66rdn4sZjglQw.jpeg?scale-down-to=1024&width=3000&height=4499", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Maddie Kuan",         cls: "eta", photo: F + "AsfEOZl17L13YsMbJciD2o8OonE.jpg?scale-down-to=1024&width=2848&height=4272", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Matthew Hun",         cls: "eta", photo: F + "sixx0C8tSZyzcKNgge8QeQqtYxM.jpg?scale-down-to=1024&width=2848&height=4272", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Sophia Bao",          cls: "eta", photo: F + "k5S9GEl6I5jhCA3yKxDjpt1DR8A.jpg?scale-down-to=1024&width=2848&height=4272", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Tyler Kastenholz",    cls: "eta", photo: F + "0fAsNDSsPchg27EQO5X5OuOFLI.jpg?scale-down-to=1024&width=2848&height=4272", major: "", year: "", role: "", building: "", link: "" },
+  { name: "Leila Haddad",         cls: "eta", photo: "", major: "Computer Science",          year: 2029, role: "", building: "Shipping Kindling, a creator-payments app, with two Delta members; climbs at the Wooden Center wall", link: "" },
+  { name: "Jonah Whitfield",      cls: "eta", photo: "", major: "Economics",                 year: 2028, role: "", building: "Interning at a seed-stage fund in Santa Monica; writes about transit for the Daily Bruin", link: "" },
+  { name: "Mei-Lin Chou",         cls: "eta", photo: "", major: "Design Media Arts",         year: 2029, role: "", building: "Designing an identity for a campus climate collective; throws pottery on Sundays", link: "" },
+  { name: "Andre Baptiste",       cls: "eta", photo: "", major: "Electrical Engineering",    year: 2028, role: "", building: "Building the radio mesh for Clearroom, the Boelter air-sensor project; DJs house sets", link: "" },
+  { name: "Sofía Alarcón",        cls: "eta", photo: "", major: "Cognitive Science",         year: 2029, role: "", building: "Studying how people decide what to read; runs a book club that only reads first novels", link: "" },
+  { name: "Ravi Krishnamoorthy",  cls: "eta", photo: "", major: "Business Economics",        year: 2028, role: "", building: "Co-founder of Pagecount, the textbook-rental co-op; plays tabla", link: "" },
+  { name: "Chloe Bergstrom",      cls: "eta", photo: "", major: "Microbiology, Immunology & Molecular Genetics", year: 2029, role: "", building: "Working on a fermentation startup out of a shared kitchen in Mar Vista; paints murals", link: "" },
+  { name: "Isaac Adeyemi",        cls: "eta", photo: "", major: "Computer Science",          year: 2028, role: "", building: "Building a scheduling tool for student clubs; coaches the chess club", link: "" },
+  { name: "Yara Mansour",         cls: "eta", photo: "", major: "Political Science",         year: 2029, role: "", building: "Started a voter-registration nonprofit for first-years; runs trail races", link: "" },
+  { name: "Felix Nakamura",       cls: "eta", photo: "", major: "Economics",                 year: 2028, role: "", building: "Analyst at a student consulting group; restores film cameras", link: "" },
+  { name: "Amara Nwosu",          cls: "eta", photo: "", major: "Statistics & Data Science", year: 2029, role: "", building: "Modelling food-truck demand on the Hill; plays flag football", link: "" },
+  { name: "Lucas Petrov",         cls: "eta", photo: "", major: "Computer Science",          year: 2028, role: "", building: "Building Backyard, a social app for small friend groups; makes beats", link: "" },
 
   // ---- Alpha Zeta ----
-  { name: "Armaan Bassi",        cls: "zeta", photo: F + "XJztBeqbDrhoKXgmWXs7CgLe0CY.jpeg?scale-down-to=512&width=826&height=734", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Barima Adusei-Poku",  cls: "zeta", photo: F + "MxTG8HF7geBgEKDBp71RkCten0.jpg?scale-down-to=1024&width=4643&height=6962", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Beck Peterson",       cls: "zeta", photo: F + "0Vd5fEkd7M5AKEd5WRUfh78y2Y.png?scale-down-to=1024&width=2001&height=3001", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Elijah Bautista",     cls: "zeta", photo: F + "xkfaL1wIzm5c1PehdadHCbQwEk.png?scale-down-to=1024&width=1022&height=1526", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Fiona Macleitch",     cls: "zeta", photo: F + "0rHItmWnczBrulUSId4vfYtvXQ.jpeg?scale-down-to=1024&width=896&height=1088", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Gary Li",             cls: "zeta", photo: F + "ZIgsG1tfL8lhksVzTmcuLsxn7N8.png?scale-down-to=1024&width=2000&height=3000", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Joanna Bui",          cls: "zeta", photo: F + "aCRbgZGnyXtPWU8ZTzMaph4WzE.jpeg?width=682&height=1024", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Joseph Wang",         cls: "zeta", photo: F + "MM8XyeYGk322DcZOqIAglcqlhQw.png?scale-down-to=1024&width=1152&height=1538", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Kera Chang",          cls: "zeta", photo: F + "WaiMhleFRMk0zkUXKTE6yjUicM.png?scale-down-to=1024&width=2000&height=3000", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Kevin He",            cls: "zeta", photo: F + "kocazwhKTB0jGyaW965J5tNAQ.jpeg?scale-down-to=1024&width=4000&height=6000", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Ruhaan Mahindru",     cls: "zeta", photo: F + "EijmVZkMSIEWsffOsCr6fQBM.jpg?scale-down-to=1024&width=829&height=1181", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Sharan Subramanian",  cls: "zeta", photo: F + "efGYPyHM2QILKAkGpdHjtSFA3s.jpeg?scale-down-to=1024&width=4480&height=6720", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Sonali Vaid",         cls: "zeta", photo: F + "FtPY8Gxjukom57pJXUM9LsMfM.png?scale-down-to=1024&width=2000&height=3000", major: "", year: "", role: "", building: "", link: "" },
+  { name: "Anika Raman",          cls: "zeta", photo: "", major: "Computer Science",         year: 2028, role: "", building: "Co-founder of Hillside, the campus food-delivery co-op; swims masters", link: "" },
+  { name: "Diego Castellanos",    cls: "zeta", photo: "", major: "Business Economics",       year: 2028, role: "", building: "Runs operations for Hillside; plays guitar in a two-piece", link: "" },
+  { name: "Harper Lindgren",      cls: "zeta", photo: "", major: "Design Media Arts",        year: 2028, role: "", building: "Designing a type family for the Hammer's student program; skateboards", link: "" },
+  { name: "Kwame Boateng",        cls: "zeta", photo: "", major: "Electrical Engineering",   year: 2028, role: "", building: "Leading Clearroom, the Boelter hardware project on indoor air sensors; brews coffee competitively", link: "" },
+  { name: "Nadia Petrosyan",      cls: "zeta", photo: "", major: "Cognitive Science",        year: 2029, role: "", building: "Researching voice interfaces for older adults; teaches kids to code in Koreatown", link: "" },
+  { name: "Samuel Achebe",        cls: "zeta", photo: "", major: "Economics",                year: 2028, role: "", building: "Building a rent-comparison tool for Westwood; plays rugby", link: "" },
+  { name: "Lily Fernandes",       cls: "zeta", photo: "", major: "Microbiology, Immunology & Molecular Genetics", year: 2029, role: "", building: "Working on a diagnostics startup with a med-school mentor; runs a plant swap", link: "" },
+  { name: "Ethan Vuong",          cls: "zeta", photo: "", major: "Computer Science",         year: 2028, role: "", building: "Writing the backend for Groundwork, a climate-data tool; cycles PCH on Saturdays", link: "" },
+  { name: "Rosa Delgado",         cls: "zeta", photo: "", major: "Communication",            year: 2028, role: "", building: "Producing a documentary about Westwood's last video store; organises open mics", link: "" },
+  { name: "Nikolai Andersen",     cls: "zeta", photo: "", major: "Business Economics",       year: 2029, role: "", building: "Interning at a growth-stage startup in Culver City; sails out of Marina del Rey", link: "" },
+  { name: "Zainab Qureshi",       cls: "zeta", photo: "", major: "Computer Science",         year: 2028, role: "", building: "Building an accessibility checker for course sites; writes short fiction", link: "" },
+  { name: "Miles Okonkwo",        cls: "zeta", photo: "", major: "Mechanical Engineering",   year: 2028, role: "", building: "Designing a folding bike trailer; plays drums", link: "" },
 
   // ---- Alpha Epsilon ----
-  { name: "Amanda Lee",          cls: "epsilon", photo: F + "30TqY79JX87XR04ThX0KWCn3AH8.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Aryan Dutta Baruah",  cls: "epsilon", photo: F + "I4rbGZHz4gLaTUC6JAsZa3TGlg4.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Aryan Tripathi",      cls: "epsilon", photo: F + "h0L9OwKz8DvVEDlXTB1nJA3OUko.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Brandon Bao",         cls: "epsilon", photo: F + "8Zc1mr13gto4YyyYNk3S4APjYQU.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Dilnar Yu",           cls: "epsilon", photo: F + "ea9q2Ro3bzyZ3wqsI5MBjow5pY.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Elise Wu",            cls: "epsilon", photo: F + "L3TjlzcpWIzzOXAOYAziJdLmM9U.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Johnathan Gossaye",   cls: "epsilon", photo: F + "kj7KQS7mcqNaIKk5cceLMRv1fug.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Kit He",              cls: "epsilon", photo: F + "bFCb13c1WnWNOfViq396Q6W6Htw.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Layla AlGhamdi",      cls: "epsilon", photo: F + "FOHF44M9qM3ApiiatMBh8MbaIk.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Natalie Tan",         cls: "epsilon", photo: F + "8QyyrGayiZ4CAxW2upijQxvrVVY.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Rahul Nanda",         cls: "epsilon", photo: F + "6UwJCTXxeZMbxhOnzyVfNCGHt0.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Saathvik Pai",        cls: "epsilon", photo: F + "vECYPPgkvwRFBQEcSOsz9Veb4.png?width=282&height=592", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Sam Waugh",           cls: "epsilon", photo: F + "yyDGvkaKEmxtM2LAn8ZhJfCgoKk.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Ved Vedere",          cls: "epsilon", photo: F + "0tGkxp7D6EzHaMadBJw7WWFZ68.png?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
+  { name: "Jasmine Thornton",     cls: "epsilon", photo: "", major: "Business Economics",    year: 2027, role: "President",      building: "Leading Groundwork, a climate-data tool for small farms; runs half-marathons", link: "" },
+  { name: "Rohan Desai-Park",     cls: "epsilon", photo: "", major: "Computer Science",      year: 2027, role: "", building: "Co-founder of Kindling, a creator-payments app; plays jazz piano", link: "" },
+  { name: "Camila Ortega",        cls: "epsilon", photo: "", major: "Design Media Arts",     year: 2028, role: "VP Marketing",   building: "Designing a lookbook for a small LA label; shoots medium format", link: "" },
+  { name: "Benjamin Adler",       cls: "epsilon", photo: "", major: "Economics",             year: 2027, role: "VP Finance",     building: "Interned in venture debt; plays chess competitively", link: "" },
+  { name: "Aisha Mohammed",       cls: "epsilon", photo: "", major: "Cognitive Science",     year: 2027, role: "", building: "Researching misinformation in a Communication lab; teaches a yoga class", link: "" },
+  { name: "Theo Lindström",       cls: "epsilon", photo: "", major: "Electrical Engineering", year: 2028, role: "", building: "Building an open-source battery monitor; restores synths", link: "" },
+  { name: "Vivian Huang",         cls: "epsilon", photo: "", major: "Microbiology, Immunology & Molecular Genetics", year: 2027, role: "", building: "Started Open Bench, a nonprofit that sends lab kits to high schools; plays viola", link: "" },
+  { name: "Omar El-Sayed",        cls: "epsilon", photo: "", major: "Computer Science",      year: 2028, role: "", building: "Building a social app for running clubs; coaches cross country", link: "" },
+  { name: "Maya Castellano",      cls: "epsilon", photo: "", major: "Business Economics",    year: 2027, role: "VP Recruitment", building: "Launching a campus pop-up market; dances with a hip-hop team", link: "" },
+  { name: "Julian Wachowski",     cls: "epsilon", photo: "", major: "Statistics & Data Science", year: 2027, role: "", building: "Building a wildfire-risk dashboard for LA County; backpacks the Sierra", link: "" },
+  { name: "Serena Ikeda",         cls: "epsilon", photo: "", major: "Communication",         year: 2028, role: "", building: "Producing a student talk series on side projects; knits", link: "" },
+  { name: "Patrick Oduya",        cls: "epsilon", photo: "", major: "Economics",             year: 2027, role: "", building: "Analyst at a student venture fund; plays golf", link: "" },
 
   // ---- Alpha Delta ----
-  { name: "Anirudh Chatterjee",  cls: "delta", photo: F + "8b9tHCxLwDmKerI7XCFtU3o8SM.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Annika Danne",        cls: "delta", photo: F + "4jy6ZUXMmCBWxJh2O5T101FSPw.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Arushi Gupta",        cls: "delta", photo: F + "JNhOEs1YhPNCyj8qmxshl3vKig.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Ash Barrett",         cls: "delta", photo: F + "oeATRj4cLePCJYxTVsOv8izOxFE.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Charlotte Chiang",    cls: "delta", photo: F + "mIPXwdQvkqrAolJlWqMLSPFawiM.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Cheryl Wu",           cls: "delta", photo: F + "OqOc4y6WxOzWYL1GB2OLBzB2Qk.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Edward Ke",           cls: "delta", photo: F + "YtetP57UNBn7lRURnkHqVf4k7E.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Huixi Lee",           cls: "delta", photo: F + "yli43YI24HshqgqVuYNqv2kGM.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Leilani Pradis",      cls: "delta", photo: F + "wBr8TSknuYbnCGDQxpjgKWx6g.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Mahi Ghia",           cls: "delta", photo: F + "T6C9Vh026oSVgkfmmPPZudH1Vk.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Ming Lo",             cls: "delta", photo: F + "uAhufl8bR4NsXMET2xnq06Gyrmo.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Sophie Liu",          cls: "delta", photo: F + "LB1QpxrlHflvvrWxzJwK0djlFfc.jpg?scale-down-to=1024&width=1365&height=2048", major: "", year: "", role: "", building: "", link: "" },
+  { name: "Katherine Zhao",       cls: "delta", photo: "", major: "Computer Science",        year: 2027, role: "Vice President",  building: "Shipping Kindling, a creator-payments app; plays cello", link: "" },
+  { name: "Matteo Rinaldi",       cls: "delta", photo: "", major: "Business Economics",      year: 2027, role: "VP Professional", building: "Interned at a late-stage fintech; cooks for twenty every Sunday", link: "" },
+  { name: "Fatima Alvi",          cls: "delta", photo: "", major: "Cognitive Science",       year: 2027, role: "", building: "Running a Boelter hardware project on sleep tracking; writes poetry", link: "" },
+  { name: "Christopher Mbeki",    cls: "delta", photo: "", major: "Electrical Engineering",  year: 2027, role: "", building: "Building a low-power sensor for urban farms; plays bass", link: "" },
+  { name: "Renee Dubois",         cls: "delta", photo: "", major: "Design Media Arts",       year: 2027, role: "", building: "Art-directing Backyard, a social app for small friend groups; screen-prints tees", link: "" },
+  { name: "Adrian Kowalczyk",     cls: "delta", photo: "", major: "Economics",               year: 2027, role: "", building: "Co-founder of Pagecount, acquired by a campus bookstore group; runs ultras", link: "" },
+  { name: "Olivia Santos",        cls: "delta", photo: "", major: "Microbiology, Immunology & Molecular Genetics", year: 2027, role: "", building: "Co-founder of a pre-seed diagnostics startup; surfs at dawn", link: "" },
+  { name: "Henry Okoro",          cls: "delta", photo: "", major: "Computer Science",        year: 2027, role: "", building: "Engineer on Groundwork, a climate-data tool; plays pickleball", link: "" },
+  { name: "Sasha Morales",        cls: "delta", photo: "", major: "Communication",           year: 2027, role: "", building: "Producing a short film shot in Westwood; swims", link: "" },
 
   // ---- Alpha Gamma (most senior) ----
-  { name: "Franco Cachay",       cls: "gamma", photo: F + "8IFlO3pXhDZ1OGE1aYzPi6xtjms.png?scale-down-to=1024&width=1319&height=1688", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Kareena Gupta-Martinez", cls: "gamma", photo: F + "fDM2XBY1jF41KGJguCz3eA0WJEQ.png?width=624&height=937", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Quinn Kiefer",        cls: "gamma", photo: F + "rm2YWP2opHIU2MmwbrvaihGZM.png?width=493&height=740", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Sofia Barajas",       cls: "gamma", photo: F + "tDv0slOsBFkeBZDz098krOWP8.png?width=620&height=935", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Theo Luu",            cls: "gamma", photo: F + "YADHFYfvAaZssjO63DIYMajB4.png?width=622&height=933", major: "", year: "", role: "", building: "", link: "" },
-  { name: "Valerie Fan",         cls: "gamma", photo: F + "ou6PSyjdUitIy1WH2PVbwRrYGBw.png?width=620&height=937", major: "", year: "", role: "", building: "", link: "" },
+  { name: "William Tanaka",       cls: "gamma", photo: "", major: "Economics",               year: 2027, role: "", building: "Founder of a resale marketplace for dorm furniture; rock climbs", link: "" },
+  { name: "Gabriela Moreno",      cls: "gamma", photo: "", major: "Design Media Arts",       year: 2027, role: "", building: "Designing a wayfinding system for the Hill; runs a zine fair", link: "" },
+  { name: "Nathan Achterberg",    cls: "gamma", photo: "", major: "Computer Science",        year: 2027, role: "", building: "Engineer on a wildfire-risk dashboard; brews kombucha", link: "" },
+  { name: "Simone Laurent",       cls: "gamma", photo: "", major: "Business Economics",      year: 2027, role: "", building: "Running a nonprofit that funds student side projects; plays tennis", link: "" },
+  { name: "David Nguyen-Park",    cls: "gamma", photo: "", major: "Electrical Engineering",  year: 2027, role: "", building: "Leading Clearroom's power team; cycles", link: "" },
+  { name: "Alexis Romero",        cls: "gamma", photo: "", major: "Cognitive Science",       year: 2027, role: "", building: "Researching habit formation; hosts a weekly dinner", link: "" },
 ];
 
+// Alumni for the Alumni page, newest graduates first. `cls` is the class name as a string because the
+// alumni classes predate CLASSES above.
+export const ALUMNI: Alum[] = [
+  { name: "Rachel Kimura",      cls: "Alpha Beta",  year: 2026, role: "Software Engineer",           company: "Stripe", link: "" },
+  { name: "Daniel Abara",       cls: "Alpha Beta",  year: 2026, role: "Associate Consultant",        company: "Bain & Company", link: "" },
+  { name: "Sophie Marchand",    cls: "Alpha Beta",  year: 2026, role: "Product Designer",            company: "Figma", link: "" },
+  { name: "Kevin Olatunji",     cls: "Alpha Beta",  year: 2026, role: "Founder",                     company: "Lantern (YC S26)", link: "" },
+  { name: "Priyanka Rao",       cls: "Alpha Alpha", year: 2025, role: "Software Engineer",           company: "Google", link: "" },
+  { name: "Marcus Feldman",     cls: "Alpha Alpha", year: 2025, role: "Investor",                    company: "Upfront Ventures", link: "" },
+  { name: "Elena Castro",       cls: "Alpha Alpha", year: 2025, role: "Forward Deployed Engineer",   company: "Palantir", link: "" },
+  { name: "Jordan Blake",       cls: "Alpha Alpha", year: 2025, role: "Co-founder & CEO",            company: "Ledgerline (pre-seed)", link: "" },
+  { name: "Amy Tran",           cls: "Alpha Alpha", year: 2025, role: "Product Manager",             company: "Notion", link: "" },
+  { name: "Samuel Greer",       cls: "Omega",       year: 2024, role: "Software Engineer",           company: "OpenAI", link: "" },
+  { name: "Leah Goldstein",     cls: "Omega",       year: 2024, role: "Brand Designer",              company: "Nike", link: "" },
+  { name: "Victor Mendes",      cls: "Omega",       year: 2024, role: "Associate",                   company: "Bessemer Venture Partners", link: "" },
+  { name: "Hannah Yusuf",       cls: "Omega",       year: 2024, role: "Program Manager",             company: "Microsoft", link: "" },
+  { name: "Brian Kwok",         cls: "Omega",       year: 2024, role: "Founder",                     company: "Parcel Labs (acquired 2026)", link: "" },
+  { name: "Natalia Sokolova",   cls: "Psi",         year: 2023, role: "Hardware Engineer",           company: "Apple", link: "" },
+  { name: "Andrew Osei",        cls: "Psi",         year: 2023, role: "Growth Lead",                 company: "Ramp", link: "" },
+  { name: "Claire Beaumont",    cls: "Psi",         year: 2023, role: "Investor",                    company: "Kleiner Perkins", link: "" },
+  { name: "Ryan Castillo",      cls: "Psi",         year: 2023, role: "Software Engineer",           company: "Anduril", link: "" },
+  { name: "Jenna Park",         cls: "Psi",         year: 2023, role: "Co-founder",                  company: "Northline Health (Series A)", link: "" },
+  { name: "Michael Adebayo",    cls: "Chi",         year: 2022, role: "Senior Product Manager",      company: "Snap", link: "" },
+  { name: "Lauren Whitaker",    cls: "Chi",         year: 2022, role: "Consultant",                  company: "McKinsey & Company", link: "" },
+  { name: "Tariq Hassan",       cls: "Chi",         year: 2022, role: "Staff Engineer",              company: "Netflix", link: "" },
+  { name: "Emily Nakagawa",     cls: "Chi",         year: 2022, role: "Founder",                     company: "Studio Ninety", link: "" },
+  { name: "Chris Lindqvist",    cls: "Chi",         year: 2022, role: "Principal",                   company: "General Catalyst", link: "" },
+];
 
 /** A spread of n members across the classes, newest class first: the homepage's "Who's in the room" strip. */
 export function spreadMembers(n: number): Member[] {

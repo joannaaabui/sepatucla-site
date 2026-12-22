@@ -35,3 +35,14 @@ export interface Project {
   imageNote?: string;
   href?: string;
 }
+
+export interface Alum {
+  name: string;
+  /** Class name as a string, e.g. "Alpha Beta": alumni classes predate CLASSES in members.ts. */
+  cls: string;
+  /** Graduation year */
+  year: number;
+  role: string;
+  company: string;
+  link?: string;
+}

@@ -103,12 +103,14 @@ export const HOMEPAGE = {
   work: {
     title: "What we're building.",
     subtitle: "Take a look at the things our members are putting into the world.",
-    // Placeholders until Joanna supplies the four cards (needed by 2026-12-29); ships labelled if missed.
+    // PLACEHOLDER DATA (2026-12-22): fictional members, companies and projects for the interview demo; replace with real data.
+    // Four of the eight fictional projects in src/data/projects.ts, in the approved bracket form; Joanna supplies the
+    // real four (needed by 2026-12-29). imageNote is empty so the thumbnail is a plain box, not a labelled one.
     projects: [
-      { title: "[Startup or venture name]", byline: "Founded by [member name]", outcome: "[Specific accomplishment or project outcome]", imageNote: "Product or team photo" },
-      { title: "[Music collective or event]", byline: "Created by [member name]", outcome: "[Specific accomplishment or project outcome]", imageNote: "Photo from the event" },
-      { title: "[Fashion or design project]", byline: "Designed by [member name]", outcome: "[Specific accomplishment or project outcome]", imageNote: "Lookbook or process photo" },
-      { title: "[Film or creative project]", byline: "Produced by [member name]", outcome: "[Specific accomplishment or project outcome]", imageNote: "Still from the film" },
+      { title: "Hillside", byline: "Founded by Anika Raman and Diego Castellanos", outcome: "Student-run food-delivery co-op on the Hill; MVP live in three dorms, 400 orders in the first week", imageNote: "" },
+      { title: "Groundwork", byline: "Built by Jasmine Thornton and Henry Okoro", outcome: "Climate-data tool for small farms; MVP with six growers in the Central Valley", imageNote: "" },
+      { title: "Kindling", byline: "Founded by Rohan Desai-Park and Katherine Zhao", outcome: "Payments app for small creators; pre-seed, 2,000 creators on the waitlist", imageNote: "" },
+      { title: "Last Rental", byline: "Produced by Rosa Delgado", outcome: "Documentary on Westwood's last video store; screened in the Hammer's student series", imageNote: "" },
     ] as Project[],
   },
 
