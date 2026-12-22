@@ -5,9 +5,9 @@
 // No rule under the header; the current page is marked by weight.
 // cta: the header action; defaults to APPLY so it is on every page (docs/information-architecture.md).
 // variant "sticky": the header sticks on its own surface. "overlay" (a page with a Curtain opener): the
-// header is fixed and floats over the opener with no surface, in the ink the campaign sets as --nav-ink
-// (and --nav-ink-on for the action); Curtain.astro removes data-over once the page sheet passes under it,
-// and the header settles onto its surface.
+// header is fixed and stays out of the opener entirely (Joanna, 2026-12-22: no bar over the hero, it was
+// colliding with the title); Curtain.astro removes data-over once the page sheet passes under it, and the
+// header fades in on its surface.
 import type { Action } from "../data/types";
 import { APPLY } from "../data/site";
 import Button from "./Button.astro";
@@ -35,7 +35,7 @@ export const NAV_ITEMS = [
   class:list={[
     "top-0 z-20 bg-surface/85 text-ink backdrop-blur-md transition-colors duration-base ease-standard",
     overlay
-      ? "fixed inset-x-0 data-over:bg-transparent data-over:text-[var(--nav-ink,var(--ink))] data-over:backdrop-blur-none"
+      ? "fixed inset-x-0 transition-[opacity,visibility] data-over:pointer-events-none data-over:invisible data-over:opacity-0"
       : "sticky",
   ]}
 >
@@ -62,7 +62,6 @@ export const NAV_ITEMS = [
       <Button
         href={cta.href}
         size="sm"
-        class={overlay ? "[[data-over]_&]:bg-[var(--nav-ink,var(--ink))] [[data-over]_&]:text-[var(--nav-ink-on,var(--surface))]" : ""}
       >
         {cta.label}
       </Button>

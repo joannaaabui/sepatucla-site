@@ -1,8 +1,11 @@
 ---
 // The kinetic hero: production cut of the "Kinetic intro" exploration
 // (src/campaigns/start-your-fire/explorations/kinetic/Intro.astro; Joanna's final cut, 2026-12-22).
-//   - the title line top-left with a star for rank, the nights huge under it stepped in to the right, their
-//     dates as superscripts, the action last;
+//   - the title line top-left (pulled past the nights' edge) with a star for rank, the nights huge under it
+//     stepped in to the right, their dates as superscripts, the action last; a night may break into two lines
+//     with "\n" in its title (PROFESSIONAL / NIGHT), the second line tight under the first in the same item;
+//   - sizes (Joanna, 2026-12-22, up 35%): fluid with the hero's width so the longest single line, MEET THE
+//     CHAPTER, always fits; on a phone they cap so PROFESSIONAL fits on its own;
 //   - the title never rises: it is pinned top-left from the first frame, a little of it cut off by the hero's
 //     top edge, and it drops to its place as the first night comes up under it, so the two collide
 //     (Joanna, 2026-12-22);
@@ -38,7 +41,7 @@ interface Props {
   field?: "orange" | "dark";
   /** The reel that plays first and lifts away. Omit for a hero that opens on the field. */
   reel?: { src: string; poster: string };
-  /** true: the full viewport, with room at the top for the header floating over it (Curtain.astro). */
+  /** true: the full viewport (Curtain.astro); the header stays out of it, so the type starts at the same height. */
   fill?: boolean;
   headingId?: string;
 }
@@ -72,15 +75,17 @@ const grainId = `grain-${headingId}`;
 
   <!-- the type -->
   <div class="kt-scroll absolute inset-0 z-20 overflow-y-auto overflow-x-hidden">
-    <div class:list={["px-5 pb-6 @5xl:px-12 @5xl:pb-10", fill ? "pt-28" : "pt-10 @5xl:pt-16"]}>
-      <h1 id={headingId} class="kt-line kt-display whitespace-nowrap text-[34px] tracking-[-0.03em] @5xl:text-[96px]">
+    <div class="px-5 pb-6 pt-10 @5xl:px-12 @5xl:pb-10 @5xl:pt-16">
+      <h1 id={headingId} class="kt-line kt-display -ml-2 whitespace-nowrap text-[min(46px,10.5cqw)] tracking-[-0.03em] @5xl:-ml-6 @5xl:text-[8.7cqw]">
         {title}<span aria-hidden="true" class="kt-star">*</span>
       </h1>
       <ul class="kt-stack mt-1 pl-4 @5xl:mt-2 @5xl:pl-[8.5cqw]" aria-label="Rush week">
         {nights.map((night) => (
           <li class="kt-item">
-            <a href={nightsHref} class="kt-line kt-display block text-[40px] tracking-[-0.025em] @5xl:text-[94px]">
-              {night.title}<span class="kt-date kt-sans relative ml-2 inline-block text-[13px] font-semibold tracking-normal @5xl:ml-3 @5xl:text-[22px]">{night.date}</span>
+            <a href={nightsHref} class="kt-line kt-display block text-[min(54px,12cqw)] tracking-[-0.025em] @5xl:text-[8.5cqw]">
+              {night.title.split("\n").map((part, i) => (
+                <Fragment>{i > 0 && <br />}{part}</Fragment>
+              ))}<span class="kt-date kt-sans relative ml-2 inline-block text-[min(18px,4cqw)] font-semibold tracking-normal @5xl:ml-3 @5xl:text-[2cqw]">{night.date}</span>
             </a>
           </li>
         ))}
