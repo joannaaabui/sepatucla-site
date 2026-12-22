@@ -30,10 +30,6 @@ const byName = new Map(MEMBERS.map((m) => [m.name, m]));
         <dt class="text-sm text-muted">Active classes</dt>
         <dd class="text-3xl font-semibold">{CLASSES.length}</dd>
       </div>
-      <div class="flex flex-col-reverse">
-        <dt class="text-sm text-muted">Alumni destinations</dt>
-        <dd class="text-3xl font-semibold">30+ companies</dd>
-      </div>
     </dl>
   </Hero>
 
@@ -52,15 +48,7 @@ const byName = new Map(MEMBERS.map((m) => [m.name, m]));
   <!-- 3. Actives: sticky sub-nav + search + every class, newest first -->
   <MemberDirectory client:load classes={CLASSES} members={MEMBERS} />
 
-  <!-- 4. Alumni bridge: hand off to Building instead of duplicating it -->
-  <section id="alumni" aria-labelledby="alumni-title" class="mx-auto max-w-site px-4 pt-12">
-    <SectionHeader id="alumni-title" title="Alumni" />
-    <p class="max-w-prose">
-      Members go on to found companies and work at places like Microsoft, Bain, Palantir and OpenAI.
-    </p>
-  </section>
-
-  <!-- 5. CTA: the whole site funnels to recruitment, so the page should too -->
+  <!-- 4. CTA: the whole site funnels to recruitment, so the page should too -->
   <CTA
     id="cta-title"
     title="Want to meet them?"

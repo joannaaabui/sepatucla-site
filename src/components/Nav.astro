@@ -15,9 +15,11 @@ interface Props {
 }
 const { current, cta = APPLY } = Astro.props;
 
-// Order follows the visitor motivations: belonging, then action. Recruitment is the homepage rush section.
+// Order follows the visitor motivations: belonging (People, Alumni), then action (Recruitment, Apply).
+// Recruitment is the homepage rush section.
 export const NAV_ITEMS = [
   { href: "/people", label: "People" },
+  { href: "/alumni", label: "Alumni" },
   { href: "/#rush", label: "Recruitment" },
 ];
 ---

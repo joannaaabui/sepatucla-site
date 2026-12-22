@@ -79,7 +79,7 @@ fetches or knows which campaign it is on.
 | `EventCard` | `card` `row` | `card` is a flat surface-alt tile, 12px radius, title at the statement step; `inviteOnly` is a muted line; `row` is used inside timelines |
 | `Media` | `video` `square` `portrait` `wide` | Image via `src`, anything else via slot |
 | `MemberCard` | filled / with `role` / placeholder × `ratio` square, portrait, tall | Vue, shared by directory and sections. 8px photo, no well, no border; the directory lays cards in a CSS-columns wall and rotates `ratio` |
-| `Nav`, `Footer` | — | Rendered once by `Base.astro`. Header: People and Recruitment left, wordmark centred, Apply to SEP right (default from `src/data/site.ts`, overridable per campaign), no rule; footer: centred column under the one rule |
+| `Nav`, `Footer` | — | Rendered once by `Base.astro`. Header: People, Alumni and Recruitment left, wordmark centred, Apply to SEP right (default from `src/data/site.ts`, overridable per campaign), no rule; footer: centred column under the one rule |
 
 Variant pattern: a `base` class string plus a `variants` map keyed by prop. Add a variant by
 adding a key. Add a new component only when no variant of an existing one fits.

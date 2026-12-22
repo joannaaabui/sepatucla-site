@@ -120,7 +120,7 @@ of the tokens change.
    copyright. The nav items are the decided People, Recruitment, then the Apply to SEP button, which
    now shows on every page by default (`src/data/site.ts` holds the link; a campaign may pass its
    own through `navCta`). The footer lists Home, People, Recruitment and the email.
-7. **Companies roster:** waits on data. A new section, not a component, once `members.ts` or
+7. **Companies roster:** now has a home at `/alumni` (its own nav tab since 2026-12-22) and waits on data. A new section, not a component, once `members.ts` or
    `companies.ts` has company, role, stage and year; the display-size list with a founder avatar
    (direction 8, Companies) is the pattern. Not built ahead of the content.
 
