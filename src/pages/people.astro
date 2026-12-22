@@ -2,25 +2,19 @@
 import Base from "../layouts/Base.astro";
 import Hero from "../sections/Hero.astro";
 import CTA from "../sections/CTA.astro";
-import SectionHeader from "../components/SectionHeader.astro";
-import Link from "../components/Link.astro";
-import MemberCard from "../components/MemberCard.vue";
 import MemberDirectory from "../components/MemberDirectory.vue";
-import { CLASSES, LEADERSHIP, MEMBERS } from "../data/members";
+import { CLASSES, MEMBERS } from "../data/members";
 import { APPLY } from "../data/site";
-
-const byName = new Map(MEMBERS.map((m) => [m.name, m]));
 ---
 
 <Base
   title="People"
-  description="The active members and leadership of Sigma Eta Pi, UCLA's co-ed entrepreneurship fraternity."
+  description="The active members of Sigma Eta Pi, UCLA's co-ed entrepreneurship fraternity."
 >
   <!-- 1. Hero: say what this page is and why it matters -->
   <Hero title="People">
     {/* TODO copy: one sentence that frames the chapter for a prospective member. */}
-    The students building Sigma Eta Pi at UCLA right now: who leads it, who is in it, and what they
-    are working on.
+    The students building Sigma Eta Pi at UCLA right now: who is in it and what they are working on.
     <dl slot="actions" aria-label="Chapter at a glance" class="flex flex-wrap gap-10">
       <div class="flex flex-col-reverse">
         <dt class="text-sm text-muted">Active members</dt>
@@ -33,22 +27,10 @@ const byName = new Map(MEMBERS.map((m) => [m.name, m]));
     </dl>
   </Hero>
 
-  <!-- 2. Leadership: who runs the chapter and who to contact -->
-  <section id="leadership" aria-labelledby="leadership-title" class="mx-auto max-w-site px-4 pt-4">
-    <SectionHeader id="leadership-title" title="Leadership" subtitle="Executive board, 2025–26." />
-    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
-      {LEADERSHIP.map((seat) => <MemberCard member={byName.get(seat.name)} role={seat.role} />)}
-    </ul>
-    <p class="mt-4 text-muted">
-      Questions about recruitment?
-      <Link href="mailto:recruitment@sigmaetapi.com">recruitment@sigmaetapi.com</Link>
-    </p>
-  </section>
-
-  <!-- 3. Actives: sticky sub-nav + search + every class, newest first -->
+  <!-- 2. Actives: sticky sub-nav + search + every class, newest first -->
   <MemberDirectory client:load classes={CLASSES} members={MEMBERS} />
 
-  <!-- 4. CTA: the whole site funnels to recruitment, so the page should too -->
+  <!-- 3. CTA: the whole site funnels to recruitment, so the page should too -->
   <CTA
     id="cta-title"
     title="Want to meet them?"
