@@ -8,6 +8,8 @@
 // header is fixed and stays out of the opener entirely (Joanna, 2026-12-22: no bar over the hero, it was
 // colliding with the title); Curtain.astro removes data-over once the page sheet passes under it, and the
 // header fades in on its surface.
+// While a kinetic intro plays, the hero sets data-intro on <html> and the header stays hidden in either
+// variant until the intro is done (Joanna, 2026-12-22); it is simply visible without JS or with reduced motion.
 import type { Action } from "../data/types";
 import { APPLY } from "../data/site";
 import Button from "./Button.astro";
@@ -33,9 +35,10 @@ export const NAV_ITEMS = [
   data-nav={variant}
   data-over={overlay ? "" : undefined}
   class:list={[
-    "top-0 z-20 bg-surface/85 text-ink backdrop-blur-md transition-colors duration-base ease-standard",
+    "top-0 z-20 bg-surface/85 text-ink backdrop-blur-md transition-[opacity,visibility,background-color,color] duration-base ease-standard",
+    "[[data-intro]_&]:pointer-events-none [[data-intro]_&]:invisible [[data-intro]_&]:opacity-0",
     overlay
-      ? "fixed inset-x-0 transition-[opacity,visibility] data-over:pointer-events-none data-over:invisible data-over:opacity-0"
+      ? "fixed inset-x-0 data-over:pointer-events-none data-over:invisible data-over:opacity-0"
       : "sticky",
   ]}
 >

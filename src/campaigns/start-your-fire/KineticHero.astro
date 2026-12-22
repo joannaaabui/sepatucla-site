@@ -19,6 +19,8 @@
 //   - without a reel (the /recruitment opener): the same rise over the field, the ink never changes;
 //   - hover on a night slides it sideways after a 100 ms beat, Nike's move on Nike's curve, and lights its date
 //     (the title's star, likewise) in yellow.
+// While the intro plays, <html> carries data-intro and the site header stays hidden (Nav.astro); it comes
+// back as the action fades in.
 // Markup is the settled state: field, settled ink, lines visible, no cover. The animated start state is applied
 // only under `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`, so without JS or with
 // reduced motion the page is simply the settled hero (video paused by the script). The button is in the DOM
@@ -168,6 +170,7 @@ const grainId = `grain-${headingId}`;
   const knockEase = CustomEase.create("ktKnock", CONFIG.knock.ease);
 
   const settle = (root: HTMLElement) => {
+    document.documentElement.removeAttribute("data-intro");
     root.querySelectorAll("video").forEach((v) => v.pause());
     gsap.set(root.querySelectorAll(".kt-line, .kt-cta-row"), { opacity: 1, clearProps: "transform" });
     root.style.setProperty("--kt-ink", "var(--kt-ink-settled)");
@@ -184,6 +187,7 @@ const grainId = `grain-${headingId}`;
     const H = scroll.clientHeight;
     const tl = gsap.timeline();
     const t0 = cover ? CONFIG.start : CONFIG.startBare;
+    document.documentElement.setAttribute("data-intro", "");
     // the title waits pinned at the top, a little of it cut off by the hero's edge, visible from the first frame
     const title = lines[0];
     const titleUp = -(title.offsetTop + title.offsetHeight * CONFIG.title.cut);
@@ -214,6 +218,7 @@ const grainId = `grain-${headingId}`;
       tl.call(() => { video?.pause(); cover.style.display = "none"; }, undefined, lastRiseEnd + 0.1);
     }
     tl.fromTo(cta, { opacity: 0 }, { opacity: 1, duration: CONFIG.cta, ease: "none" }, lastRiseEnd + 0.2);
+    tl.call(() => document.documentElement.removeAttribute("data-intro"), undefined, lastRiseEnd + 0.2);
     tl.play(0);
   };
 
