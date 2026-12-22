@@ -27,7 +27,7 @@ Approved 2026-12-22 with Joanna. No Draft rows remain.
 
 What differs from `content.ts` as it stands today. Everything else transcribes as is.
 
-1. Primary CTA label is **Apply to SEP** everywhere: `CAMPAIGN.cta.label` (was "Rush SEP"),
+1. Primary CTA label is **Apply** everywhere (shortened from "Apply to SEP" on 2026-12-22): `CAMPAIGN.cta.label` (was "Rush SEP"),
    `HOMEPAGE.navCta.label` (was "Apply now"), and the inline button in the rush section of
    `src/pages/index.astro` (was "Apply now").
 2. Secondary CTA label is **See the schedule** everywhere, target `#rush` on the homepage and
@@ -50,7 +50,7 @@ What differs from `content.ts` as it stands today. Everything else transcribes a
 
 | Element | Copy | Status |
 | --- | --- | --- |
-| Nav CTA | Apply to SEP | Approved |
+| Nav CTA | Apply | Approved. Shortened from "Apply to SEP" (Joanna, 2026-12-22) |
 | Page title (home) | Start your fire | Approved. `Base.astro` appends " – Sigma Eta Pi at UCLA" |
 | Meta description (home) | A professional fraternity at UCLA for people with more than one thing going on. | Approved (positioning line) |
 | Footer email | recruitment@sigmaetapi.com | Approved (unchanged from the old site) |
@@ -66,7 +66,7 @@ What differs from `content.ts` as it stands today. Everything else transcribes a
 | Descriptor | For people with more than one thing going on. | Locked |
 | Event line | Sep 28 – Oct 1 · Applications close Sep 29, 11:30 PM | Approved (assembled from the confirmed dates; day-first keeps it scannable) |
 | Lede | UCLA's entrepreneurship fraternity, for founders, musicians, designers and people who haven't decided yet. | Approved (rewritten 2026-12-22; names all three audiences, the last clause is the explorer's permission to start unsure) |
-| Primary button | Apply to SEP | Approved |
+| Primary button | Apply | Approved. Shortened from "Apply to SEP" (Joanna, 2026-12-22) |
 | Secondary link | See the schedule → `#rush` | Approved |
 | Index heading | Who's in the room | Approved. Rendered in section 05 over the strip of twelve faces, not in the hero (2026-12-22) |
 | Index link | Everyone → `/people` | Proposed 2026-12-22 (under the strip of faces) |
@@ -81,7 +81,7 @@ What differs from `content.ts` as it stands today. Everything else transcribes a
 | Eyebrow | Recruitment · Sep 28 – Oct 1 | Retired 2026-12-22: the chapter layer has no labels above headings (site directions, round 2). The dates are on the tiles |
 | Title | Come meet us. | Approved |
 | Body | Get to know our people, hear what we've been working on, and see where you might fit in. | Approved |
-| Section button | Apply to SEP | Approved |
+| Section button | Apply | Approved. Shortened from "Apply to SEP" (Joanna, 2026-12-22) |
 | Closing line | Applications close Sep 29, 11:30 PM. | Approved |
 
 Events (Fall 2026, from the chapter's rush announcement of 2026-09-22; all 7–9 PM):
@@ -129,7 +129,7 @@ Tuesday because Wed and Thu are invite-only.
 | --- | --- | --- |
 | Title | Start somewhere. | Approved |
 | Body | Whether you're pursuing something you love or still figuring out what that is, we'd love to meet you. | Approved |
-| Primary button | Apply to SEP | Approved |
+| Primary button | Apply | Approved. Shortened from "Apply to SEP" (Joanna, 2026-12-22) |
 | Secondary link | See the schedule → `#rush` | Approved |
 | Closing line | Applications close Sep 29, 11:30 PM. | Approved |
 
