@@ -3,9 +3,12 @@
 // (src/campaigns/start-your-fire/explorations/kinetic/Intro.astro; Joanna's final cut, 2026-12-22).
 //   - the title line top-left with a star for rank, the nights huge under it stepped in to the right, their
 //     dates as superscripts, the action last;
+//   - the title never rises: it is pinned top-left from the first frame, a little of it cut off by the hero's
+//     top edge, and it drops to its place as the first night comes up under it, so the two collide
+//     (Joanna, 2026-12-22);
 //   - jenga: every line's box is trimmed cap height to baseline (text-box), one step of the 4px scale between
 //     lines (4px phone, 8px desktop); the nights step in from the title's edge by the hover distance;
-//   - with a reel: it plays full-bleed for two seconds while the lines come up from the bottom edge over it, in
+//   - with a reel: it plays full-bleed for two seconds while the nights come up from the bottom edge over it, in
 //     held poses (stop motion), each landing on a soft spring; every line launches from the same edge, so the
 //     higher it sits the further it travels; a landing nudges the lines above. The reel is the last domino: it
 //     lifts in the same held poses, clearing right before the last night finishes rising, and reveals the orange
@@ -146,7 +149,9 @@ const grainId = `grain-${headingId}`;
     land: 0.32,                        // the drop back: a soft spring, one small overshoot
     landEase: "M0,0 C0.2,0 0.3,1.12 0.55,1.02 C0.75,1 0.85,1 1,1",
     over: 0.1,                         // overshoot, as a fraction of the line's height
-    stagger: 0.3,                      // title first, then each night
+    stagger: 0.3,                      // between nights
+    title: { cut: 0.35, drop: 0.8 },   // the title: how much of its height is cut off above the edge while it waits;
+                                       // when it drops, as a fraction of the first night's rise ("almost there")
     knock: { amount: 0.06, duration: 0.25, ease: "M0,0 C0.1,0 0.2,1.15 0.45,1 C0.6,0.97 0.8,1 1,1" },
     cover: { lift: 0.45 },             // the reel is the last domino: it clears just before the last night lands
     cta: 0.3,
@@ -174,19 +179,29 @@ const grainId = `grain-${headingId}`;
     const H = scroll.clientHeight;
     const tl = gsap.timeline();
     const t0 = cover ? CONFIG.start : CONFIG.startBare;
+    // the title waits pinned at the top, a little of it cut off by the hero's edge, visible from the first frame
+    const title = lines[0];
+    const titleUp = -(title.offsetTop + title.offsetHeight * CONFIG.title.cut);
+    gsap.set(title, { opacity: 1, y: titleUp });
     lines.forEach((el, i) => {
+      if (i === 0) return;
       // launch from the bottom edge of the hero: the higher the line sits, the further it travels
       const from = ((H - el.offsetTop) / el.offsetHeight) * 100 + 10;
-      const at = t0 + i * CONFIG.stagger;
+      const at = t0 + (i - 1) * CONFIG.stagger;
       tl.set(el, { opacity: 1 }, at);
       tl.fromTo(el, { yPercent: from }, { yPercent: -CONFIG.over * 100, duration: CONFIG.rise, ease: `steps(${CONFIG.poses})` }, at);
       const landAt = at + CONFIG.rise;
       tl.to(el, { yPercent: 0, duration: CONFIG.land, ease: landEase }, landAt);
-      for (let j = i - 1; j >= 0; j--) {
+      if (i === 1) {
+        // the collision: as the first night is almost in place, the title drops onto it on the same soft spring
+        tl.to(title, { y: 0, duration: CONFIG.land, ease: landEase }, at + CONFIG.rise * CONFIG.title.drop);
+      }
+      // a landing nudges the lines above; the title's own drop is its nudge for the first night
+      for (let j = i - 1; j >= (i === 1 ? 1 : 0); j--) {
         tl.fromTo(lines[j], { yPercent: (-CONFIG.knock.amount * 100) / (i - j) }, { yPercent: 0, duration: CONFIG.knock.duration, ease: knockEase }, landAt + 0.05 * (i - j));
       }
     });
-    const lastRiseEnd = t0 + (lines.length - 1) * CONFIG.stagger + CONFIG.rise;
+    const lastRiseEnd = t0 + (lines.length - 2) * CONFIG.stagger + CONFIG.rise;
     if (cover) {
       // the reel lifts in the same held poses, ending right before the last line finishes its rise
       tl.to(cover, { yPercent: -100, duration: CONFIG.cover.lift, ease: `steps(${CONFIG.poses})` }, lastRiseEnd - CONFIG.cover.lift);
