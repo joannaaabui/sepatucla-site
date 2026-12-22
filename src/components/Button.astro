@@ -1,0 +1,21 @@
+---
+// Shared call-to-action link styled as a button.
+// Reused by every page's CTA so the look is defined once.
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+  class?: string;
+}
+
+const { href, variant = "primary", class: extra = "" } = Astro.props;
+
+const base = "inline-block rounded-md px-4 py-2.5 font-semibold no-underline";
+const variants = {
+  primary: "bg-accent text-surface",
+  secondary: "border border-ink text-ink",
+};
+---
+
+<a href={href} class:list={[base, variants[variant], extra]}>
+  <slot />
+</a>

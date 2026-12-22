@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import MemberCard from "../components/MemberCard.vue";
+import MemberDirectory from "../components/MemberDirectory.vue";
+import { CLASSES, LEADERSHIP, MEMBERS } from "../data/members";
+
+const byName = new Map(MEMBERS.map((m) => [m.name, m]));
+---
+
+<Base
+  title="People"
+  description="The active members and leadership of Sigma Eta Pi, UCLA's co-ed entrepreneurship fraternity."
+>
+  <!-- 1. Hero: say what this page is and why it matters -->
+  <section aria-labelledby="page-title" class="mx-auto max-w-site px-4 pb-8 pt-12">
+    <h1 id="page-title" class="text-5xl font-bold leading-none md:text-6xl">People</h1>
+    <p class="my-4 max-w-2xl text-lg">
+      {/* TODO copy: one sentence that frames the chapter for a prospective member. */}
+      The students building Sigma Eta Pi at UCLA right now: who leads it, who is in it, and what they
+      are working on.
+    </p>
+    <dl aria-label="Chapter at a glance" class="mt-8 flex flex-wrap gap-10">
+      <div class="flex flex-col-reverse">
+        <dt class="text-sm text-muted">Active members</dt>
+        <dd class="text-3xl font-semibold">{MEMBERS.length}</dd>
+      </div>
+      <div class="flex flex-col-reverse">
+        <dt class="text-sm text-muted">Active classes</dt>
+        <dd class="text-3xl font-semibold">{CLASSES.length}</dd>
+      </div>
+      <div class="flex flex-col-reverse">
+        <dt class="text-sm text-muted">Alumni destinations</dt>
+        <dd class="text-3xl font-semibold"><a href="/building#where-we-go">30+ companies</a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- 2. Leadership: who runs the chapter and who to contact -->
+  <section id="leadership" aria-labelledby="leadership-title" class="mx-auto max-w-site px-4 pt-12">
+    <SectionHeader id="leadership-title" title="Leadership" subtitle="Executive board, 2025–26." />
+    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
+      {LEADERSHIP.map((seat) => <MemberCard member={byName.get(seat.name)} role={seat.role} />)}
+    </ul>
+    <p class="mt-4 text-muted">
+      Questions about recruitment?
+      <a href="mailto:recruitment@sigmaetapi.com">recruitment@sigmaetapi.com</a>
+    </p>
+  </section>
+
+  <!-- 3. Actives: sticky sub-nav + search + every class, newest first -->
+  <MemberDirectory client:load classes={CLASSES} members={MEMBERS} />
+
+  <!-- 4. Alumni bridge: hand off to Building instead of duplicating it -->
+  <section id="alumni" aria-labelledby="alumni-title" class="mx-auto max-w-site px-4 pt-12">
+    <SectionHeader id="alumni-title" title="Alumni" />
+    <p class="max-w-2xl">
+      Members go on to found companies and work at places like Microsoft, Bain, Palantir and OpenAI.
+      <a href="/building#alumni">See where alumni go and what they've started →</a>
+    </p>
+  </section>
+
+  <!-- 5. CTA: the whole site funnels to recruitment, so the page should too -->
+  <section aria-labelledby="cta-title" class="mx-auto mt-12 max-w-site border-t border-line px-4 py-10">
+    <h2 id="cta-title" class="text-2xl font-bold">Want to meet them?</h2>
+    <p class="my-3">Recruitment happens every fall. Come to an info night or apply directly.</p>
+    <p class="flex flex-wrap gap-3">
+      <Button href="/recruitment">Recruitment</Button>
+      <Button href="https://airtable.com/appSnX1iSjVDpRnfu/pagx7m7xtSaUQWM4S/form" variant="secondary">
+        Apply
+      </Button>
+    </p>
+  </section>
+</Base>

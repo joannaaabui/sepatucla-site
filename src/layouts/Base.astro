@@ -1,0 +1,64 @@
+---
+// Shared page shell: <head>, site header, site footer.
+// Every page uses this so nav and footer are defined once.
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "UCLA's co-ed entrepreneurship fraternity." } = Astro.props;
+const path = Astro.url.pathname;
+
+const nav = [
+  { href: "/building", label: "Building" },
+  { href: "/recruitment", label: "Recruitment" },
+  { href: "/people", label: "People" },
+];
+
+const year = new Date().getFullYear();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} – Sigma Eta Pi at UCLA</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="mx-auto flex max-w-site items-center justify-between p-4">
+      <a href="/" class="font-bold tracking-widest no-underline" aria-label="Sigma Eta Pi at UCLA – home">ΣΗΠ</a>
+      <nav aria-label="Site" class="flex gap-6">
+        {nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={path.startsWith(item.href) ? "page" : undefined}
+            class="no-underline aria-[current]:underline"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="mx-auto mt-16 max-w-site border-t border-line px-4 py-8 text-sm text-muted">
+      <p>
+        Sigma Eta Pi at UCLA ·
+        <a href="mailto:recruitment@sigmaetapi.com">recruitment@sigmaetapi.com</a>
+      </p>
+      <nav aria-label="Footer" class="mt-2 flex gap-4">
+        <a href="/">Home</a>
+        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+      <p class="mt-2 text-xs">© {year} Sigma Eta Pi. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

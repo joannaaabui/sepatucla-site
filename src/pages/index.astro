@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+---
+
+<Base title="Home">
+  <section class="mx-auto max-w-site px-4 py-24">
+    <p class="text-sm uppercase tracking-widest text-muted">Sigma Eta Pi at UCLA</p>
+    <h1 class="mt-2 max-w-3xl text-5xl font-bold leading-none md:text-6xl">
+      UCLA's co-ed entrepreneurship fraternity.
+    </h1>
+    <p class="mt-6 flex flex-wrap gap-3">
+      <Button href="/people">Meet the people</Button>
+      <Button href="/recruitment" variant="secondary">Recruitment</Button>
+    </p>
+  </section>
+</Base>
