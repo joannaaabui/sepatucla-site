@@ -1,0 +1,17 @@
+/* ============================================================================
+   EXAMPLE CAMPAIGN THEME — copy this folder to start a new cycle.
+
+   A theme overrides the semantic variables from src/styles/tokens.css and nothing else.
+   Apply it by passing theme="example" to <Base> (sets data-theme on <html>), or wrap any
+   subtree in an element with data-theme="example" to theme just that part of a page.
+   ========================================================================== */
+[data-theme="example"] {
+  --surface: #0b0b0f;
+  --surface-alt: #15151c;
+  --ink: #f5f5f7;
+  --muted: #9a9aa6;
+  --line: #2a2a35;
+  --accent: #ffd100;
+  --accent-ink: #0b0b0f;
+  --display-font: Georgia, "Times New Roman", serif;
+}

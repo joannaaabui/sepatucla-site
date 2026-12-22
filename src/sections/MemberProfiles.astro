@@ -1,0 +1,28 @@
+---
+// A row of member cards, e.g. "Meet the recruitment team". limit caps the count.
+import type { Member } from "../data/members";
+import SectionHeader from "../components/SectionHeader.astro";
+import MemberCard from "../components/MemberCard.vue";
+import Link from "../components/Link.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  eyebrow?: string;
+  members: Member[];
+  limit?: number;
+  moreHref?: string;
+  moreLabel?: string;
+}
+const { id, title, subtitle, eyebrow, members, limit, moreHref, moreLabel = "See everyone" } = Astro.props;
+const shown = limit ? members.slice(0, limit) : members;
+---
+
+<section aria-labelledby={id} class="mx-auto max-w-site px-4 py-12 md:py-16">
+  <SectionHeader id={id} title={title} subtitle={subtitle} eyebrow={eyebrow} />
+  <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+    {shown.map((m) => <MemberCard member={m} />)}
+  </ul>
+  {moreHref && <p class="mt-6"><Link href={moreHref} variant="arrow">{moreLabel}</Link></p>}
+</section>

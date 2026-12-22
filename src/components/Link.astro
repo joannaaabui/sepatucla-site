@@ -1,0 +1,24 @@
+---
+// Inline text link. Variants: default (underlined) | arrow (trailing arrow, no underline).
+interface Props {
+  href: string;
+  variant?: "default" | "arrow";
+  external?: boolean;
+  class?: string;
+}
+const { href, variant = "default", external = false, class: extra = "" } = Astro.props;
+
+const variants = {
+  default: "underline underline-offset-2 decoration-line hover:decoration-ink",
+  arrow: "no-underline font-medium after:ml-1 after:content-['→'] after:inline-block after:transition-transform after:duration-fast after:ease-standard hover:after:translate-x-0.5",
+};
+---
+
+<a
+  href={href}
+  class:list={["text-ink transition-colors duration-fast ease-standard", variants[variant], extra]}
+  rel={external ? "noopener" : undefined}
+  target={external ? "_blank" : undefined}
+>
+  <slot />
+</a>

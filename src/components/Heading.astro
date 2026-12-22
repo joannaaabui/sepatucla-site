@@ -1,0 +1,25 @@
+---
+// Heading with the semantic level decoupled from the visual size.
+// level: 1–6 picks the HTML tag.  size: display | xl | lg | md | sm picks the look.
+// eyebrow: small label rendered above the heading.
+interface Props {
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
+  size?: "display" | "xl" | "lg" | "md" | "sm";
+  eyebrow?: string;
+  id?: string;
+  class?: string;
+}
+const { level = 2, size = "lg", eyebrow, id, class: extra = "" } = Astro.props;
+const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+
+const sizes = {
+  display: "font-display text-display font-bold",
+  xl: "text-4xl font-bold leading-tight tracking-tight md:text-5xl",
+  lg: "text-3xl font-bold leading-tight",
+  md: "text-xl font-semibold leading-snug",
+  sm: "text-base font-semibold leading-snug",
+};
+---
+
+{eyebrow && <p class="mb-2 text-sm uppercase tracking-widest text-muted">{eyebrow}</p>}
+<Tag id={id} class:list={[sizes[size], extra]}><slot /></Tag>

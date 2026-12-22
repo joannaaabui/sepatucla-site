@@ -1,0 +1,83 @@
+/* ============================================================================
+   CHAPTER FOUNDATIONS — permanent. Every page inherits these.
+
+   Three groups:
+   1. Primitives  (@theme)         raw palette, type, radii, motion. Named by what they ARE.
+   2. Semantic    (@theme inline)  what components USE: surface, ink, accent… Named by ROLE.
+                                   They resolve to runtime CSS variables so a campaign theme can
+                                   override them under [data-theme="…"] without touching components.
+   3. Defaults    (:root)          the chapter's own values for the semantic variables.
+
+   Rule: components reference SEMANTIC names only (bg-surface, text-ink, border-line…).
+   Campaign themes (src/campaigns/<slug>/theme.css) override the :root variables, nothing else.
+   ========================================================================== */
+
+@theme {
+  /* --- primitives: palette ------------------------------------------------ */
+  --color-white: #ffffff;
+  --color-black: #0a0a0a;
+  --color-ucla-blue: #2774ae;
+  --color-ucla-gold: #ffd100;
+  /* Tailwind's neutral-50…950 scale stays available as primitives. */
+
+  /* --- primitives: type --------------------------------------------------- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-display: clamp(2.75rem, 7vw, 5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.02em;
+
+  /* --- primitives: shape -------------------------------------------------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* --- primitives: motion ------------------------------------------------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+
+  /* --- primitives: layout ------------------------------------------------- */
+  --container-site: 1100px;
+  --container-prose: 42rem;
+}
+
+@theme inline {
+  /* --- semantic: resolved at runtime so [data-theme] can override --------- */
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-display: var(--display-font);
+}
+
+:root {
+  /* --- chapter defaults for the semantic variables ------------------------ */
+  --surface: #ffffff;
+  --surface-alt: #f4f4f4;
+  --ink: #111111;
+  --muted: #666666;
+  --line: #e3e3e3;
+  --accent: #111111;
+  --accent-ink: #ffffff;
+  --display-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* --- motion utilities: duration-* has no theme namespace in Tailwind 4 ----- */
+@utility duration-fast { transition-duration: var(--duration-fast); }
+@utility duration-base { transition-duration: var(--duration-base); }
+@utility duration-slow { transition-duration: var(--duration-slow); }
+
+/* --- reduced motion: collapse every transition and animation --------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,38 @@
+---
+// Page opener. align: left | center.  With a `media` slot it becomes a two-column hero.
+// Slots: default (lede paragraph), actions (buttons), media (optional image/video).
+import Heading from "../components/Heading.astro";
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  align?: "left" | "center";
+  size?: "display" | "xl";
+}
+const { title, eyebrow, align = "left", size = "xl" } = Astro.props;
+const hasMedia = Astro.slots.has("media");
+---
+
+<section
+  aria-labelledby="hero-title"
+  class:list={[
+    "mx-auto max-w-site px-4 pb-12 pt-16 md:pt-24",
+    hasMedia && "grid items-center gap-10 md:grid-cols-2",
+    align === "center" && !hasMedia && "text-center",
+  ]}
+>
+  <div class:list={[align === "center" && !hasMedia && "mx-auto"]}>
+    <Heading level={1} size={size} id="hero-title" eyebrow={eyebrow}>{title}</Heading>
+    {Astro.slots.has("default") && (
+      <div class:list={["mt-5 max-w-prose text-lg", align === "center" && !hasMedia && "mx-auto"]}>
+        <slot />
+      </div>
+    )}
+    {Astro.slots.has("actions") && (
+      <div class:list={["mt-8 flex flex-wrap gap-3", align === "center" && !hasMedia && "justify-center"]}>
+        <slot name="actions" />
+      </div>
+    )}
+  </div>
+  {hasMedia && <div><slot name="media" /></div>}
+</section>

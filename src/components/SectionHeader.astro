@@ -1,15 +1,17 @@
 ---
-// Heading + one-line subtitle used at the top of every page section.
+// Heading + one-line subtitle at the top of a page section.
+import Heading from "./Heading.astro";
 interface Props {
   id: string;
   title: string;
   subtitle?: string;
+  eyebrow?: string;
 }
-const { id, title, subtitle } = Astro.props;
+const { id, title, subtitle, eyebrow } = Astro.props;
 ---
 
 <header class="mb-6">
-  <h2 id={id} class="text-3xl font-bold leading-tight">{title}</h2>
+  <Heading level={2} size="lg" id={id} eyebrow={eyebrow}>{title}</Heading>
   {subtitle && <p class="mt-1 text-muted">{subtitle}</p>}
   <slot />
 </header>

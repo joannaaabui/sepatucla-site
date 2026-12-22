@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// One member. Used by the Leadership grid (rendered by Astro) and by
-// MemberDirectory (rendered by Vue), so the card is defined exactly once.
+// One member. Used by the Leadership grid, the MemberProfiles section and
+// MemberDirectory, so the card is defined exactly once.
 import type { Member } from "../data/members";
 
 const props = defineProps<{
@@ -19,10 +19,9 @@ const meta = () => {
 
 <template>
   <li class="flex flex-col">
-    <!-- photo -->
     <div
-      class="aspect-[3/4] overflow-hidden rounded-lg bg-neutral-100"
-      :class="{ 'border border-dashed border-neutral-300 bg-transparent': !member }"
+      class="aspect-[3/4] overflow-hidden rounded-lg bg-surface-alt"
+      :class="{ 'border border-dashed border-line bg-transparent': !member }"
     >
       <img
         v-if="member"
@@ -31,11 +30,10 @@ const meta = () => {
         loading="lazy"
         width="300"
         height="400"
-        class="h-full w-full object-cover"
+        class="h-full w-full object-cover transition-transform duration-slow ease-emphasized hover:scale-[1.03]"
       />
     </div>
 
-    <!-- text -->
     <div class="pt-2">
       <h3 class="font-semibold leading-snug" :class="{ 'text-muted': !member }">
         <a v-if="member?.link" :href="member.link" rel="noopener" target="_blank" class="no-underline hover:underline">

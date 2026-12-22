@@ -1,0 +1,36 @@
+---
+// Media container with a fixed aspect ratio. Pass src for an image, or use the slot
+// for video / iframe / anything else. ratio: video | square | portrait | wide.
+// placeholder: a short label rendered in the empty box while real media is pending.
+interface Props {
+  src?: string;
+  alt?: string;
+  ratio?: "video" | "square" | "portrait" | "wide";
+  caption?: string;
+  placeholder?: string;
+  class?: string;
+}
+const { src, alt = "", ratio = "video", caption, placeholder, class: extra = "" } = Astro.props;
+
+const ratios = {
+  video: "aspect-video",
+  square: "aspect-square",
+  portrait: "aspect-[3/4]",
+  wide: "aspect-[21/9]",
+};
+---
+
+<figure class:list={[extra]}>
+  <div class:list={["overflow-hidden rounded-lg bg-surface-alt", ratios[ratio]]}>
+    {src ? (
+      <img src={src} alt={alt} loading="lazy" class="h-full w-full object-cover" />
+    ) : placeholder ? (
+      <div class="flex h-full items-end border border-dashed border-line p-3 text-xs uppercase tracking-wide text-muted" aria-hidden="true">
+        {placeholder}
+      </div>
+    ) : (
+      <slot />
+    )}
+  </div>
+  {caption && <figcaption class="mt-2 text-sm text-muted">{caption}</figcaption>}
+</figure>

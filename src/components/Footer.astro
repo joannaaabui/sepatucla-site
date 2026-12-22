@@ -1,0 +1,17 @@
+---
+// Site footer. Appears once per page via Base.astro.
+import { NAV_ITEMS } from "./Nav.astro";
+const year = new Date().getFullYear();
+---
+
+<footer class="mx-auto mt-16 max-w-site border-t border-line px-4 py-8 text-sm text-muted">
+  <p>
+    Sigma Eta Pi at UCLA ·
+    <a href="mailto:recruitment@sigmaetapi.com" class="underline-offset-2 hover:underline">recruitment@sigmaetapi.com</a>
+  </p>
+  <nav aria-label="Footer" class="mt-2 flex flex-wrap gap-4">
+    <a href="/" class="hover:text-ink">Home</a>
+    {NAV_ITEMS.map((item) => <a href={item.href} class="hover:text-ink">{item.label}</a>)}
+  </nav>
+  <p class="mt-2 text-xs">© {year} Sigma Eta Pi. All rights reserved.</p>
+</footer>

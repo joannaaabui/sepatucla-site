@@ -1,0 +1,277 @@
+---
+// Design-system preview. Not linked from the nav. Shows every token, component variant and
+// section pattern with sample content. Check this page after any change to src/components,
+// src/sections or src/styles.
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import Link from "../components/Link.astro";
+import Heading from "../components/Heading.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import Media from "../components/Media.astro";
+import EventCard from "../components/EventCard.astro";
+import MemberCard from "../components/MemberCard.vue";
+import Hero from "../sections/Hero.astro";
+import EditorialSplit from "../sections/EditorialSplit.astro";
+import FeatureGrid from "../sections/FeatureGrid.astro";
+import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
+import MemberProfiles from "../sections/MemberProfiles.astro";
+import ProjectShowcase from "../sections/ProjectShowcase.astro";
+import CTA from "../sections/CTA.astro";
+import { MEMBERS } from "../data/members";
+import type { Event, Feature } from "../data/types";
+import "../campaigns/example/theme.css";
+
+const semantic = [
+  ["surface", "bg-surface"],
+  ["surface-alt", "bg-surface-alt"],
+  ["ink", "bg-ink"],
+  ["muted", "bg-muted"],
+  ["line", "bg-line"],
+  ["accent", "bg-accent"],
+  ["accent-ink", "bg-accent-ink"],
+];
+const primitives = [
+  ["ucla-blue", "bg-ucla-blue"],
+  ["ucla-gold", "bg-ucla-gold"],
+  ["neutral-200", "bg-neutral-200"],
+  ["neutral-500", "bg-neutral-500"],
+  ["neutral-800", "bg-neutral-800"],
+];
+const spacing = [1, 2, 3, 4, 6, 8, 12, 16];
+const motion = [
+  ["duration-fast", "120ms"],
+  ["duration-base", "200ms"],
+  ["duration-slow", "400ms"],
+  ["ease-standard", "cubic-bezier(.2,0,0,1)"],
+  ["ease-emphasized", "cubic-bezier(.3,0,0,1)"],
+];
+
+const events: Event[] = [
+  { date: "Mon, Sep 28", title: "Meet the Chapter", time: "7–9 PM", location: "De Neve Auditorium", attire: "Casual" },
+  { date: "Tue, Sep 29", title: "Social Night", time: "7–9 PM", location: "Pauley Pavilion", attire: "Casual" },
+  { date: "Wed, Sep 30", title: "Professional Night", time: "7–9 PM", location: "Bruin Viewpoint Room", attire: "Business professional", inviteOnly: true },
+  { date: "Fri, Oct 2", title: "Final Interviews", inviteOnly: true },
+];
+const features: Feature[] = [
+  { figure: "$1.2B+", title: "Raised by alumni", body: "Total funding across alumni-founded companies." },
+  { figure: "6", title: "Y Combinator alumni", body: "Members who went through YC after SEP." },
+  { figure: "30+", title: "Companies", body: "Where alumni have started their careers." },
+];
+
+---
+
+<Base title="Design system" description="Component and token preview for the SEP at UCLA site.">
+  <div class="mx-auto max-w-site px-4 pt-12">
+    <Heading level={1} size="xl" eyebrow="Internal">Design system</Heading>
+    <p class="mt-3 max-w-prose text-muted">
+      Every token, component and section with sample content. Check this page after changing anything in
+      <code>src/components</code>, <code>src/sections</code> or <code>src/styles</code>. See DESIGN.md for the reasoning.
+    </p>
+    <nav aria-label="Sections" class="mt-6 flex flex-wrap gap-4 text-sm">
+      <Link href="#tokens">Tokens</Link>
+      <Link href="#components">Components</Link>
+      <Link href="#sections">Sections</Link>
+      <Link href="#theming">Theming</Link>
+    </nav>
+  </div>
+
+  <!-- ============================ TOKENS ============================ -->
+  <section id="tokens" class="mx-auto max-w-site px-4 pt-16">
+    <SectionHeader id="tokens-title" title="Tokens" subtitle="Defined in src/styles/tokens.css." />
+
+    <h3 class="mt-8 font-semibold">Semantic colors (components use only these)</h3>
+    <ul class="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-7">
+      {semantic.map(([name, cls]) => (
+        <li>
+          <div class:list={["h-16 rounded-md border border-line", cls]}></div>
+          <p class="mt-1 text-sm font-medium">{name}</p>
+          <p class="text-xs text-muted">{cls}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="mt-8 font-semibold">Primitives (reference only; never use directly in components)</h3>
+    <ul class="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-5">
+      {primitives.map(([name, cls]) => (
+        <li>
+          <div class:list={["h-12 rounded-md border border-line", cls]}></div>
+          <p class="mt-1 text-sm">{name}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="mt-8 font-semibold">Type scale</h3>
+    <div class="mt-3 space-y-4">
+      <Heading level={2} size="display">Display</Heading>
+      <Heading level={2} size="xl">Extra large</Heading>
+      <Heading level={2} size="lg">Large</Heading>
+      <Heading level={2} size="md">Medium</Heading>
+      <Heading level={2} size="sm">Small</Heading>
+      <p class="text-lg">Lede text, 18px.</p>
+      <p>Body text, 16px. <Link href="#">A default link</Link> and <Link href="#" variant="arrow">an arrow link</Link>.</p>
+      <p class="text-sm text-muted">Meta text, 14px, muted.</p>
+    </div>
+
+    <h3 class="mt-8 font-semibold">Spacing</h3>
+    <ul class="mt-3 flex flex-wrap items-end gap-4">
+      {spacing.map((n) => (
+        <li class="text-center">
+          <div class="bg-accent" style={`width:${n * 4}px;height:${n * 4}px`}></div>
+          <p class="mt-1 text-xs text-muted">{n}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="mt-8 font-semibold">Radius</h3>
+    <ul class="mt-3 flex gap-4">
+      {["rounded-sm", "rounded-md", "rounded-lg", "rounded-full"].map((r) => (
+        <li class="text-center">
+          <div class:list={["h-12 w-12 border border-ink", r]}></div>
+          <p class="mt-1 text-xs text-muted">{r}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="mt-8 font-semibold">Motion</h3>
+    <ul class="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+      {motion.map(([name, value]) => (
+        <li class="flex justify-between border-b border-line py-1"><code>{name}</code><span class="text-muted">{value}</span></li>
+      ))}
+    </ul>
+    <p class="mt-2 text-sm text-muted">Hover the button below to see duration-base + ease-standard. With reduced motion on, transitions collapse to 0.</p>
+    <p class="mt-3"><Button>Hover me</Button></p>
+  </section>
+
+  <!-- ========================== COMPONENTS ========================== -->
+  <section id="components" class="mx-auto max-w-site px-4 pt-16">
+    <SectionHeader id="components-title" title="Components" subtitle="Defined in src/components." />
+
+    <h3 class="mt-8 font-semibold">Button — variants × sizes, plus disabled</h3>
+    <div class="mt-3 space-y-3">
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <p class="flex flex-wrap items-center gap-3">
+          <Button size={size}>Primary</Button>
+          <Button size={size} variant="secondary">Secondary</Button>
+          <Button size={size} variant="ghost">Ghost</Button>
+          <Button size={size} disabled>Disabled</Button>
+          <span class="text-xs text-muted">{size}</span>
+        </p>
+      ))}
+      <p class="text-sm text-muted">Tab to a button to see the shared focus-visible outline.</p>
+    </div>
+
+    <h3 class="mt-8 font-semibold">EventCard — card and row</h3>
+    <div class="mt-3 grid gap-6 md:grid-cols-2">
+      <EventCard {...events[2]} href="#" />
+      <div class="rounded-lg border border-dashed border-line p-5"><EventCard {...events[2]} variant="row" /></div>
+    </div>
+
+    <h3 class="mt-8 font-semibold">Media — ratios</h3>
+    <div class="mt-3 grid grid-cols-2 gap-4 md:grid-cols-4">
+      <Media ratio="video" caption="video" />
+      <Media ratio="square" caption="square" />
+      <Media ratio="portrait" caption="portrait" />
+      <Media ratio="wide" caption="wide" />
+      <Media ratio="square" caption="placeholder label" placeholder="Candid photo: pending" />
+    </div>
+
+    <h3 class="mt-8 font-semibold">MemberCard — filled, with role, placeholder</h3>
+    <ul class="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
+      <MemberCard member={MEMBERS[0]} />
+      <MemberCard member={MEMBERS[1]} role="VP Recruitment" />
+      <MemberCard role="President" />
+    </ul>
+
+    <h3 class="mt-8 font-semibold">Nav and Footer</h3>
+    <p class="mt-2 text-sm text-muted">Rendered once per page by the Base layout; see the top and bottom of this page.</p>
+  </section>
+
+  <!-- =========================== SECTIONS =========================== -->
+  <div id="sections" class="mx-auto mt-16 max-w-site px-4">
+    <SectionHeader id="sections-title" title="Section patterns" subtitle="Defined in src/sections. Each is shown with sample content and outlined." />
+  </div>
+
+  <div class="mx-4 rounded-lg border border-dashed border-line">
+    <p class="px-4 pt-3 text-xs text-muted">Hero · left, with actions</p>
+    <Hero title="Find your future." eyebrow="Fall 2026 recruitment">
+      One sentence that frames the campaign for a prospective member and sets the tone.
+      <Fragment slot="actions">
+        <Button href="#">Apply now</Button>
+        <Button href="#" variant="secondary">See the schedule</Button>
+      </Fragment>
+    </Hero>
+  </div>
+
+  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
+    <p class="px-4 pt-3 text-xs text-muted">Hero · with media</p>
+    <Hero title="Start your fire." eyebrow="Fall 2026 recruitment">
+      With a media slot the hero becomes two columns on desktop and stacks on mobile.
+      <Fragment slot="actions"><Button href="#">Apply now</Button></Fragment>
+      <Media slot="media" ratio="square" />
+    </Hero>
+  </div>
+
+  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
+    <p class="px-4 pt-3 text-xs text-muted">EditorialSplit · reverse</p>
+    <EditorialSplit id="ds-split" title="What a week looks like" eyebrow="The experience" reverse>
+      <p>Body copy goes in the default slot. Several paragraphs are fine; the column is capped at prose width.</p>
+      <p><Link href="#" variant="arrow">A follow-up link</Link></p>
+      <Media slot="media" ratio="video" />
+    </EditorialSplit>
+  </div>
+
+  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
+    <p class="px-4 pt-3 text-xs text-muted">FeatureGrid · 3 columns with figures</p>
+    <FeatureGrid id="ds-features" title="By the numbers" items={features} />
+  </div>
+
+  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
+    <p class="px-4 pt-3 text-xs text-muted">RecruitmentTimeline</p>
+    <RecruitmentTimeline id="ds-timeline" title="Recruitment week" subtitle="Applications due Sep 29, 11:30 PM." events={events}>
+      <Button href="#">Apply</Button>
+    </RecruitmentTimeline>
+  </div>
+
+  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
+    <p class="px-4 pt-3 text-xs text-muted">MemberProfiles · limit 6, with more link</p>
+    <MemberProfiles id="ds-members" title="Meet the recruitment team" members={MEMBERS} limit={6} moreHref="/people" />
+  </div>
+
+  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
+    <p class="px-4 pt-3 text-xs text-muted">ProjectShowcase · member-made work as evidence, 4 columns, image placeholders</p>
+    <ProjectShowcase
+      id="ds-projects"
+      title="What we’re building."
+      subtitle="Things members are putting into the world."
+      projects={[
+        { title: "[Startup or venture]", byline: "Founded by [member]", outcome: "[Specific outcome]", imageNote: "Product photo" },
+        { title: "[Music event]", byline: "Created by [member]", outcome: "[Specific outcome]", imageNote: "Event photo" },
+        { title: "[Design project]", byline: "Designed by [member]", outcome: "[Specific outcome]", imageNote: "Lookbook" },
+        { title: "[Film]", byline: "Produced by [member]", outcome: "[Specific outcome]", imageNote: "Still" },
+      ]}
+    />
+  </div>
+
+  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
+    <p class="px-4 pt-3 text-xs text-muted">CTA · plain and accent tones</p>
+    <CTA id="ds-cta-1" title="Ready to apply?" body="Applications close Sep 29." primary={{ href: "#", label: "Apply now" }} secondary={{ href: "#", label: "Ask a question" }} />
+    <div class="px-4 pb-4"><CTA id="ds-cta-2" title="Ready to apply?" tone="accent" primary={{ href: "#", label: "Apply now" }} /></div>
+  </div>
+
+  <!-- =========================== THEMING ============================ -->
+  <section id="theming" class="mx-auto max-w-site px-4 pt-16">
+    <SectionHeader id="theming-title" title="Theming" subtitle="The same components under src/campaigns/example/theme.css. Only semantic variables changed." />
+  </section>
+  <div data-theme="example" class="mx-4 rounded-lg bg-surface text-ink">
+    <Hero title="Same system, different cycle." eyebrow="Example campaign">
+      This block is wrapped in <code>data-theme="example"</code>. Surface, ink, accent and the display font come from the theme file; nothing in the components changed.
+      <Fragment slot="actions">
+        <Button href="#">Primary</Button>
+        <Button href="#" variant="secondary">Secondary</Button>
+        <Button href="#" variant="ghost">Ghost</Button>
+      </Fragment>
+    </Hero>
+    <FeatureGrid id="ds-themed-features" items={features} />
+    <div class="px-4 pb-6"><EventCard {...events[0]} href="#" /></div>
+  </div>
+</Base>

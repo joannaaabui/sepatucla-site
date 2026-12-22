@@ -1,22 +1,5 @@
 @import "tailwindcss";
-
-/* Design tokens. Tailwind 4 turns these into utilities:
-   --color-surface  -> bg-surface, text-surface, border-surface ...
-   --color-ink      -> text-ink
-   --color-muted    -> text-muted
-   --color-line     -> border-line
-   Placeholder values until the visual direction lands. Change them here, nowhere else. */
-@theme {
-  --color-surface: #ffffff;
-  --color-ink: #111111;
-  --color-muted: #666666;
-  --color-line: #e3e3e3;
-  --color-accent: #111111;
-
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  --container-site: 1100px;
-}
+@import "./tokens.css";
 
 @layer base {
   html {
@@ -25,5 +8,9 @@
   }
   body {
     @apply bg-surface text-ink font-sans antialiased;
+  }
+  /* One focus style for everything keyboard-reachable. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 }

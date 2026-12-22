@@ -1,0 +1,38 @@
+---
+// Site navigation. Appears once per page via Base.astro.
+// cta: optional action kept in the header; when set, the header sticks so the action stays reachable while scrolling.
+import type { Action } from "../data/types";
+import Button from "./Button.astro";
+
+interface Props {
+  current: string;
+  cta?: Action;
+}
+const { current, cta } = Astro.props;
+
+export const NAV_ITEMS = [
+  { href: "/building", label: "Building" },
+  { href: "/recruitment", label: "Recruitment" },
+  { href: "/people", label: "People" },
+];
+---
+
+<header class:list={["bg-surface", cta && "sticky top-0 z-20 border-b border-line"]}>
+  <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-4 px-4 py-4">
+    <a href="/" class="font-bold tracking-widest no-underline" aria-label="Sigma Eta Pi at UCLA – home">ΣΗΠ</a>
+    <div class="flex items-center gap-6">
+      <nav aria-label="Site" class="flex gap-6">
+        {NAV_ITEMS.map((item) => (
+          <a
+            href={item.href}
+            aria-current={current.startsWith(item.href) ? "page" : undefined}
+            class="text-ink no-underline transition-colors duration-fast ease-standard hover:text-muted aria-[current]:underline aria-[current]:underline-offset-4"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      {cta && <Button href={cta.href} size="sm" class="whitespace-nowrap">{cta.label}</Button>}
+    </div>
+  </div>
+</header>
