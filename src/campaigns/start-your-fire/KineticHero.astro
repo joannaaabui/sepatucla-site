@@ -12,7 +12,7 @@
 //     flyer field; the ink snaps from vermilion to burgundy as it clears (no vermilion text on orange);
 //   - without a reel (the /recruitment opener): the same rise over the field, the ink never changes;
 //   - hover on a night slides it sideways after a 100 ms beat, Nike's move on Nike's curve, and lights its date
-//     (the title's star, likewise) in cream.
+//     (the title's star, likewise) in yellow.
 // Markup is the settled state: field, settled ink, lines visible, no cover. The animated start state is applied
 // only under `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`, so without JS or with
 // reduced motion the page is simply the settled hero (video paused by the script). The button is in the DOM
@@ -84,7 +84,7 @@ const grainId = `grain-${headingId}`;
       </ul>
       <div class="kt-cta-row kt-sans mt-8 flex items-center gap-6 @5xl:mt-12">
         <CampaignCta href={primary.href} label={primary.label} tone={field === "orange" ? "field" : "dark"} />
-        <a href={secondary.href} class="whitespace-nowrap text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-cream)] @5xl:text-xl">{secondary.label} ↗</a>
+        <a href={secondary.href} class="whitespace-nowrap text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-yellow)] @5xl:text-xl">{secondary.label} ↗</a>
       </div>
     </div>
   </div>
@@ -115,13 +115,13 @@ const grainId = `grain-${headingId}`;
   .kt-scroll { scrollbar-width: none; }
   .kt-scroll::-webkit-scrollbar { display: none; }
   /* Nike's hover: the line slides sideways 8.5% of the width on Nike's curve, after a beat; none on a phone.
-     The date (and the title's star) lights up in cream with it. */
+     The date (and the title's star) lights up in yellow with it (Joanna, 2026-12-22). */
   .kt-item { transition: translate 0.4s cubic-bezier(0.34, 0.19, 0.15, 1) 0.1s; }
   .kt-date, .kt-star { transition: color 0.2s ease-out 0.1s; }
   @container (min-width: 64rem) {
     .kt-item:hover, .kt-item:has(:focus-visible) { translate: 8.5cqw 0; }
   }
-  .kt-item:hover .kt-date, .kt-item:has(:focus-visible) .kt-date, h1:hover .kt-star { color: var(--fire-cream); }
+  .kt-item:hover .kt-date, .kt-item:has(:focus-visible) .kt-date, h1:hover .kt-star { color: var(--fire-yellow); }
   /* the animated start state, only where the script will run: reel showing, lines and action hidden, vermilion ink
      over the reel. The script sets the inline values that take over from here. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

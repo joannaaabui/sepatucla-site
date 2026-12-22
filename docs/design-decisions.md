@@ -1,4 +1,5 @@
 # Design decisions
+| 2026-12-22 | **The hero highlight is yellow** (`--fire-yellow`, #FFD100): a hovered night's date, the title's star and the See schedule link light up in yellow instead of cream, on both the orange and the dark field | Joanna: "make the highlight color yellow" | `src/campaigns/start-your-fire/theme.css`, `KineticHero.astro` |
 
 A log of decisions and their rationale, so any chat can act on them without the conversation
 that produced them. Newest first. Architecture decisions for the design system itself (tokens,
