@@ -6,9 +6,9 @@
 //     with "\n" in its title (PROFESSIONAL / NIGHT), the second line tight under the first in the same item;
 //   - sizes (Joanna, 2026-12-22, up 35%): fluid with the hero's width so the longest single line, MEET THE
 //     CHAPTER, always fits; on a phone they cap so PROFESSIONAL fits on its own;
-//   - the title never rises: it is pinned top-left from the first frame, a little of it cut off by the hero's
-//     top edge, and it drops to its place as the first night comes up under it, so the two collide
-//     (Joanna, 2026-12-22);
+//   - the title comes in first, from above the hero's top edge, in the same held poses as the nights, and
+//     waits top-left with a little of it cut off by that edge; then the nights rise, and it drops the rest of
+//     the way as the first night comes up under it, so the two collide (Joanna, 2026-12-22);
 //   - jenga: every line's box is trimmed cap height to baseline (text-box), one step of the 4px scale between
 //     lines (4px phone, 8px desktop); the nights step in from the title's edge by the hover distance;
 //   - with a reel: it plays full-bleed for two seconds while the nights come up from the bottom edge over it, in
@@ -18,7 +18,9 @@
 //     flyer field; the ink snaps from vermilion to burgundy as it clears (no vermilion text on orange);
 //   - without a reel (the /recruitment opener): the same rise over the field, the ink never changes;
 //   - hover on a night slides it sideways after a 100 ms beat, Nike's move on Nike's curve, and lights its date
-//     (the title's star, likewise) in yellow.
+//     (the title's star, likewise) in yellow;
+//   - once everything has landed and the action is in, the hero runs that hover move on each night in turn, top
+//     to bottom, as a scripted pass (Joanna, 2026-12-22): the same slide and the same yellow, via .is-hot.
 // While the intro plays, <html> carries data-intro and the site header stays hidden (Nav.astro); it comes
 // back as the action fades in.
 // Markup is the settled state: field, settled ink, lines visible, no cover. The animated start state is applied
@@ -129,9 +131,9 @@ const grainId = `grain-${headingId}`;
   .kt-item { transition: translate 0.4s cubic-bezier(0.34, 0.19, 0.15, 1) 0.1s; }
   .kt-date, .kt-star { transition: color 0.2s ease-out 0.1s; }
   @container (min-width: 64rem) {
-    .kt-item:hover, .kt-item:has(:focus-visible) { translate: 8.5cqw 0; }
+    .kt-item:hover, .kt-item:has(:focus-visible), .kt-item.is-hot { translate: 8.5cqw 0; }
   }
-  .kt-item:hover .kt-date, .kt-item:has(:focus-visible) .kt-date, h1:hover .kt-star { color: var(--fire-yellow); }
+  .kt-item:hover .kt-date, .kt-item:has(:focus-visible) .kt-date, .kt-item.is-hot .kt-date, h1:hover .kt-star { color: var(--fire-yellow); }
   /* the animated start state, only where the script will run: reel showing, lines and action hidden, vermilion ink
      over the reel. The script sets the inline values that take over from here. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -157,11 +159,15 @@ const grainId = `grain-${headingId}`;
     landEase: "M0,0 C0.2,0 0.3,1.12 0.55,1.02 C0.75,1 0.85,1 1,1",
     over: 0.1,                         // overshoot, as a fraction of the line's height
     stagger: 0.3,                      // between nights
-    title: { cut: 0.35, drop: 0.8 },   // the title: how much of its height is cut off above the edge while it waits;
-                                       // when it drops, as a fraction of the first night's rise ("almost there")
+    title: { enter: 0.45, cut: 0.35, drop: 0.8 },
+                                       // the title: how long it takes to come in from above the edge (held poses);
+                                       // how much of its height stays cut off while it waits; when it drops,
+                                       // as a fraction of the first night's rise ("almost there")
     knock: { amount: 0.06, duration: 0.25, ease: "M0,0 C0.1,0 0.2,1.15 0.45,1 C0.6,0.97 0.8,1 1,1" },
     cover: { lift: 0.45 },             // the reel is the last domino: it clears just before the last night lands
     cta: 0.3,
+    demo: { after: 0.4, step: 0.55, hold: 0.5 },  // the scripted hover pass: a beat after the action, then each
+                                                  // night lit in turn, held this long, the next starting as it returns
   };
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -171,6 +177,7 @@ const grainId = `grain-${headingId}`;
 
   const settle = (root: HTMLElement) => {
     document.documentElement.removeAttribute("data-intro");
+    root.querySelectorAll(".is-hot").forEach((el) => el.classList.remove("is-hot"));
     root.querySelectorAll("video").forEach((v) => v.pause());
     gsap.set(root.querySelectorAll(".kt-line, .kt-cta-row"), { opacity: 1, clearProps: "transform" });
     root.style.setProperty("--kt-ink", "var(--kt-ink-settled)");
@@ -188,15 +195,18 @@ const grainId = `grain-${headingId}`;
     const tl = gsap.timeline();
     const t0 = cover ? CONFIG.start : CONFIG.startBare;
     document.documentElement.setAttribute("data-intro", "");
-    // the title waits pinned at the top, a little of it cut off by the hero's edge, visible from the first frame
+    // the title comes in first, from above the hero's edge, and waits with a little of it still cut off
     const title = lines[0];
     const titleUp = -(title.offsetTop + title.offsetHeight * CONFIG.title.cut);
-    gsap.set(title, { opacity: 1, y: titleUp });
+    const titleOut = -(title.offsetTop + title.offsetHeight * 1.2);
+    gsap.set(title, { opacity: 1, y: titleOut });
+    tl.to(title, { y: titleUp, duration: CONFIG.title.enter, ease: `steps(${CONFIG.poses})` }, t0);
+    const t1 = t0 + CONFIG.title.enter;
     lines.forEach((el, i) => {
       if (i === 0) return;
       // launch from the bottom edge of the hero: the higher the line sits, the further it travels
       const from = ((H - el.offsetTop) / el.offsetHeight) * 100 + 10;
-      const at = t0 + (i - 1) * CONFIG.stagger;
+      const at = t1 + (i - 1) * CONFIG.stagger;
       tl.set(el, { opacity: 1 }, at);
       tl.fromTo(el, { yPercent: from }, { yPercent: -CONFIG.over * 100, duration: CONFIG.rise, ease: `steps(${CONFIG.poses})` }, at);
       const landAt = at + CONFIG.rise;
@@ -210,7 +220,7 @@ const grainId = `grain-${headingId}`;
         tl.fromTo(lines[j], { yPercent: (-CONFIG.knock.amount * 100) / (i - j) }, { yPercent: 0, duration: CONFIG.knock.duration, ease: knockEase }, landAt + 0.05 * (i - j));
       }
     });
-    const lastRiseEnd = t0 + (lines.length - 2) * CONFIG.stagger + CONFIG.rise;
+    const lastRiseEnd = t1 + (lines.length - 2) * CONFIG.stagger + CONFIG.rise;
     if (cover) {
       // the reel lifts in the same held poses, ending right before the last line finishes its rise
       tl.to(cover, { yPercent: -100, duration: CONFIG.cover.lift, ease: `steps(${CONFIG.poses})` }, lastRiseEnd - CONFIG.cover.lift);
@@ -219,6 +229,14 @@ const grainId = `grain-${headingId}`;
     }
     tl.fromTo(cta, { opacity: 0 }, { opacity: 1, duration: CONFIG.cta, ease: "none" }, lastRiseEnd + 0.2);
     tl.call(() => document.documentElement.removeAttribute("data-intro"), undefined, lastRiseEnd + 0.2);
+    // the scripted hover pass, top to bottom, once the action is in
+    const items = root.querySelectorAll<HTMLElement>(".kt-item");
+    const demoAt = lastRiseEnd + 0.2 + CONFIG.cta + CONFIG.demo.after;
+    items.forEach((item, i) => {
+      const on = demoAt + i * CONFIG.demo.step;
+      tl.call(() => item.classList.add("is-hot"), undefined, on);
+      tl.call(() => item.classList.remove("is-hot"), undefined, on + CONFIG.demo.hold);
+    });
     tl.play(0);
   };
 
