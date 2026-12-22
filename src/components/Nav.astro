@@ -1,38 +1,49 @@
 ---
 // Site navigation. Appears once per page via Base.astro.
-// cta: optional action kept in the header; when set, the header sticks so the action stays reachable while scrolling.
+// Gallery foundations (decided 2026-12-22): links left, the wordmark centred, one action right, on every
+// page. Below 768px the wordmark and the action share the first row and the links wrap underneath.
+// No rule under the header; the current page is marked by weight.
+// cta: the header action; defaults to APPLY so it is on every page (docs/information-architecture.md).
+// The header sticks so the action stays reachable while scrolling.
 import type { Action } from "../data/types";
+import { APPLY } from "../data/site";
 import Button from "./Button.astro";
 
 interface Props {
   current: string;
   cta?: Action;
 }
-const { current, cta } = Astro.props;
+const { current, cta = APPLY } = Astro.props;
 
+// Order follows the visitor motivations: belonging, then action. Recruitment is the homepage rush section.
 export const NAV_ITEMS = [
-  { href: "/building", label: "Building" },
-  { href: "/recruitment", label: "Recruitment" },
   { href: "/people", label: "People" },
+  { href: "/#rush", label: "Recruitment" },
 ];
 ---
 
-<header class:list={["bg-surface", cta && "sticky top-0 z-20 border-b border-line"]}>
-  <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-4 px-4 py-4">
-    <a href="/" class="font-bold tracking-widest no-underline" aria-label="Sigma Eta Pi at UCLA – home">ΣΗΠ</a>
-    <div class="flex items-center gap-6">
-      <nav aria-label="Site" class="flex gap-6">
-        {NAV_ITEMS.map((item) => (
-          <a
-            href={item.href}
-            aria-current={current.startsWith(item.href) ? "page" : undefined}
-            class="text-ink no-underline transition-colors duration-fast ease-standard hover:text-muted aria-[current]:underline aria-[current]:underline-offset-4"
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-      {cta && <Button href={cta.href} size="sm" class="whitespace-nowrap">{cta.label}</Button>}
+<header class="sticky top-0 z-20 bg-surface">
+  <div class="mx-auto grid max-w-site grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3 md:min-h-16 md:grid-cols-[1fr_auto_1fr]">
+    <nav aria-label="Site" class="col-span-2 row-start-2 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] font-medium md:col-span-1 md:col-start-1 md:row-start-1">
+      {NAV_ITEMS.map((item) => (
+        <a
+          href={item.href}
+          aria-current={current.startsWith(item.href) ? "page" : undefined}
+          class="text-ink no-underline transition-colors duration-fast ease-standard hover:text-muted aria-[current]:font-semibold"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <a
+      href="/"
+      class="col-start-1 row-start-1 text-sm font-semibold uppercase tracking-[0.06em] no-underline md:col-start-2 md:justify-self-center"
+      aria-label="Sigma Eta Pi at UCLA – home"
+    >
+      Sigma Eta Pi
+    </a>
+    <div class="col-start-2 row-start-1 justify-self-end md:col-start-3">
+      <Button href={cta.href} size="sm">{cta.label}</Button>
     </div>
   </div>
 </header>

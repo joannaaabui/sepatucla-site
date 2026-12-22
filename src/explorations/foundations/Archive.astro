@@ -1,0 +1,186 @@
+---
+// Direction 9, Archive: Are.na's register. Light grey field, Arial at 13px, bold 19px headings, a breadcrumb
+// title, Info and View columns, grey and black buttons with a 3px radius, bordered square blocks for people.
+import Frame from "./Frame.astro";
+import Specimen from "./Specimen.astro";
+import { ORG, NAV, CTA, RUSH, COUNTS, DIRECTORY, pickMembers, className } from "./shared";
+const members = pickMembers(12);
+---
+
+<Frame slug="archive">
+  <div class="d">
+    <header class="top">
+      <div class="wrap bar">
+        <a href="/" class="mark" aria-label="Sigma Eta Pi at UCLA, home">{ORG.mark}</a>
+        <nav aria-label="Site" class="btns">
+          {NAV.map((n) => <a href={n.href} class="b">{n.label}</a>)}
+          <a href={CTA.href} class="b primary">{CTA.label}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="open" aria-labelledby="open-t">
+        <h1 id="open-t" class="crumb"><span>{ORG.name}</span><span class="slash">/</span><b>{ORG.campus}</b></h1>
+        <div class="cols">
+          <dl class="info">
+            <div class="lbl">Info</div>
+            <div><dt>Members</dt><dd>{COUNTS.members}</dd></div>
+            <div><dt>Classes</dt><dd>{COUNTS.classes}</dd></div>
+            <div><dt>Recruitment</dt><dd>{RUSH.range}</dd></div>
+            <div><dt>Contact</dt><dd><a href={`mailto:${ORG.email}`}>{ORG.email}</a></dd></div>
+          </dl>
+          <div class="view">
+            <div class="lbl">View</div>
+            <ul>
+              {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+              <li><a href={CTA.href}>{CTA.label}</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="h">{ORG.positioning}</p>
+        <ol class="lettered">{ORG.supporting.map((s) => <li>{s}</li>)}</ol>
+        <p class="lede">{ORG.lede}</p>
+      </section>
+
+      <section class="sec" aria-labelledby="people-t">
+        <div class="head"><h2 id="people-t">People</h2><span class="count">{COUNTS.members}</span></div>
+        <ul class="blocks">
+          {members.map((m) => (
+            <li>
+              <img src={m.photo} alt="" loading="lazy" />
+              <span class="name">{m.name}</span>
+              <span class="meta">{className(m.cls)}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="more"><a href="/people" class="b">View all</a></p>
+      </section>
+
+      <section class="sec" aria-labelledby="comp-t">
+        <div class="head"><h2 id="comp-t">Companies</h2><span class="count">{DIRECTORY.length}</span></div>
+        <table>
+          <thead><tr><th>Company</th><th>Founder</th><th>Class</th><th class="opt">Stage</th><th class="opt">Year</th></tr></thead>
+          <tbody>
+            {DIRECTORY.map((r) => (
+              <tr><td class="name">{r.company}</td><td>{r.name}</td><td class="meta">{r.cls}</td><td class="meta opt">{r.stage}</td><td class="meta opt">{r.year}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="sec" id="rush" aria-labelledby="rush-t">
+        <div class="head"><h2 id="rush-t">Recruitment</h2><span class="count">{RUSH.range}</span></div>
+        <p class="h">{RUSH.title}</p>
+        <p class="lede">{RUSH.body}</p>
+        <dl class="info events">
+          {RUSH.events.map((e) => (
+            <div>
+              <dt>{e.day} {e.date}</dt>
+              <dd><b>{e.title}</b> · {e.time} · {e.location}{e.inviteOnly && " · Invite only"}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="lede">{RUSH.closes}</p>
+        <p class="more"><a href={CTA.href} class="b primary">{CTA.label}</a></p>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span class="mark">{ORG.mark}</span>
+      <nav aria-label="Footer">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+      <a href={`mailto:${ORG.email}`}>{ORG.email}</a>
+    </footer>
+
+    <div class="wrap">
+      <Specimen
+        face="Arial / Helvetica, system stack, no web font"
+        body="13px / 1.45, no tracking; hierarchy is bold against regular and black against grey"
+        container="1100px"
+        space="4px unit; sections 48px; rows 6px; buttons 28px high, 3px radius"
+        colors={[
+          { role: "surface", value: "#F3F3F3", use: "Page, header" },
+          { role: "surface-alt", value: "#E6E6E6", use: "Buttons, image fallback" },
+          { role: "ink", value: "#000000", use: "Text, label rules, primary button" },
+          { role: "muted", value: "#6B6B6B", use: "Counts, class, secondary cells" },
+          { role: "line", value: "#D6D6D6", use: "Row and section rules, block borders" },
+          { role: "accent", value: "#000000", use: "Same as ink: monochrome system" },
+        ]}
+        scale={[
+          { name: "display", size: "1.5rem / 1.3", use: "Breadcrumb title" },
+          { name: "title", size: "1.1875rem / 1.4, bold", use: "Section headings" },
+          { name: "statement", size: "1.25rem / 1.4", use: "Positioning, lettered lines, lead lines" },
+          { name: "body", size: "0.8125rem / 1.45", use: "Everything else" },
+        ]}
+      />
+    </div>
+  </div>
+</Frame>
+
+<style>
+  .d {
+    --surface: #F3F3F3; --surface-alt: #E6E6E6; --ink: #000000; --muted: #6B6B6B; --line: #D6D6D6;
+    --accent: #000000; --accent-ink: #FFFFFF;
+    background: var(--surface); color: var(--ink);
+    font: 400 0.8125rem/1.45 Arial, Helvetica, sans-serif;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--muted); }
+  .b { display: inline-flex; align-items: center; height: 1.75rem; padding: 0 0.625rem; border-radius: 3px; background: var(--surface-alt); font-weight: 700; white-space: nowrap; }
+  .b:hover { background: #DADADA; color: var(--ink); }
+  .b.primary { background: var(--ink); color: var(--accent-ink); }
+  .b.primary:hover { background: #333333; color: var(--accent-ink); }
+  .name { font-weight: 700; }
+  .meta { color: var(--muted); }
+
+  .top { position: sticky; top: 2.25rem; z-index: 10; background: var(--surface); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-height: 3rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-left: auto; }
+  .mark { font-weight: 700; letter-spacing: 0.08em; margin-right: 0.75rem; }
+
+  .open { padding: 2.5rem 0 3rem; }
+  .crumb { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; margin: 0 0 2.5rem; font-size: 1.5rem; font-weight: 400; line-height: 1.3; }
+  .crumb b { font-weight: 700; }
+  .slash { color: var(--muted); }
+  .cols { display: grid; gap: 2rem; margin-bottom: 3rem; }
+  @media (min-width: 640px) { .cols { grid-template-columns: 1fr 1fr; } }
+  .lbl { padding-bottom: 0.375rem; border-bottom: 1px solid var(--ink); color: var(--muted); }
+  .info { margin: 0; }
+  .info > div:not(.lbl) { display: flex; justify-content: space-between; gap: 1rem; padding: 0.375rem 0; border-bottom: 1px solid var(--line); }
+  .info dt { font-weight: 400; }
+  .info dd { margin: 0; font-weight: 700; text-align: right; }
+  .view ul { list-style: none; margin: 0; padding: 0; }
+  .view li a { display: block; padding: 0.375rem 0; font-weight: 700; }
+  .h { margin: 0; max-width: 40rem; font-size: 1.25rem; line-height: 1.4; }
+  .lettered { margin: 1rem 0 0; padding-left: 1.5rem; max-width: 40rem; font-size: 1.25rem; line-height: 1.4; list-style: lower-alpha; }
+  .lettered li { padding: 0.125rem 0; }
+  .lettered li::marker { color: var(--muted); }
+  .lede { margin: 1.25rem 0 0; max-width: 36rem; color: var(--muted); }
+
+  .sec { padding: 3rem 0; border-top: 1px solid var(--line); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.25rem; }
+  h2 { margin: 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.4; }
+  .count { color: var(--muted); }
+  .blocks { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
+  @media (min-width: 640px) { .blocks { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1024px) { .blocks { grid-template-columns: repeat(6, 1fr); } }
+  .blocks img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; box-sizing: border-box; border: 1px solid var(--line); background: var(--surface-alt); }
+  .blocks .name { display: block; margin-top: 0.5rem; }
+  .blocks .meta { display: block; }
+  .more { margin: 1.5rem 0 0; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 700; padding: 0 1rem 0.375rem 0; border-bottom: 1px solid var(--ink); }
+  td { padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  .events { margin: 1.5rem 0 0; }
+  .events > div:not(.lbl) { justify-content: flex-start; gap: 1.5rem; }
+  .events dt { flex: none; width: 6rem; font-weight: 700; }
+  .events dd { font-weight: 400; text-align: left; }
+
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-top: 1.25rem; padding-bottom: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); }
+  .foot nav { display: flex; gap: 1rem; }
+  .foot a:last-child { margin-left: auto; }
+</style>

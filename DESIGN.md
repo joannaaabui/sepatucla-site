@@ -41,12 +41,21 @@ Semantic tokens are declared with `@theme inline` and resolve to runtime CSS var
 (`--surface`, `--ink`, …). That is what makes theming work: a campaign theme sets those variables
 under `[data-theme="slug"]` and every utility follows.
 
-**Type.** One family, Tailwind's default scale, plus a `display` size for campaign headlines
-(`clamp(2.75rem, 7vw, 5rem)`). The `Heading` component decouples level from size so a visual
-hierarchy never forces a wrong HTML outline.
+**Type.** One family, Geist, self-hosted from `public/fonts/` (variable, 100–900, SIL OFL), with
+the body at 16px and `-0.01em` tracking. Five steps: `text-display` (`clamp(2.25rem, 5vw, 3.5rem)`,
+tracking -0.03em), `text-title` (`clamp(1.75rem, 3.5vw, 3rem)`), `text-statement` (1.625rem),
+body, and `text-sm`. A campaign may set its own `--text-display` under `[data-theme]` for its hero.
+The `Heading` component decouples level from size so a visual hierarchy never forces a wrong
+HTML outline. Hierarchy comes from size and from `muted` against `ink`, never from decoration.
 
-**Spacing and layout.** Tailwind's 4px scale. One content container, `max-w-site` (1100px), and
-one reading width, `max-w-prose` (42rem). Breakpoints are Tailwind defaults, used mobile-first.
+**Spacing and layout.** Tailwind's 4px scale; sections 80px apart, grids 16px apart. One content
+container, `max-w-site` (1280px), one reading width, `max-w-prose` (42rem), and one lede width,
+`max-w-lede` (34rem). Breakpoints are Tailwind defaults, used mobile-first.
+
+**Shape.** `rounded-sm` 8px for images, `rounded-md` 12px for tiles and wells, `rounded-lg` 16px,
+and `rounded-full` for buttons. No borders on tiles, no shadows, no gradients, no underlines
+anywhere in the chapter layer. The direction behind these values is Gallery, chosen on 2026-12-22;
+see `docs/foundations-explorations.md`.
 
 **Motion.** Three durations (`fast` 120ms, `base` 200ms, `slow` 400ms) and two easings
 (`standard`, `emphasized`). `prefers-reduced-motion` collapses every transition and animation
@@ -63,14 +72,14 @@ fetches or knows which campaign it is on.
 
 | Component | Variants | Notes |
 | --- | --- | --- |
-| `Button` | `primary` `secondary` `ghost` × `sm` `md` `lg`, `disabled` | Renders `<a>` with `href`, else `<button>` |
-| `Link` | `default` (underlined) `arrow` | `external` adds rel/target |
+| `Button` | `primary` `secondary` `ghost` × `sm` `md` `lg`, `disabled` | Pills at weight 500; `secondary` is a surface-alt pill. Renders `<a>` with `href`, else `<button>` |
+| `Link` | `default` (weight 500, no underline) `arrow` | `external` adds rel/target |
 | `Heading` | `level` 1–6 × `size` display/xl/lg/md/sm, `eyebrow` | Level is semantics, size is looks |
 | `SectionHeader` | — | Heading + subtitle at the top of a section |
-| `EventCard` | `card` `row` | `inviteOnly` badge; `row` is used inside timelines |
+| `EventCard` | `card` `row` | `card` is a flat surface-alt tile, 12px radius, title at the statement step; `inviteOnly` is a muted line; `row` is used inside timelines |
 | `Media` | `video` `square` `portrait` `wide` | Image via `src`, anything else via slot |
-| `MemberCard` | filled / with `role` / placeholder | Vue, shared by directory and sections |
-| `Nav`, `Footer` | — | Rendered once by `Base.astro` |
+| `MemberCard` | filled / with `role` / placeholder × `ratio` square, portrait, tall | Vue, shared by directory and sections. 8px photo, no well, no border; the directory lays cards in a CSS-columns wall and rotates `ratio` |
+| `Nav`, `Footer` | — | Rendered once by `Base.astro`. Header: People and Recruitment left, wordmark centred, Apply to SEP right (default from `src/data/site.ts`, overridable per campaign), no rule; footer: centred column under the one rule |
 
 Variant pattern: a `base` class string plus a `variants` map keyed by prop. Add a variant by
 adding a key. Add a new component only when no variant of an existing one fits.

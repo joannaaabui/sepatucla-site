@@ -1,5 +1,8 @@
 ---
-// One recruitment event. variant: card (bordered tile) | row (flat, for timelines).
+// One recruitment event. variant: card (flat tile) | row (plain, for timelines).
+// Gallery foundations: the card is a surface-alt well with a 12px radius, no border, no badge, no hover.
+// Date at the top in muted; the title sits at the bottom at the statement step; time, location and
+// entry follow in muted. The row keeps its compact shape; "Invite only" is a muted line in both.
 import type { Event } from "../data/types";
 import Link from "./Link.astro";
 
@@ -9,22 +12,21 @@ interface Props extends Event {
 const { date, title, time, location, attire, inviteOnly = false, href, variant = "card" } = Astro.props;
 
 const meta = [time, location, attire].filter(Boolean);
-const wrapper = {
-  card: "rounded-lg border border-line p-5 transition-colors duration-base ease-standard hover:border-ink",
-  row: "py-1",
-};
+if (inviteOnly) meta.push("Invite only");
 ---
 
-<article class:list={[wrapper[variant]]}>
-  <p class="text-sm font-medium uppercase tracking-wide text-muted">{date}</p>
-  <h3 class="mt-1 text-lg font-semibold leading-snug">
-    {title}
-    {inviteOnly && (
-      <span class="ml-2 inline-block rounded-sm border border-line px-1.5 py-0.5 align-middle text-xs font-medium text-muted">
-        Invite only
-      </span>
-    )}
-  </h3>
-  {meta.length > 0 && <p class="mt-1 text-sm text-muted">{meta.join(" · ")}</p>}
-  {href && <p class="mt-3 text-sm"><Link href={href} variant="arrow">Details</Link></p>}
-</article>
+{variant === "card" ? (
+  <article class="flex min-h-56 flex-col gap-1 rounded-md bg-surface-alt p-6">
+    <p class="text-[0.9375rem] text-muted">{date}</p>
+    <h3 class="mt-auto text-statement font-medium">{title}</h3>
+    {meta.length > 0 && <p class="text-[0.9375rem] text-muted">{meta.join(" · ")}</p>}
+    {href && <p class="mt-2 text-[0.9375rem]"><Link href={href} variant="arrow">Details</Link></p>}
+  </article>
+) : (
+  <article class="py-1">
+    <p class="text-sm font-medium uppercase tracking-wide text-muted">{date}</p>
+    <h3 class="mt-1 text-lg font-medium leading-snug">{title}</h3>
+    {meta.length > 0 && <p class="mt-1 text-sm text-muted">{meta.join(" · ")}</p>}
+    {href && <p class="mt-3 text-sm"><Link href={href} variant="arrow">Details</Link></p>}
+  </article>
+)}

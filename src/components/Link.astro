@@ -1,5 +1,6 @@
 ---
-// Inline text link. Variants: default (underlined) | arrow (trailing arrow, no underline).
+// Inline text link. Variants: default (weight 500, colour change on hover) | arrow (trailing arrow).
+// No underlines anywhere in the chapter layer; the global focus outline is the only decoration.
 interface Props {
   href: string;
   variant?: "default" | "arrow";
@@ -9,7 +10,7 @@ interface Props {
 const { href, variant = "default", external = false, class: extra = "" } = Astro.props;
 
 const variants = {
-  default: "underline underline-offset-2 decoration-line hover:decoration-ink",
+  default: "font-medium hover:text-muted",
   arrow: "no-underline font-medium after:ml-1 after:content-['→'] after:inline-block after:transition-transform after:duration-fast after:ease-standard hover:after:translate-x-0.5",
 };
 ---

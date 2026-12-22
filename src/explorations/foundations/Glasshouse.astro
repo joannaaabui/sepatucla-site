@@ -1,0 +1,163 @@
+---
+// Direction 6, Glasshouse: photography is the page; text sits on frosted translucent panels over it.
+import Frame from "./Frame.astro";
+import Specimen from "./Specimen.astro";
+import { ORG, NAV, CTA, SECONDARY, RUSH, COUNTS, DIRECTORY, pickMembers, className } from "./shared";
+const members = pickMembers(8);
+---
+
+<Frame slug="glasshouse" fonts="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+  <div class="d">
+    <header class="pill-wrap">
+      <div class="pill">
+        <a href="/" class="mark" aria-label="Sigma Eta Pi at UCLA, home">{ORG.mark}</a>
+        <nav aria-label="Site">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+        <a href={CTA.href} class="btn">{CTA.label}</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="photo open" aria-labelledby="open-t">
+        <span class="ph-label">Candid photo, full bleed: a gathering, direct flash, people mid-conversation</span>
+        <div class="wrap">
+          <div class="glass hero">
+            <h1 id="open-t">{ORG.positioning}</h1>
+            <p class="lede">{ORG.lede}</p>
+            <p class="actions"><a href={CTA.href} class="btn dark">{CTA.label}</a><a href={SECONDARY.href} class="name">{SECONDARY.label}</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo alt" aria-labelledby="people-t">
+        <span class="ph-label">Candid photo, full bleed: a group on a late-night walk</span>
+        <div class="wrap">
+          <div class="glass">
+            <div class="head"><h2 id="people-t">People</h2><a href="/people" class="name">All {COUNTS.members} members</a></div>
+            <ul class="grid">
+              {members.map((m) => (
+                <li>
+                  <img src={m.photo} alt="" loading="lazy" />
+                  <span class="name">{m.name}</span>
+                  <span class="meta">{className(m.cls)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo" aria-labelledby="comp-t">
+        <span class="ph-label">Candid photo, full bleed: a kitchen table covered in a project</span>
+        <div class="wrap two">
+          <div class="glass">
+            <h2 id="comp-t">Companies</h2>
+            <ul class="list">
+              {DIRECTORY.map((r) => (
+                <li><span class="name">{r.company}</span><span class="meta">{r.name} · {r.cls}</span></li>
+              ))}
+            </ul>
+          </div>
+          <div class="glass" id="rush" aria-labelledby="rush-t">
+            <h2 id="rush-t">{RUSH.title}</h2>
+            <p class="lede">{RUSH.body}</p>
+            <ol class="list">
+              {RUSH.events.map((e) => (
+                <li>
+                  <span class="name">{e.day} {e.date} · {e.title}{e.inviteOnly && <span class="meta"> · Invite only</span>}</span>
+                  <span class="meta">{e.time} · {e.location}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="lede strong">{RUSH.closes}</p>
+            <a href={CTA.href} class="btn dark">{CTA.label}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span class="mark">{ORG.mark}</span>
+      <nav aria-label="Footer">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+      <a href={`mailto:${ORG.email}`}>{ORG.email}</a>
+    </footer>
+
+    <div class="wrap">
+      <Specimen
+        face="Manrope"
+        body="16px / 1.5"
+        container="1100px; panels 24px radius, 32px padding"
+        space="8px unit; panels 32px inside, 48px between; photo sections 100svh minimum"
+        colors={[
+          { role: "surface", value: "rgba(255,255,255,.62) + blur 18px", use: "Every panel and the nav" },
+          { role: "surface-alt", value: "#CFC7B8", use: "Stands in for photography" },
+          { role: "ink", value: "#141414", use: "Text, primary button" },
+          { role: "muted", value: "#5A5A5A", use: "Secondary text" },
+          { role: "line", value: "rgba(20,20,20,.12)", use: "Panel edges, rows" },
+          { role: "accent", value: "#141414", use: "Same as ink: colour comes from the photograph" },
+        ]}
+        scale={[
+          { name: "display", size: "clamp(2rem, 4.5vw, 3.5rem) / 1.05", use: "Page statement" },
+          { name: "title", size: "1.5rem / 1.25", use: "Panel titles" },
+          { name: "body", size: "1rem / 1.5", use: "Prose" },
+          { name: "meta", size: "0.875rem / 1.4", use: "Names, dates" },
+        ]}
+      />
+    </div>
+  </div>
+</Frame>
+
+<style>
+  .d {
+    --surface: rgba(255, 255, 255, 0.62); --surface-alt: #CFC7B8; --ink: #141414; --muted: #5A5A5A; --line: rgba(20, 20, 20, 0.12);
+    --accent: #141414; --accent-ink: #FFFFFF;
+    background: #fff; color: var(--ink);
+    font: 400 1rem/1.5 "Manrope", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--muted); }
+  h1, h2 { margin: 0; font-weight: 600; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.05; max-width: 18ch; }
+  h2 { font-size: 1.5rem; line-height: 1.25; }
+  .lede { max-width: 36rem; margin: 1rem 0 0; }
+  .strong { font-weight: 600; }
+  .meta { font-size: 0.875rem; color: var(--muted); }
+  .name { font-weight: 600; }
+  .glass { background: var(--surface); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 24px; padding: 2rem; }
+  .btn { display: inline-block; white-space: nowrap; padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; border: 1px solid var(--line); }
+  .btn.dark { background: var(--ink); color: var(--accent-ink); border-color: var(--ink); }
+  .btn.dark:hover { background: var(--muted); color: var(--accent-ink); }
+  .actions { display: flex; gap: 1.5rem; align-items: center; margin: 2rem 0 0; }
+
+  .pill-wrap { position: fixed; top: 3rem; left: 0; right: 0; z-index: 40; display: flex; justify-content: center; padding: 0 1rem; pointer-events: none; }
+  .pill { pointer-events: auto; display: flex; align-items: center; gap: 1.5rem; padding: 0.5rem 0.5rem 0.5rem 1.25rem; border-radius: 999px; background: var(--surface); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid var(--line); font-size: 0.9375rem; }
+  .pill nav { display: flex; gap: 1.25rem; }
+  .mark { font-weight: 700; letter-spacing: 0.1em; }
+
+  .photo { position: relative; background: var(--surface-alt); min-height: 100svh; display: flex; align-items: center; padding: 8rem 0 4rem; }
+  .photo.alt { background: #B9B3A5; }
+  .photo .wrap { width: 100%; }
+  .ph-label { position: absolute; left: 0; right: 0; bottom: 1.25rem; display: grid; place-items: center; color: var(--muted); font-size: 0.875rem; text-align: center; padding: 1rem; }
+  .hero { max-width: 44rem; }
+
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .grid { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #fff; }
+  .grid li { display: flex; flex-direction: column; }
+  .grid .name { margin-top: 0.5rem; font-size: 0.9375rem; }
+
+  .two { display: grid; gap: 1.5rem; }
+  .list { list-style: none; margin: 1.5rem 0; padding: 0; }
+  .list li { display: flex; flex-direction: column; gap: 0.125rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+  .two .btn { margin-top: 0.5rem; }
+
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding-top: 2rem; padding-bottom: 2rem; font-size: 0.875rem; }
+  .foot nav { display: flex; gap: 1.5rem; }
+  .foot a:last-child { margin-left: auto; }
+
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(4, 1fr); }
+    .two { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  @media (max-width: 640px) { .pill nav { display: none; } }
+</style>

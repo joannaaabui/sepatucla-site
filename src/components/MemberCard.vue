@@ -1,12 +1,24 @@
 <script setup lang="ts">
 // One member. Used by the Leadership grid, the MemberProfiles section and
-// MemberDirectory, so the card is defined exactly once.
+// MemberDirectory, so the card is defined exactly once. Gallery foundations: the photo is a plain
+// 8px-radius rectangle, no well, no border, no hover motion; the name at 500, everything else muted.
+// ratio lets a masonry wall vary the photo shape; single rows keep the default.
 import type { Member } from "../data/members";
 
-const props = defineProps<{
-  member?: Member;
-  role?: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    member?: Member;
+    role?: string;
+    ratio?: "square" | "portrait" | "tall";
+  }>(),
+  { ratio: "portrait" },
+);
+
+const ratios = {
+  square: "aspect-square",
+  portrait: "aspect-[4/5]",
+  tall: "aspect-[3/4]",
+};
 
 const meta = () => {
   if (!props.member) return "";
@@ -19,31 +31,20 @@ const meta = () => {
 
 <template>
   <li class="flex flex-col">
-    <div
-      class="aspect-[3/4] overflow-hidden rounded-lg bg-surface-alt"
-      :class="{ 'border border-dashed border-line bg-transparent': !member }"
-    >
-      <img
-        v-if="member"
-        :src="member.photo"
-        alt=""
-        loading="lazy"
-        width="300"
-        height="400"
-        class="h-full w-full object-cover transition-transform duration-slow ease-emphasized hover:scale-[1.03]"
-      />
+    <div class="overflow-hidden rounded-sm bg-surface-alt" :class="ratios[ratio]">
+      <img v-if="member" :src="member.photo" alt="" loading="lazy" width="400" height="500" class="h-full w-full object-cover" />
     </div>
 
     <div class="pt-2">
-      <h3 class="font-semibold leading-snug" :class="{ 'text-muted': !member }">
-        <a v-if="member?.link" :href="member.link" rel="noopener" target="_blank" class="no-underline hover:underline">
+      <h3 class="font-medium leading-snug" :class="{ 'text-muted': !member }">
+        <a v-if="member?.link" :href="member.link" rel="noopener" target="_blank" class="no-underline hover:text-muted">
           {{ member.name }}
         </a>
         <template v-else>{{ member?.name ?? "TBD" }}</template>
       </h3>
-      <p v-if="role" class="text-sm">{{ role }}</p>
-      <p v-if="meta()" class="text-sm text-muted">{{ meta() }}</p>
-      <p v-if="member?.building" class="text-sm text-muted">{{ member.building }}</p>
+      <p v-if="role" class="text-[0.9375rem] text-muted">{{ role }}</p>
+      <p v-if="meta()" class="text-[0.9375rem] text-muted">{{ meta() }}</p>
+      <p v-if="member?.building" class="text-[0.9375rem] text-muted">{{ member.building }}</p>
     </div>
   </li>
 </template>

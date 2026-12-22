@@ -1,0 +1,169 @@
+---
+// Direction 1, Dwelling: warm paper, olive ink, photographs as the largest element on every page.
+import Frame from "./Frame.astro";
+import Specimen from "./Specimen.astro";
+import { ORG, NAV, CTA, SECONDARY, RUSH, DIRECTORY, pickMembers, className } from "./shared";
+const members = pickMembers(8);
+---
+
+<Frame slug="dwelling" fonts="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+  <div class="d">
+    <header class="wrap top">
+      <a href="/" class="mark" aria-label="Sigma Eta Pi at UCLA, home">{ORG.mark}</a>
+      <nav aria-label="Site">
+        {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <a href={CTA.href} class="btn">{CTA.label}</a>
+    </header>
+
+    <main>
+      <section class="wrap open" aria-labelledby="open-t">
+        <h1 id="open-t">{ORG.positioning}</h1>
+        <p class="lede">{ORG.lede}</p>
+        <div class="ph wide" role="img" aria-label="Photo placeholder">Candid photo: a gathering, direct flash, people mid-conversation</div>
+      </section>
+
+      <section class="wrap people" aria-labelledby="people-t">
+        <h2 id="people-t">{ORG.supporting[1]}</h2>
+        <ul class="grid">
+          {members.map((m) => (
+            <li>
+              <img src={m.photo} alt="" loading="lazy" />
+              <span class="name">{m.name}</span>
+              <span class="meta">{className(m.cls)}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="more"><a href="/people">Everyone in the chapter</a></p>
+      </section>
+
+      <section class="wrap split" aria-labelledby="comp-t">
+        <div>
+          <h2 id="comp-t">{ORG.supporting[0]}</h2>
+          <p class="body">We start companies. We make music. We design clothes, shoot films, write code and pursue ideas simply because we can't stop thinking about them.</p>
+          <p class="body">SEP brings these people together.</p>
+        </div>
+        <ul class="list">
+          {DIRECTORY.map((r) => (
+            <li><span class="name">{r.name}</span><span class="meta">{r.company} · {r.role}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="wrap rush" id="rush" aria-labelledby="rush-t">
+        <div class="ph tall" role="img" aria-label="Photo placeholder">Candid photo: two members laughing, flash, slightly blurred</div>
+        <div>
+          <h2 id="rush-t">{RUSH.title}</h2>
+          <p class="body">{RUSH.body}</p>
+          <ol class="events">
+            {RUSH.events.map((e) => (
+              <li>
+                <span class="when">{e.day} {e.date}</span>
+                <span class="what">{e.title}{e.inviteOnly && <span class="meta"> · Invite only</span>}</span>
+                <span class="meta">{e.time} · {e.location}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="body strong">{RUSH.closes}</p>
+          <a href={CTA.href} class="btn">{CTA.label}</a>
+        </div>
+      </section>
+
+      <section class="wrap close" aria-labelledby="close-t">
+        <h2 id="close-t" class="big">{ORG.supporting[3]}</h2>
+        <a href={CTA.href} class="btn">{CTA.label}</a>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span class="mark">{ORG.mark}</span>
+      <nav aria-label="Footer">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+      <a href={`mailto:${ORG.email}`}>{ORG.email}</a>
+    </footer>
+
+    <div class="wrap">
+      <Specimen
+        face="Instrument Sans"
+        body="17px / 1.55"
+        container="1100px, two columns above 768px"
+        space="8px unit; sections 112px, elements 24px"
+        colors={[
+          { role: "surface", value: "#F3F0E8", use: "Page" },
+          { role: "surface-alt", value: "#E9E5D9", use: "Photo placeholders, wells" },
+          { role: "ink", value: "#1E2219", use: "Text" },
+          { role: "muted", value: "#6A6E60", use: "Secondary text" },
+          { role: "line", value: "#D8D3C4", use: "Rules" },
+          { role: "accent", value: "#3C4A2A", use: "Buttons, links" },
+        ]}
+        scale={[
+          { name: "display", size: "clamp(2.5rem, 5vw, 3.75rem) / 1.05", use: "One per page" },
+          { name: "title", size: "1.75rem / 1.2", use: "Section titles" },
+          { name: "body", size: "1.0625rem / 1.55", use: "Prose" },
+          { name: "meta", size: "0.875rem / 1.4", use: "Names, dates, roles" },
+        ]}
+      />
+    </div>
+  </div>
+</Frame>
+
+<style>
+  .d {
+    --surface: #F3F0E8; --surface-alt: #E9E5D9; --ink: #1E2219; --muted: #6A6E60; --line: #D8D3C4;
+    --accent: #3C4A2A; --accent-ink: #F3F0E8;
+    background: var(--surface); color: var(--ink);
+    font: 400 1.0625rem/1.55 "Instrument Sans", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--accent); }
+  h1, h2 { margin: 0; font-weight: 500; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.05; max-width: 20ch; }
+  h2 { font-size: 1.75rem; line-height: 1.2; max-width: 24ch; }
+  .big { font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.05; max-width: 16ch; }
+  .lede, .body { max-width: 42rem; margin: 1.5rem 0 0; }
+  .strong { font-weight: 500; }
+  .meta { font-size: 0.875rem; color: var(--muted); }
+  .name { font-weight: 500; }
+  .btn { display: inline-block; padding: 0.75rem 1.25rem; background: var(--accent); color: var(--accent-ink); border-radius: 2px; font-weight: 500; }
+  .btn:hover { color: var(--accent-ink); background: var(--ink); }
+
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
+  .top .btn { white-space: nowrap; }
+  @media (min-width: 768px) { .top nav { margin-left: auto; } }
+  .mark { font-weight: 600; letter-spacing: 0.1em; }
+
+  .open { padding-top: 5rem; padding-bottom: 7rem; }
+  .ph { display: grid; place-items: center; background: var(--surface-alt); color: var(--muted); font-size: 0.875rem; text-align: center; padding: 1rem; }
+  .wide { aspect-ratio: 16 / 9; margin-top: 4rem; }
+  .tall { aspect-ratio: 4 / 5; }
+
+  .people { padding-bottom: 7rem; }
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, 1fr); margin: 3rem 0 0; padding: 0; list-style: none; }
+  .grid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface-alt); }
+  .grid li { display: flex; flex-direction: column; gap: 0.25rem; }
+  .grid .name { margin-top: 0.75rem; }
+  .more { margin: 2.5rem 0 0; font-weight: 500; }
+
+  .split { display: grid; gap: 3rem; padding-bottom: 7rem; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.875rem 0; border-bottom: 1px solid var(--line); }
+
+  .rush { display: grid; gap: 3rem; padding-bottom: 7rem; }
+  .events { list-style: none; margin: 2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  .events li { display: grid; grid-template-columns: 7rem 1fr; gap: 0.25rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .events .meta { grid-column: 2; }
+  .when { font-weight: 500; }
+  .rush .btn { margin-top: 1.5rem; }
+
+  .close { padding-top: 2rem; padding-bottom: 7rem; display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding-top: 2rem; padding-bottom: 2rem; border-top: 1px solid var(--line); font-size: 0.875rem; }
+  .foot nav { display: flex; gap: 1.5rem; }
+  .foot a:last-child { margin-left: auto; }
+
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(4, 1fr); }
+    .split { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .rush { grid-template-columns: 2fr 3fr; gap: 5rem; align-items: start; }
+  }
+</style>

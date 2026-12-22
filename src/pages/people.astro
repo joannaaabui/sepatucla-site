@@ -7,6 +7,7 @@ import Link from "../components/Link.astro";
 import MemberCard from "../components/MemberCard.vue";
 import MemberDirectory from "../components/MemberDirectory.vue";
 import { CLASSES, LEADERSHIP, MEMBERS } from "../data/members";
+import { APPLY } from "../data/site";
 
 const byName = new Map(MEMBERS.map((m) => [m.name, m]));
 ---
@@ -31,7 +32,7 @@ const byName = new Map(MEMBERS.map((m) => [m.name, m]));
       </div>
       <div class="flex flex-col-reverse">
         <dt class="text-sm text-muted">Alumni destinations</dt>
-        <dd class="text-3xl font-semibold"><Link href="/building#where-we-go">30+ companies</Link></dd>
+        <dd class="text-3xl font-semibold">30+ companies</dd>
       </div>
     </dl>
   </Hero>
@@ -56,7 +57,6 @@ const byName = new Map(MEMBERS.map((m) => [m.name, m]));
     <SectionHeader id="alumni-title" title="Alumni" />
     <p class="max-w-prose">
       Members go on to found companies and work at places like Microsoft, Bain, Palantir and OpenAI.
-      <Link href="/building#alumni" variant="arrow">See where alumni go and what they've started</Link>
     </p>
   </section>
 
@@ -65,7 +65,7 @@ const byName = new Map(MEMBERS.map((m) => [m.name, m]));
     id="cta-title"
     title="Want to meet them?"
     body="Recruitment happens every fall. Come to an info night or apply directly."
-    primary={{ href: "/recruitment", label: "Recruitment" }}
-    secondary={{ href: "https://airtable.com/appSnX1iSjVDpRnfu/pagx7m7xtSaUQWM4S/form", label: "Apply" }}
+    primary={APPLY}
+    secondary={{ href: "/#rush", label: "See the schedule" }}
   />
 </Base>

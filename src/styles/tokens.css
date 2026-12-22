@@ -12,6 +12,16 @@
    Campaign themes (src/campaigns/<slug>/theme.css) override the :root variables, nothing else.
    ========================================================================== */
 
+/* --- chapter face: Geist, self-hosted (public/fonts, SIL OFL). Decided 2026-12-22, see
+   docs/foundations-explorations.md "Tokens proposal". ------------------------------------------ */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   /* --- primitives: palette ------------------------------------------------ */
   --color-white: #ffffff;
@@ -21,15 +31,24 @@
   /* Tailwind's neutral-50…950 scale stays available as primitives. */
 
   /* --- primitives: type --------------------------------------------------- */
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --text-display: clamp(2.75rem, 7vw, 5rem);
-  --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.02em;
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Five steps: display, title, statement, body (Tailwind base, 16px), small (text-sm). A campaign
+     may override --text-display under [data-theme] for its own hero. */
+  --text-display: clamp(2.25rem, 5vw, 3.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.75rem, 3.5vw, 3rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.03em;
+  --text-statement: 1.625rem;
+  --text-statement--line-height: 1.15;
+  --text-statement--letter-spacing: -0.02em;
 
   /* --- primitives: shape -------------------------------------------------- */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  --radius-sm: 0.5rem;   /* images */
+  --radius-md: 0.75rem;  /* tiles, wells */
+  --radius-lg: 1rem;
+  /* Buttons are pills: Tailwind's rounded-full. */
 
   /* --- primitives: motion ------------------------------------------------- */
   --duration-fast: 120ms;
@@ -39,8 +58,9 @@
   --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
 
   /* --- primitives: layout ------------------------------------------------- */
-  --container-site: 1100px;
+  --container-site: 1280px;
   --container-prose: 42rem;
+  --container-lede: 34rem;
 }
 
 @theme inline {
@@ -58,13 +78,13 @@
 :root {
   /* --- chapter defaults for the semantic variables ------------------------ */
   --surface: #ffffff;
-  --surface-alt: #f4f4f4;
+  --surface-alt: #f4f4f2;
   --ink: #111111;
-  --muted: #666666;
-  --line: #e3e3e3;
+  --muted: #6e6e6a;
+  --line: #e6e6e2;
   --accent: #111111;
   --accent-ink: #ffffff;
-  --display-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display-font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* --- motion utilities: duration-* has no theme namespace in Tailwind 4 ----- */

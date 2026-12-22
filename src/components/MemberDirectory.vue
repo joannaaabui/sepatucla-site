@@ -13,6 +13,10 @@ const props = defineProps<{
 
 const query = ref("");
 
+// The wall: CSS columns, with the photo shape rotating so the columns stagger (Gallery foundations).
+const RATIOS = ["square", "portrait", "tall", "portrait", "square"] as const;
+const ratio = (i: number) => RATIOS[i % RATIOS.length];
+
 const haystack = (m: Member) => [m.name, m.major, m.building].join(" ").toLowerCase();
 
 const sections = computed(() => {
@@ -54,7 +58,7 @@ const sections = computed(() => {
           type="search"
           placeholder="Search by name, major, or what they're building"
           autocomplete="off"
-          class="w-full rounded-md border border-line px-3 py-2 text-sm"
+          class="w-full rounded-full bg-surface-alt px-4 py-2 text-sm"
         />
       </label>
     </div>
@@ -77,8 +81,8 @@ const sections = computed(() => {
         <h3 :id="`${s.id}-title`" class="text-xl font-semibold">{{ s.name }}</h3>
         <p class="text-muted">{{ s.sub }}</p>
       </header>
-      <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-        <MemberCard v-for="m in s.members" :key="m.name" :member="m" />
+      <ul class="columns-2 gap-4 sm:columns-3 lg:columns-5">
+        <MemberCard v-for="(m, i) in s.members" :key="m.name" :member="m" :ratio="ratio(i)" class="mb-4 break-inside-avoid" />
       </ul>
     </section>
 

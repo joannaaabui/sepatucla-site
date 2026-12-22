@@ -1,0 +1,154 @@
+---
+// Direction 5, Studio: near-black, hairline rules, 14px body, tabular figures. The site behaves like a product.
+import Frame from "./Frame.astro";
+import Specimen from "./Specimen.astro";
+import { ORG, NAV, CTA, RUSH, COUNTS, DIRECTORY, pickMembers, className } from "./shared";
+const members = pickMembers(10);
+---
+
+<Frame slug="studio" fonts="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <div class="d">
+    <header class="top">
+      <div class="wrap bar">
+        <a href="/" class="mark" aria-label="Sigma Eta Pi at UCLA, home">{ORG.mark}</a>
+        <nav aria-label="Site">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+        <a href={CTA.href} class="btn">{CTA.label}</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap open" aria-labelledby="open-t">
+        <h1 id="open-t">{ORG.positioning}</h1>
+        <p class="lede">{ORG.lede}</p>
+      </section>
+
+      <section class="wrap sec" aria-labelledby="people-t">
+        <div class="head"><h2 id="people-t">People</h2><span class="count">{COUNTS.members} members · {COUNTS.classes} classes</span></div>
+        <ul class="rows">
+          {members.map((m) => (
+            <li>
+              <img src={m.photo} alt="" loading="lazy" />
+              <span class="name">{m.name}</span>
+              <span class="cell">{className(m.cls)}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="more"><a href="/people">View all</a></p>
+      </section>
+
+      <section class="wrap sec" aria-labelledby="comp-t">
+        <div class="head"><h2 id="comp-t">Companies</h2><span class="count">{DIRECTORY.length} shown</span></div>
+        <table>
+          <thead><tr><th>Company</th><th>Founder</th><th>Class</th><th>Stage</th><th class="num">Year</th></tr></thead>
+          <tbody>
+            {DIRECTORY.map((r) => (
+              <tr><td class="name">{r.company}</td><td>{r.name}</td><td>{r.cls}</td><td>{r.stage}</td><td class="num">{r.year}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="wrap sec" id="rush" aria-labelledby="rush-t">
+        <div class="head"><h2 id="rush-t">Recruitment</h2><span class="count">{RUSH.range}</span></div>
+        <p class="statement">{RUSH.title}</p>
+        <p class="lede">{RUSH.body}</p>
+        <table>
+          <thead><tr><th>Date</th><th>Event</th><th>Time</th><th>Location</th><th>Entry</th></tr></thead>
+          <tbody>
+            {RUSH.events.map((e) => (
+              <tr><td class="num">{e.day} {e.date}</td><td class="name">{e.title}</td><td class="num">{e.time}</td><td>{e.location}</td><td>{e.inviteOnly ? "Invite only" : "Open"}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="lede">{RUSH.closes}</p>
+        <a href={CTA.href} class="btn">{CTA.label}</a>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span class="mark">{ORG.mark}</span>
+      <nav aria-label="Footer">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+      <a href={`mailto:${ORG.email}`}>{ORG.email}</a>
+    </footer>
+
+    <div class="wrap">
+      <Specimen
+        face="Inter"
+        body="14px / 1.5, tabular figures"
+        container="1100px; tables run full width"
+        space="4px unit; sections 80px, rows 12px"
+        colors={[
+          { role: "surface", value: "#0A0A0A", use: "Page" },
+          { role: "surface-alt", value: "#121212", use: "Header, table header" },
+          { role: "ink", value: "#EDEDED", use: "Text, primary button" },
+          { role: "muted", value: "#8B8B8B", use: "Secondary text, column heads" },
+          { role: "line", value: "#262626", use: "Hairlines" },
+          { role: "accent", value: "#EDEDED", use: "Same as ink: monochrome system" },
+        ]}
+        scale={[
+          { name: "display", size: "clamp(1.75rem, 3.2vw, 2.75rem) / 1.1", use: "Page statement" },
+          { name: "statement", size: "1.375rem / 1.3", use: "Section lead lines" },
+          { name: "body", size: "0.875rem / 1.5", use: "Everything else" },
+          { name: "small", size: "0.8125rem / 1.4", use: "Column heads, counts" },
+        ]}
+      />
+    </div>
+  </div>
+</Frame>
+
+<style>
+  .d {
+    --surface: #0A0A0A; --surface-alt: #121212; --ink: #EDEDED; --muted: #8B8B8B; --line: #262626;
+    --accent: #EDEDED; --accent-ink: #0A0A0A;
+    background: var(--surface); color: var(--ink);
+    font: 400 0.875rem/1.5 "Inter", system-ui, sans-serif;
+    font-feature-settings: "tnum";
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--muted); }
+  h1, h2 { margin: 0; font-weight: 500; }
+  h1 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 30ch; }
+  h2 { font-size: 0.875rem; }
+  .lede { max-width: 36rem; margin: 1.25rem 0 0; color: var(--muted); }
+  .statement { font-size: 1.375rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; margin: 1.5rem 0 0; }
+  .name { font-weight: 500; }
+  .num { font-variant-numeric: tabular-nums; }
+  .btn { display: inline-block; padding: 0.4375rem 0.75rem; background: var(--ink); color: var(--accent-ink); border-radius: 4px; font-weight: 500; }
+  .btn:hover { background: var(--muted); color: var(--accent-ink); }
+
+  .top { position: sticky; top: 2.25rem; z-index: 10; background: var(--surface-alt); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; min-height: 3rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .bar nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; color: var(--muted); }
+  .bar .btn { white-space: nowrap; }
+  @media (min-width: 768px) { .bar nav { margin-left: auto; } }
+  .bar nav a:hover { color: var(--ink); }
+  .mark { font-weight: 600; letter-spacing: 0.1em; }
+
+  .open { padding-top: 5rem; padding-bottom: 5rem; }
+  .sec { padding-bottom: 5rem; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+  .count { color: var(--muted); font-size: 0.8125rem; }
+  .sec .btn { margin-top: 1.5rem; }
+
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: grid; grid-template-columns: 2rem 1fr; gap: 0 1rem; align-items: center; padding: 0.625rem 0; border-bottom: 1px solid var(--line); }
+  .rows img { width: 2rem; height: 2rem; object-fit: cover; border-radius: 50%; background: var(--surface-alt); }
+  .cell { color: var(--muted); display: none; }
+  .more { margin: 1rem 0 0; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; color: var(--muted); font-size: 0.8125rem; padding: 0.75rem 1rem 0.5rem 0; border-bottom: 1px solid var(--line); }
+  td { padding: 0.625rem 1rem 0.625rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th.num, td.num { text-align: left; }
+  table + .lede { margin-top: 1.5rem; }
+
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding-top: 1.25rem; padding-bottom: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); }
+  .foot nav { display: flex; gap: 1.25rem; }
+  .foot a:last-child { margin-left: auto; }
+
+  @media (min-width: 768px) {
+    .rows li { grid-template-columns: 2rem 2fr 3fr; }
+    .cell { display: block; }
+  }
+</style>

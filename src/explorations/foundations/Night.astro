@@ -1,0 +1,174 @@
+---
+// Direction 7, Night: Linear's register. Near-black field, Inter at 500 for every heading, grey body copy,
+// pill buttons, full-width hairlines between bands, square monochrome portraits in a grid.
+import Frame from "./Frame.astro";
+import Specimen from "./Specimen.astro";
+import { ORG, NAV, CTA, SECONDARY, RUSH, COUNTS, DIRECTORY, pickMembers, className } from "./shared";
+const members = pickMembers(8);
+---
+
+<Frame slug="night" fonts="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <div class="d">
+    <header class="top">
+      <div class="wrap bar">
+        <a href="/" class="mark" aria-label="Sigma Eta Pi at UCLA, home">{ORG.mark}</a>
+        <nav aria-label="Site">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+        <a href={CTA.href} class="btn">{CTA.label}</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap open" aria-labelledby="open-t">
+        <h1 id="open-t">{ORG.positioning}</h1>
+        <p class="lede">{ORG.lede}</p>
+        <p class="actions">
+          <a href={CTA.href} class="btn">{CTA.label}</a>
+          <a href={SECONDARY.href} class="btn ghost">{SECONDARY.label}</a>
+        </p>
+      </section>
+
+      <section class="band" aria-labelledby="people-t">
+        <div class="wrap">
+          <div class="two">
+            <h2 id="people-t">People</h2>
+            <p class="statement">{ORG.promise}</p>
+          </div>
+          <ul class="grid">
+            {members.map((m) => (
+              <li>
+                <img src={m.photo} alt="" loading="lazy" />
+                <span class="name">{m.name}</span>
+                <span class="meta">{className(m.cls)}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="more"><a href="/people" class="btn ghost">View all {COUNTS.members}</a></p>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="comp-t">
+        <div class="wrap">
+          <div class="two"><h2 id="comp-t">Companies</h2></div>
+          <table>
+            <thead><tr><th>Company</th><th>Founder</th><th>Class</th><th class="opt">Stage</th><th class="opt">Year</th></tr></thead>
+            <tbody>
+              {DIRECTORY.map((r) => (
+                <tr><td class="name">{r.company}</td><td>{r.name}</td><td class="meta">{r.cls}</td><td class="meta opt">{r.stage}</td><td class="meta opt num">{r.year}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="band" id="rush" aria-labelledby="rush-t">
+        <div class="wrap">
+          <div class="two">
+            <h2 id="rush-t">Recruitment</h2>
+            <div>
+              <p class="statement">{RUSH.title}</p>
+              <p class="lede">{RUSH.body}</p>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Date</th><th>Event</th><th class="opt">Time</th><th>Location</th><th class="opt">Entry</th></tr></thead>
+            <tbody>
+              {RUSH.events.map((e) => (
+                <tr><td class="num">{e.day} {e.date}</td><td class="name">{e.title}</td><td class="meta opt num">{e.time}</td><td class="meta">{e.location}</td><td class="meta opt">{e.inviteOnly ? "Invite only" : "Open"}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="lede">{RUSH.closes}</p>
+          <p class="actions"><a href={CTA.href} class="btn">{CTA.label}</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <span class="mark">{ORG.mark}</span>
+        <nav aria-label="Footer">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+        <a href={`mailto:${ORG.email}`}>{ORG.email}</a>
+      </div>
+    </footer>
+
+    <div class="wrap">
+      <Specimen
+        face="Inter"
+        body="15px / 1.6, grey; headings at 500 with -2.2% tracking"
+        container="1200px; text columns 34rem"
+        space="4px unit; bands 96px, rows 14px"
+        colors={[
+          { role: "surface", value: "#08090A", use: "Page, header" },
+          { role: "surface-alt", value: "#141517", use: "Ghost button, image fallback" },
+          { role: "ink", value: "#F7F8F8", use: "Headings, names, primary button" },
+          { role: "muted", value: "#8A8F98", use: "Body copy, nav, column heads" },
+          { role: "line", value: "#1F2124", use: "Hairlines" },
+          { role: "accent", value: "#F7F8F8", use: "Same as ink: monochrome system" },
+        ]}
+        scale={[
+          { name: "display", size: "clamp(2.5rem, 5.5vw, 3.5rem) / 1.1", use: "Page statement" },
+          { name: "title", size: "clamp(1.75rem, 3.5vw, 2.5rem) / 1.1", use: "Band headings" },
+          { name: "statement", size: "clamp(1.25rem, 2vw, 1.5rem) / 1.35", use: "Lead lines beside a heading" },
+          { name: "body", size: "0.9375rem / 1.6", use: "Copy, rows; lede 1.0625rem" },
+          { name: "small", size: "0.875rem / 1.5", use: "Nav, buttons, class, column heads" },
+        ]}
+      />
+    </div>
+  </div>
+</Frame>
+
+<style>
+  .d {
+    --surface: #08090A; --surface-alt: #141517; --ink: #F7F8F8; --muted: #8A8F98; --line: #1F2124;
+    --accent: #F7F8F8; --accent-ink: #08090A;
+    background: var(--surface); color: var(--ink);
+    font: 400 0.9375rem/1.6 "Inter", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2 { margin: 0; font-weight: 500; letter-spacing: -0.022em; line-height: 1.1; }
+  h1 { font-size: clamp(2.5rem, 5.5vw, 3.5rem); max-width: 20ch; }
+  h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+  .lede { max-width: 34rem; margin: 1.5rem 0 0; font-size: 1.0625rem; color: var(--muted); }
+  .statement { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.35; letter-spacing: -0.01em; max-width: 28ch; }
+  .statement + .lede { margin-top: 1rem; font-size: 0.9375rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2.25rem 0 0; }
+  .btn { display: inline-flex; align-items: center; height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: var(--ink); color: var(--accent-ink); font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+  .btn:hover { background: #D0D3D8; }
+  .btn.ghost { background: var(--surface-alt); color: var(--ink); }
+  .btn.ghost:hover { background: #1E2023; }
+  .name { font-weight: 500; }
+  .meta { color: var(--muted); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .top { position: sticky; top: 2.25rem; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; min-height: 3.5rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .bar nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; color: var(--muted); font-size: 0.875rem; font-weight: 500; }
+  .bar nav a:hover { color: var(--ink); }
+  .bar .btn { margin-left: auto; height: 2rem; font-size: 0.8125rem; }
+  .mark { font-weight: 600; letter-spacing: 0.08em; }
+
+  .open { padding-top: 7rem; padding-bottom: 6rem; }
+  .band { border-top: 1px solid var(--line); padding: 6rem 0; }
+  .two { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
+  @media (min-width: 768px) { .two { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  .grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; background: var(--surface-alt); filter: grayscale(1); }
+  .grid .name { display: block; margin-top: 0.75rem; }
+  .grid .meta { display: block; font-size: 0.875rem; }
+  .more { margin: 2.5rem 0 0; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; color: var(--muted); font-size: 0.8125rem; padding: 0 1rem 0.75rem 0; border-bottom: 1px solid var(--line); }
+  td { padding: 0.875rem 1rem 0.875rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table + .lede { margin-top: 2rem; font-size: 0.9375rem; }
+  @media (max-width: 640px) { .opt { display: none; } }
+
+  .foot { border-top: 1px solid var(--line); }
+  .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding-top: 2rem; padding-bottom: 2rem; color: var(--muted); font-size: 0.875rem; }
+  .foot nav { display: flex; gap: 1.25rem; }
+  .foot a:hover { color: var(--ink); }
+  .foot a:last-child { margin-left: auto; }
+</style>

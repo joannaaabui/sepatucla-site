@@ -15,6 +15,8 @@ before changing anything visual. `AGENTS.md` has the Astro dev-server notes.
 - `src/pages/design-system.astro` — the preview route. Keep it current when adding tokens, variants or sections.
 - `src/campaigns/<slug>/explorations/` + `src/pages/explorations.astro` — design explorations. Preview only;
   nothing here is imported by a production page.
+- `src/explorations/foundations/` + `src/pages/foundations/` — chapter-foundation directions. Preview only;
+  see `docs/foundations-explorations.md`.
 - `docs/` — the shared source of truth between chats: `creative-brief.md`, `website-copy.md`,
   `information-architecture.md`, `design-decisions.md`, `qa-findings.md`.
 

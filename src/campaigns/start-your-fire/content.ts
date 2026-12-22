@@ -29,7 +29,7 @@ export const CAMPAIGN = {
 import type { Event, Project } from "../../data/types";
 
 export const HOMEPAGE = {
-  navCta: { href: CAMPAIGN.cta.href, label: "Apply now" } as Action,
+  navCta: { href: CAMPAIGN.cta.href, label: "Apply to SEP" } as Action,
 
   hero: {
     eyebrow: "Sigma Eta Pi · UCLA",

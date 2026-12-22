@@ -1,0 +1,158 @@
+---
+// Direction 4, Poster: black on white at poster scale, heavy General Sans, one full-bleed gold field.
+import Frame from "./Frame.astro";
+import Specimen from "./Specimen.astro";
+import { ORG, NAV, CTA, SECONDARY, RUSH, COUNTS, DIRECTORY, pickMembers, className } from "./shared";
+const members = pickMembers(12);
+---
+
+<Frame slug="poster" fonts="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap">
+  <div class="d">
+    <header class="wrap top">
+      <a href="/" class="mark" aria-label="Sigma Eta Pi at UCLA, home">{ORG.mark}</a>
+      <nav aria-label="Site">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+      <a href={CTA.href} class="btn">{CTA.label}</a>
+    </header>
+
+    <main>
+      <section class="wrap open" aria-labelledby="open-t">
+        <h1 id="open-t">{ORG.name}</h1>
+        <p class="sub">{ORG.positioning}</p>
+      </section>
+
+      <section class="field" aria-labelledby="field-t">
+        <div class="wrap">
+          <h2 id="field-t" class="huge">{ORG.supporting[0]}</h2>
+          <p class="lede">{ORG.lede}</p>
+        </div>
+      </section>
+
+      <section class="wrap sec" aria-labelledby="people-t">
+        <h2 id="people-t">People</h2>
+        <ul class="grid">
+          {members.map((m) => (
+            <li>
+              <img src={m.photo} alt="" loading="lazy" />
+              <span class="name">{m.name}</span>
+              <span class="meta">{className(m.cls)}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="more"><a href="/people">All {COUNTS.members} members</a></p>
+      </section>
+
+      <section class="wrap sec" aria-labelledby="comp-t">
+        <h2 id="comp-t">Companies</h2>
+        <ol class="big-rows">
+          {DIRECTORY.map((r) => (
+            <li><span class="co">{r.company}</span><span class="by">{r.name} · {r.cls}</span></li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="wrap sec" id="rush" aria-labelledby="rush-t">
+        <h2 id="rush-t">Recruitment</h2>
+        <p class="huge">{RUSH.title}</p>
+        <ol class="days">
+          {RUSH.events.map((e) => (
+            <li>
+              <span class="day">{e.day}</span>
+              <span class="ev">{e.title}{e.inviteOnly && <span class="meta"> · Invite only</span>}</span>
+              <span class="meta">{e.date} · {e.time} · {e.location}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="sub">{RUSH.closes}</p>
+        <p class="actions"><a href={CTA.href} class="btn">{CTA.label}</a><a href={SECONDARY.href} class="name">{SECONDARY.label}</a></p>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span class="mark">{ORG.mark}</span>
+      <nav aria-label="Footer">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+      <a href={`mailto:${ORG.email}`}>{ORG.email}</a>
+    </footer>
+
+    <div class="wrap">
+      <Specimen
+        face="General Sans"
+        body="18px / 1.45"
+        container="1200px; full-bleed colour fields"
+        space="8px unit; sections 128px, rules 2px"
+        colors={[
+          { role: "surface", value: "#FFFFFF", use: "Page" },
+          { role: "surface-alt", value: "#F2F2F2", use: "Photo placeholders" },
+          { role: "ink", value: "#111111", use: "Text, rules, primary button" },
+          { role: "muted", value: "#6B6B6B", use: "Secondary text" },
+          { role: "line", value: "#111111", use: "Rules are ink, 2px" },
+          { role: "accent", value: "#FFD100", use: "One full-bleed field per page, never small" },
+        ]}
+        scale={[
+          { name: "display", size: "clamp(4rem, 13vw, 11rem) / 0.9", use: "The name" },
+          { name: "huge", size: "clamp(2.5rem, 6.5vw, 5.5rem) / 0.95", use: "One line per section at most" },
+          { name: "sub", size: "clamp(1.25rem, 2.2vw, 1.75rem) / 1.25", use: "Statements" },
+          { name: "body", size: "1.125rem / 1.45", use: "Prose, rows" },
+        ]}
+      />
+    </div>
+  </div>
+</Frame>
+
+<style>
+  .d {
+    --surface: #FFFFFF; --surface-alt: #F2F2F2; --ink: #111111; --muted: #6B6B6B; --line: #111111;
+    --accent: #FFD100; --accent-ink: #111111;
+    background: var(--surface); color: var(--ink);
+    font: 500 1.125rem/1.45 "General Sans", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--muted); }
+  h1, h2, .huge { margin: 0; font-weight: 700; letter-spacing: -0.04em; }
+  h1 { font-size: clamp(4rem, 13vw, 11rem); line-height: 0.9; text-transform: uppercase; }
+  h2 { font-size: 1.125rem; letter-spacing: -0.01em; padding-top: 0.75rem; border-top: 2px solid var(--line); }
+  .huge { font-size: clamp(2.5rem, 6.5vw, 5.5rem); line-height: 0.95; max-width: 14ch; margin-top: 1.5rem; }
+  .sub { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.25; max-width: 30ch; margin: 2rem 0 0; font-weight: 500; letter-spacing: -0.02em; }
+  .lede { max-width: 36rem; margin: 2.5rem 0 0; }
+  .meta { color: var(--muted); font-weight: 500; }
+  .name { font-weight: 600; }
+  .btn { display: inline-block; padding: 1rem 1.5rem; background: var(--ink); color: var(--surface); font-weight: 600; }
+  .btn:hover { background: var(--muted); color: var(--surface); }
+  .actions { display: flex; gap: 1.5rem; align-items: center; margin: 2rem 0 0; }
+
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding-top: 1.25rem; padding-bottom: 1.25rem; border-bottom: 2px solid var(--line); font-weight: 600; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
+  .top .btn { white-space: nowrap; }
+  @media (min-width: 768px) { .top nav { margin-left: auto; } }
+  .mark { font-weight: 700; letter-spacing: 0.08em; }
+
+  .open { padding-top: 4rem; padding-bottom: 6rem; }
+  .field { background: var(--accent); color: var(--accent-ink); padding: 6rem 0; }
+  .field .huge { max-width: 12ch; margin-top: 0; }
+
+  .sec { padding-top: 6rem; padding-bottom: 2rem; }
+  .grid { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; }
+  .grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--surface-alt); }
+  .grid li { display: flex; flex-direction: column; }
+  .grid .name { margin-top: 0.5rem; font-size: 0.9375rem; }
+  .grid .meta { font-size: 0.875rem; margin-bottom: 1rem; }
+  .more { margin: 1.5rem 0 0; font-weight: 600; }
+
+  .big-rows { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .big-rows li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.25rem 0; border-bottom: 2px solid var(--line); }
+  .co { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+
+  .days { list-style: none; margin: 3rem 0 0; padding: 0; }
+  .days li { display: grid; grid-template-columns: 5rem 1fr; gap: 0 1.5rem; padding: 1.25rem 0; border-top: 2px solid var(--line); }
+  .day { grid-row: span 2; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; font-weight: 700; letter-spacing: -0.04em; text-transform: uppercase; }
+  .ev { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
+
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 6rem; padding-top: 1.5rem; padding-bottom: 1.5rem; border-top: 2px solid var(--line); font-weight: 600; }
+  .foot nav { display: flex; gap: 1.5rem; }
+  .foot a:last-child { margin-left: auto; }
+
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(6, 1fr); }
+    .days li { grid-template-columns: 10rem 1fr; }
+  }
+</style>

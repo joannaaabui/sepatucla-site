@@ -7,7 +7,7 @@
     scroll-padding-top: 4.5rem;
   }
   body {
-    @apply bg-surface text-ink font-sans antialiased;
+    @apply bg-surface text-ink font-sans antialiased tracking-[-0.01em];
   }
   /* One focus style for everything keyboard-reachable. */
   :focus-visible {
