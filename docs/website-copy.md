@@ -1,3 +1,17 @@
+
+#### Kinetic hero (shipped 2026-12-22)
+
+Joanna approved the "Kinetic intro" exploration as the production hero on 2026-12-22. It carries
+only the type stack: the locked headline, the four rush nights from §02 with their dates, and the
+action. These rows apply to it; the eyebrow, event line, lede, index and photo rows above are not
+in this hero (they stay approved for any hero that has room for them).
+
+| Element | Copy | Status |
+| --- | --- | --- |
+| Headline | START YOUR FIRE* | Locked line; the star stands in for the full stop in this hero (approved with the cut, 2026-12-22) |
+| Nights | Meet the Chapter · Sep 28, Social Night · Sep 29, Professional Night · Sep 30, Coffee Chats · Oct 1 | Approved (the §02 titles and dates, verbatim; each links to `#rush`) |
+| Primary button | Apply | Approved. Joanna's decision of 2026-12-22 for this hero: shortened from "Apply to SEP", which stays the label everywhere else |
+| Secondary link | See schedule → `#rush` | Approved. Joanna's decision of 2026-12-22 for this hero: shortened from "See the schedule", which stays the label everywhere else |
 # Website copy
 
 **Owner:** Creative direction chat. **Rule:** this file is the approved copy. Implementation
@@ -5,15 +19,41 @@ transcribes it into `src/campaigns/start-your-fire/content.ts` and never changes
 without a matching change here. Text in `[brackets]` is a placeholder, not approved copy.
 
 Status key: **Locked** never changes. **Approved** can change only through Creative direction.
-**Draft** is current wording awaiting approval. **Placeholder** needs real content.
+**Placeholder** needs real content and names its owner and date.
+
+Approved 2026-12-22 with Joanna. No Draft rows remain.
+
+## Transcription notes for Implementation (2026-12-22)
+
+What differs from `content.ts` as it stands today. Everything else transcribes as is.
+
+1. Primary CTA label is **Apply to SEP** everywhere: `CAMPAIGN.cta.label` (was "Rush SEP"),
+   `HOMEPAGE.navCta.label` (was "Apply now"), and the inline button in the rush section of
+   `src/pages/index.astro` (was "Apply now").
+2. Secondary CTA label is **See the schedule** everywhere, target `#rush` on the homepage and
+   `/#rush` elsewhere: `CAMPAIGN.secondaryCta` (was `/recruitment`), `hero.secondary` (was
+   "Explore rush week"), `finalCta.secondary` (was "View rush schedule").
+3. Hero lede is rewritten (see 01).
+4. Rush events are real (see 02). Events range is **Sep 28 – Oct 1**, not Sep 28 – Oct 2.
+5. Community paragraph 3 is supporting line 4 verbatim (see 05).
+6. The four project cards stay placeholders until Joanna supplies them; ship with the
+   labelled placeholders.
+7. The hero is event-first (see 01): eyebrow now ends in "Fall rush", an event line carries the
+   dates, and a member index headed "Who's in the room" sits beside the headline. The promise
+   line does not appear in the hero.
+8. **Transcribed 2026-12-22** (items 1–5) with the kinetic hero build. The hero that shipped is the
+   kinetic intro, not the event-first index hero: see "Kinetic hero" under 01. `/recruitment` now
+   ships (see Recruitment page below), so the nav item points there; the secondary links on the
+   homepage still point at `#rush`.
 
 ## Global
 
 | Element | Copy | Status |
 | --- | --- | --- |
-| Nav CTA | Apply now | Draft |
-| Page title (home) | Start your fire | Draft |
-| Meta description (home) | A professional fraternity at UCLA for people with more than one thing going on. | Draft |
+| Nav CTA | Apply to SEP | Approved |
+| Page title (home) | Start your fire | Approved. `Base.astro` appends " – Sigma Eta Pi at UCLA" |
+| Meta description (home) | A professional fraternity at UCLA for people with more than one thing going on. | Approved (positioning line) |
+| Footer email | recruitment@sigmaetapi.com | Approved (unchanged from the old site) |
 
 ## Homepage
 
@@ -21,39 +61,58 @@ Status key: **Locked** never changes. **Approved** can change only through Creat
 
 | Element | Copy | Status |
 | --- | --- | --- |
-| Eyebrow | Sigma Eta Pi · UCLA | Draft |
+| Eyebrow | Sigma Eta Pi · UCLA · Fall rush | Approved, not rendered: the kinetic hero is the stack alone (2026-12-22) |
 | Headline | START YOUR FIRE. | Locked |
 | Descriptor | For people with more than one thing going on. | Locked |
-| Lede | UCLA's entrepreneurship fraternity for curious minds, ambitious creators and people excited by what's possible. | Draft |
-| Primary button | Apply to SEP | Draft |
-| Secondary link | Explore rush week | Draft |
-| Photo note | Candid photo: a gathering, direct flash, people mid-conversation | — |
+| Event line | Sep 28 – Oct 1 · Applications close Sep 29, 11:30 PM | Approved (assembled from the confirmed dates; day-first keeps it scannable) |
+| Lede | UCLA's entrepreneurship fraternity, for founders, musicians, designers and people who haven't decided yet. | Approved (rewritten 2026-12-22; names all three audiences, the last clause is the explorer's permission to start unsure) |
+| Primary button | Apply to SEP | Approved |
+| Secondary link | See the schedule → `#rush` | Approved |
+| Index heading | Who's in the room | Approved. Rendered in section 05 over the strip of twelve faces, not in the hero (2026-12-22) |
+| Index link | Everyone → `/people` | Proposed 2026-12-22 (under the strip of faces) |
+| Index rows | [Member name] — [pursuit] · [pursuit], at least eight members | Placeholder. Owner: Joanna. Needed by 2026-12-29. Lives in `members.ts` as `building`, formatted "pursuit · pursuit" |
+| Promise line | — | Not in the hero. It leads section 05 only, so the hero stays about the event |
+| Photo note | Candid photo behind the headline column, subject low-left, direct flash | Art direction, not copy |
 
 ### 02 Rush week — how can I meet them?
 
 | Element | Copy | Status |
 | --- | --- | --- |
-| Eyebrow | Recruitment · [events range] | Placeholder |
-| Title | Come meet us. | Draft |
-| Body | Get to know our people, hear what we've been working on, and see where you might fit in. | Draft |
-| Events | Four events, Mon–Thu: [date], [title], [time], [location] | Placeholder |
-| Closing line | Applications close [date]. | Placeholder |
+| Eyebrow | Recruitment · Sep 28 – Oct 1 | Retired 2026-12-22: the chapter layer has no labels above headings (site directions, round 2). The dates are on the tiles |
+| Title | Come meet us. | Approved |
+| Body | Get to know our people, hear what we've been working on, and see where you might fit in. | Approved |
+| Section button | Apply to SEP | Approved |
+| Closing line | Applications close Sep 29, 11:30 PM. | Approved |
+
+Events (Fall 2026, from the chapter's rush announcement of 2026-09-22; all 7–9 PM):
+
+| Day | Date | Title | Time | Location | Dress | Invite only |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mon | Sep 28 | Meet the Chapter | 7–9 PM | De Neve Auditorium | Casual | No |
+| Tue | Sep 29 | Social Night | 7–9 PM | Pauley Pavilion | Casual | No |
+| Wed | Sep 30 | Professional Night | 7–9 PM | Bruin Viewpoint Room | Professional | Yes |
+| Thu | Oct 1 | Coffee Chats | 7–9 PM | Engineering IV Patio | Casual | Yes |
+
+Status: Approved. The `Event` type has an `inviteOnly` flag and `EventCard` renders a badge for
+it; use it for Wed and Thu. Dress code is extra information the type does not carry today; add
+it only if Implementation finds it cheap, otherwise leave it out. Applications close on the
+Tuesday because Wed and Thu are invite-only.
 
 ### 03 Positioning — what makes SEP different?
 
 | Element | Copy | Status |
 | --- | --- | --- |
 | Title | Get carried away by the things you love. | Approved (supporting line 1) |
-| Paragraph 1 | We start companies. We make music. We design clothes, shoot films, write code and pursue ideas simply because we can't stop thinking about them. | Draft |
-| Paragraph 2 | SEP brings these people together. | Draft |
+| Paragraph 1 | We start companies. We make music. We design clothes, shoot films, write code and pursue ideas simply because we can't stop thinking about them. | Approved |
+| Paragraph 2 | SEP brings these people together. | Approved |
 
 ### 04 Work — what we're building
 
 | Element | Copy | Status |
 | --- | --- | --- |
-| Title | What we're building. | Draft |
-| Subtitle | Take a look at the things our members are putting into the world. | Draft |
-| Projects | Four cards: [name], Founded/Created/Designed/Produced by [member], [outcome] | Placeholder |
+| Title | What we're building. | Approved |
+| Subtitle | Take a look at the things our members are putting into the world. | Approved |
+| Projects | Four cards: [name], Founded/Created/Designed/Produced by [member], [outcome] | Placeholder. Owner: Joanna. Needed by 2026-12-29. Ships with labelled placeholders if missed |
 
 ### 05 Community — find your people
 
@@ -61,20 +120,29 @@ Status key: **Locked** never changes. **Approved** can change only through Creat
 | --- | --- | --- |
 | Title | Find people who make your world bigger. | Approved (supporting line 2) |
 | Paragraph 1 | Meet people who bring you into their world and want to take part in yours. | Approved (promise) |
-| Paragraph 2 | Get introduced to something you never thought you'd love. Bring someone along to the things you do. | Draft |
-| Paragraph 3 | There's still so much to discover. | Draft |
+| Paragraph 2 | Get introduced to something you never thought you'd love. Bring someone along to the things you do. | Approved |
+| Paragraph 3 | There is still so much you haven't discovered. | Approved (supporting line 4 verbatim; replaces the paraphrase "There's still so much to discover.") |
 
 ### 06 Final CTA
 
 | Element | Copy | Status |
 | --- | --- | --- |
-| Title | Start somewhere. | Draft |
-| Body | Whether you're pursuing something you love or still figuring out what that is, we'd love to meet you. | Draft |
-| Primary button | Apply to SEP | Draft |
-| Secondary link | View rush schedule | Draft |
-| Closing line | Applications close [date]. | Placeholder |
+| Title | Start somewhere. | Approved |
+| Body | Whether you're pursuing something you love or still figuring out what that is, we'd love to meet you. | Approved |
+| Primary button | Apply to SEP | Approved |
+| Secondary link | See the schedule → `#rush` | Approved |
+| Closing line | Applications close Sep 29, 11:30 PM. | Approved |
+
+## Recruitment page
+
+`/recruitment` ships from 2026-12-22 (see `docs/information-architecture.md`). It has no copy of
+its own: the kinetic hero stack opens it (same rows as "Kinetic hero" above, on the dark field),
+then §02 Rush week and §06 Final CTA as written. Page title **Recruitment**; meta description is
+assembled from the dates: "Rush week Sep 28 – Oct 1. Applications close Sep 29, 11:30 PM."
 
 ## People page
 
 Copy lives in `src/pages/people.astro` and `src/data/members.ts`. Not yet reviewed for the
-campaign; add rows here when it is.
+campaign; add rows here when it is. One change is required now by the IA decision: the
+"30+ companies" figure in the hero must not link to `/building#where-we-go` (no such page this
+cycle). Render it as plain text.

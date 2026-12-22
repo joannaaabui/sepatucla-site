@@ -1,0 +1,28 @@
+---
+// The one pause control for a `data-footage` root. Hidden until a video has metadata.
+interface Props {
+  class?: string;
+  tone?: "light" | "dark";
+}
+const { class: cls = "bottom-5 right-5", tone = "light" } = Astro.props;
+const toneClass =
+  tone === "light"
+    ? "border-[var(--fire-cream)]/45 text-[var(--fire-cream)] hover:border-[var(--fire-cream)]"
+    : "border-[var(--fire-black)]/45 text-[var(--fire-black)] hover:border-[var(--fire-black)]";
+---
+
+<button
+  type="button"
+  data-footage-toggle
+  class:list={[
+    "footage-toggle absolute z-30 hidden items-center gap-2 border px-3 py-1.5 font-['General_Sans'] text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-fast ease-standard",
+    cls,
+    toneClass,
+  ]}
+>
+  <span>Pause video</span>
+</button>
+
+<style>
+  :global([data-footage][data-footage-ready="true"]) .footage-toggle { display: inline-flex; }
+</style>

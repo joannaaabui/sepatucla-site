@@ -1,0 +1,234 @@
+---
+// Round four — the decided hero ("After dark, scattered") as one component with four axes, one prop each:
+//   motion  steps | nike            the intro choreography
+//   type    general | clash | sharpie | cabinet   display face + text face (see meta.ts TYPE_PAIRS)
+//   palette ember | reel | cream | flood          colour roles, all from the campaign palette
+//   layout  scattered | stacked | centred         placement of words, inset, stack, copy
+// Defaults are the decided state. Everything is driven by data attributes and custom properties so the
+// markup is the same in every frame; only the CSS branches.
+import { COPY, REEL, photo } from "../directions/copy";
+import Button from "../../../../components/Button.astro";
+import Grain from "../directions/Grain.astro";
+import Footage from "../round3/Footage.astro";
+import FootageToggle from "../round3/FootageToggle.astro";
+import { TYPE_PAIRS, type HeroProps } from "./meta";
+
+type Props = HeroProps;
+const { motion = "steps", type = "clash", palette = "flood", layout = "scattered" } = Astro.props; // defaults = the picks (Joanna, 2026-12-22)
+const t = TYPE_PAIRS[type];
+const uid = Math.random().toString(36).slice(2, 7);
+const words = ["START", "YOUR", "FIRE."];
+---
+
+<section
+  data-footage
+  data-motion={motion}
+  data-palette={palette}
+  data-layout={layout}
+  aria-labelledby={`r4-h-${uid}`}
+  class="r4 @container relative h-full w-full overflow-hidden bg-[var(--fire-black)]"
+  style={`--font-display: ${t.display.family}; --font-text: ${t.text.family}; --dw: ${t.display.weight}; --tw: ${t.text.weight}; --track: ${t.display.tracking}; --lead: ${t.display.leading}; --ds: ${t.display.scale};`}
+>
+  <div class="r4-field absolute inset-0">
+    <Footage poster={photo("dwell-field", 1600, 1000)} mediaClass="r4-grade" />
+  </div>
+  <div aria-hidden="true" class="r4-flood pointer-events-none absolute inset-0"></div>
+  <div aria-hidden="true" class="r4-ov1 pointer-events-none absolute inset-0"></div>
+  <div aria-hidden="true" class="r4-ov2 pointer-events-none absolute inset-0"></div>
+  <div aria-hidden="true" class="r4-orb pointer-events-none absolute left-1/2 aspect-square rounded-full"></div>
+  <Grain opacity={0.14} />
+
+  <h1 id={`r4-h-${uid}`} class="r4-words pointer-events-none absolute inset-0 z-20">
+    {words.map((w, i) => <span class="r4-word" style={`--i:${i}`}>{w}</span>)}
+  </h1>
+
+  <figure class="r4-inset absolute z-10 aspect-[9/16] overflow-hidden bg-[var(--fire-black)]">
+    <Footage src={`${REEL.src}-inset`} poster={photo("dwell-inset", 720, 1280)} mediaClass="r4-grade" />
+  </figure>
+
+  <div class="r4-foot absolute inset-x-5 bottom-6 z-20 flex flex-col gap-5 @5xl:inset-x-12 @5xl:bottom-10 @5xl:flex-row @5xl:items-end @5xl:justify-between @5xl:gap-10">
+    <ul aria-label="Rush week" class="r4-stack">
+      {COPY.events.map((e, i) => (
+        <li class="r4-line" style={`--i:${i}`}>
+          <a href="#rush" class="r4-event inline-flex items-start gap-1 uppercase transition-colors duration-fast ease-standard">
+            {e.title}
+            <span class="r4-sup relative inline-block whitespace-nowrap">
+              <span class="r4-date">{e.date}</span>
+              <span class="r4-venue absolute left-0 top-0" aria-hidden="true">{e.location}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="r4-copy flex flex-col gap-3 @5xl:w-[400px] @5xl:gap-4">
+      <p class="r4-desc leading-snug">{COPY.descriptor}</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button href={COPY.primary.href} size="lg" class="r4-btn px-7 text-lg">{COPY.primary.label}</Button>
+        <a href={COPY.secondary.href} class="r4-sec text-base transition-colors duration-fast ease-standard">{COPY.secondary.label}</a>
+      </div>
+    </div>
+  </div>
+  <FootageToggle class="right-5 top-5 @5xl:right-12 @5xl:top-8" />
+</section>
+
+<style>
+  /* ---- palette roles ------------------------------------------------------------------------- */
+  .r4 {
+    --word: var(--fire-vermilion);
+    --stack: var(--fire-vermilion);
+    --stack-hover: var(--fire-cream);
+    --copy: var(--fire-cream);
+    --sec-hover: var(--fire-amber);
+    --accent: var(--fire-cream);
+    --accent-ink: var(--fire-black);
+    --ov1: color-mix(in srgb, var(--fire-burgundy) 40%, transparent);
+    --ov2: color-mix(in srgb, var(--fire-black) 45%, transparent);
+    --flood-rest: 0;
+    font-family: var(--font-text);
+    font-weight: var(--tw);
+    color: var(--copy);
+  }
+  .r4[data-palette="reel"] { --word: var(--fire-orange); }
+  .r4[data-palette="cream"] { --word: var(--fire-cream); --accent: var(--fire-vermilion); --accent-ink: var(--fire-cream); }
+  .r4[data-palette="flood"] {
+    --word: var(--fire-cream); --stack: var(--fire-cream); --stack-hover: var(--fire-black);
+    --sec-hover: var(--fire-black); --accent: var(--fire-black); --accent-ink: var(--fire-cream);
+    --ov1: transparent; --ov2: color-mix(in srgb, var(--fire-black) 15%, transparent); --flood-rest: 1;
+  }
+  .r4-ov1 { background: var(--ov1); }
+  .r4-ov2 { background: var(--ov2); }
+  .r4-flood { background: var(--fire-vermilion); mix-blend-mode: multiply; }
+  :global(.r4-grade) { filter: grayscale(1) contrast(1.15) brightness(0.8); }
+  .r4-orb {
+    width: 120%;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, var(--fire-orange) 0%, var(--fire-vermilion) 38%, var(--fire-burgundy) 62%, transparent 72%);
+    display: none;
+  }
+
+  /* ---- type ---------------------------------------------------------------------------------- */
+  .r4-words {
+    font-family: var(--font-display);
+    font-weight: var(--dw);
+    letter-spacing: var(--track);
+    line-height: var(--lead);
+    text-transform: uppercase;
+    color: var(--word);
+    font-size: calc(72px * var(--ds));
+  }
+  .r4-word { position: absolute; color: var(--word); }
+  .r4-stack { font-family: var(--font-display); font-weight: var(--dw); letter-spacing: -0.02em; line-height: 0.95; }
+  .r4-event { color: var(--stack); font-size: 24px; }
+  .r4-event:hover, .r4-event:focus-visible { color: var(--stack-hover); }
+  .r4-sup { font-family: var(--font-text); font-weight: 600; letter-spacing: 0; font-size: 11px; margin-top: 1px; }
+  .r4-date, .r4-venue { transition: opacity var(--duration-fast) var(--ease-standard); }
+  .r4-venue { opacity: 0; }
+  .r4-event:hover .r4-venue, .r4-event:focus-visible .r4-venue { opacity: 1; }
+  .r4-event:hover .r4-date, .r4-event:focus-visible .r4-date { opacity: 0; }
+  .r4-desc { font-size: 17px; }
+  .r4-sec { font-weight: 600; color: var(--copy); }
+  .r4-sec:hover { color: var(--sec-hover); }
+  :global(.r4-btn) { font-family: var(--font-text); font-weight: 600; }
+  @container (min-width: 64rem) {
+    .r4-words { font-size: calc(150px * var(--ds)); }
+    .r4-event { font-size: 44px; }
+    .r4-sup { font-size: 14px; margin-top: 4px; }
+    .r4-desc { font-size: 22px; }
+  }
+
+  /* ---- layout -------------------------------------------------------------------------------- */
+  /* scattered (decided) */
+  .r4-word[style*="--i:0"] { left: 20px; top: 7%; }
+  .r4-word[style*="--i:1"] { right: 20px; top: 27%; }
+  .r4-word[style*="--i:2"] { left: 12%; top: 44%; }
+  .r4-inset { left: 42%; top: 19%; width: 46%; }
+  @container (min-width: 64rem) {
+    .r4-word[style*="--i:0"] { left: 48px; top: 6%; }
+    .r4-word[style*="--i:1"] { right: 64px; top: 28%; }
+    .r4-word[style*="--i:2"] { left: 30%; top: 50%; }
+    .r4-inset { left: 48%; top: 12%; width: 300px; }
+  }
+  /* stacked left */
+  .r4[data-layout="stacked"] .r4-word { left: 20px; right: auto; }
+  .r4[data-layout="stacked"] .r4-word[style*="--i:0"] { top: 7%; }
+  .r4[data-layout="stacked"] .r4-word[style*="--i:1"] { top: calc(7% + 0.84em); }
+  .r4[data-layout="stacked"] .r4-word[style*="--i:2"] { top: calc(7% + 1.68em); }
+  .r4[data-layout="stacked"] .r4-inset { left: 50%; top: 31%; width: 44%; }
+  @container (min-width: 64rem) {
+    .r4[data-layout="stacked"] .r4-word { left: 48px; }
+    .r4[data-layout="stacked"] .r4-word[style*="--i:0"] { top: 8%; }
+    .r4[data-layout="stacked"] .r4-word[style*="--i:1"] { top: calc(8% + 0.84em); }
+    .r4[data-layout="stacked"] .r4-word[style*="--i:2"] { top: calc(8% + 1.68em); }
+    .r4[data-layout="stacked"] .r4-inset { left: 64%; top: 10%; width: 300px; }
+  }
+  /* centred */
+  .r4[data-layout="centred"] .r4-word { left: 0; right: 0; text-align: center; }
+  .r4[data-layout="centred"] .r4-word[style*="--i:0"] { top: 14%; }
+  .r4[data-layout="centred"] .r4-word[style*="--i:1"] { top: calc(14% + 0.84em); }
+  .r4[data-layout="centred"] .r4-word[style*="--i:2"] { top: calc(14% + 1.68em); }
+  .r4[data-layout="centred"] .r4-inset { left: 50%; top: 10%; width: 50%; transform: translateX(-50%); }
+  @container (min-width: 64rem) {
+    .r4[data-layout="centred"] .r4-word[style*="--i:0"] { top: 9%; }
+    .r4[data-layout="centred"] .r4-word[style*="--i:1"] { top: calc(9% + 0.84em); }
+    .r4[data-layout="centred"] .r4-word[style*="--i:2"] { top: calc(9% + 1.68em); }
+    .r4[data-layout="centred"] .r4-inset { left: 50%; top: 6%; width: 320px; }
+  }
+
+  /* ---- motion: steps (decided) --------------------------------------------------------------- */
+  @property --r4 { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @keyframes r4-intro { from { --r4: 0; } to { --r4: 1; } }
+  .r4[data-motion="steps"] { animation: r4-intro 2.8s cubic-bezier(0.3, 0, 0, 1) both; }
+  .r4[data-motion="steps"] .r4-field { opacity: clamp(0, var(--r4) / 0.3, 1); }
+  .r4[data-motion="steps"] .r4-flood { opacity: var(--flood-rest); }
+  .r4[data-motion="steps"] .r4-word {
+    --d: clamp(0, (var(--r4) - 0.18 - var(--i) * 0.12) / 0.3, 1);
+    opacity: var(--d);
+    translate: 0 calc(24px * (1 - var(--d)));
+  }
+  .r4[data-motion="steps"] .r4-inset {
+    --d: clamp(0, (var(--r4) - 0.5) / 0.25, 1);
+    opacity: var(--d);
+    scale: calc(0.96 + 0.04 * var(--d));
+  }
+  .r4[data-motion="steps"] .r4-line {
+    --d: clamp(0, (var(--r4) - 0.6 - var(--i) * 0.05) / 0.25, 1);
+    opacity: var(--d);
+    translate: 0 calc(16px * (1 - var(--d)));
+  }
+  .r4[data-motion="steps"] .r4-copy { opacity: clamp(0, (var(--r4) - 0.8) / 0.2, 1); }
+
+  /* ---- motion: nike (title card → orb floods → orb recedes → stack types in) ----------------- */
+  .r4[data-motion="nike"] { animation: r4-intro 4.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .r4[data-motion="nike"] .r4-orb {
+    display: block;
+    /* c1: 0.22→0.48 grow to fill; c2: 0.48→0.72 recede to the foot; c3: 0.72→1 settle */
+    --c1: clamp(0, (var(--r4) - 0.22) / 0.26, 1);
+    --c2: clamp(0, (var(--r4) - 0.48) / 0.24, 1);
+    --c3: clamp(0, (var(--r4) - 0.72) / 0.28, 1);
+    opacity: calc(clamp(0, (var(--r4) - 0.2) / 0.08, 1) * (1 - 0.55 * var(--c3)));
+    translate: -50% calc(40% + 15% * var(--c2));
+    scale: calc(0.4 + 2.6 * var(--c1) - 2.2 * var(--c2));
+  }
+  /* the title card: flooded field and cream words until the orb has covered the frame */
+  .r4[data-motion="nike"] .r4-field { opacity: clamp(0, var(--r4) / 0.12, 1); }
+  .r4[data-motion="nike"] .r4-flood { opacity: calc(1 - (1 - var(--flood-rest)) * clamp(0, (var(--r4) - 0.46) / 0.1, 1)); }
+  .r4[data-motion="nike"] .r4-ov1, .r4[data-motion="nike"] .r4-ov2 { opacity: clamp(0, (var(--r4) - 0.46) / 0.1, 1); }
+  .r4[data-motion="nike"] .r4-word {
+    --d: clamp(0, (var(--r4) - 0.04 - var(--i) * 0.03) / 0.1, 1);
+    --m: clamp(0, (var(--r4) - 0.52) / 0.14, 1);
+    opacity: var(--d);
+    translate: 0 calc(16px * (1 - var(--d)));
+    color: color-mix(in srgb, var(--word) calc(var(--m) * 100%), var(--fire-cream));
+  }
+  .r4[data-motion="nike"] .r4-inset {
+    --d: clamp(0, (var(--r4) - 0.62) / 0.14, 1);
+    opacity: var(--d);
+    scale: calc(0.96 + 0.04 * var(--d));
+  }
+  .r4[data-motion="nike"] .r4-line {
+    --d: clamp(0, (var(--r4) - 0.72 - var(--i) * 0.05) / 0.16, 1);
+    opacity: var(--d);
+    translate: 0 calc(16px * (1 - var(--d)));
+  }
+  .r4[data-motion="nike"] .r4-copy { opacity: clamp(0, (var(--r4) - 0.88) / 0.12, 1); }
+</style>

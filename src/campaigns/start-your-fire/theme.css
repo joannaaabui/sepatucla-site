@@ -2,18 +2,76 @@
    START YOUR FIRE — Fall recruitment campaign theme.
    Overrides the semantic colour variables from src/styles/tokens.css. Palette from the creative
    brief. Type, scale, radii and components are the chapter foundations (DESIGN.md): the campaign
-   changes colour only. Campaign-only primitives are exposed as --fire-* so bespoke sections can use
-   them directly (e.g. bg-[var(--fire-amber)]); shared components keep using the semantic names.
+   changes colour only, except in its bespoke hero (KineticHero.astro), which sets its own display
+   faces. Campaign-only primitives are exposed as --fire-* so bespoke sections can use them directly
+   (e.g. bg-[var(--fire-amber)]); shared components keep using the semantic names.
    ========================================================================== */
-[data-theme="start-your-fire"] {
+
+/* --- campaign faces: Clash Display and Switzer, self-hosted from public/fonts (ITF Free Font
+   License, see public/fonts/Fontshare-LICENSE.txt). Declared here, not in tokens.css, because only
+   the campaign's pages load them; the chapter face stays Geist. --------------------------------- */
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/Switzer-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/Switzer-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Campaign primitives and faces are constants, so they sit on :root wherever this file is loaded (only
+   the campaign's pages import it). The semantic overrides below stay scoped to [data-theme]. */
+:root {
   /* campaign primitives (brief palette) */
   --fire-vermilion: #e43c20;
   --fire-orange: #ff7a24;
   --fire-amber: #ffb64d;
   --fire-burgundy: #6f1727;
+  --fire-brown: #5c3512;      /* the brief's deep brown: the other ink allowed on the orange field */
   --fire-black: #171311;
   --fire-cream: #fff3de;
 
+  /* the orange flyer field: the amber-orange gradient of the five Fall 2026 social flyers (Joanna's
+     Figma exports), values from docs/creative-brief.md "Campaign palette". Used by the hero. */
+  --fire-field-hi: #f6a54c;   /* flyer highlight */
+  --fire-field-base: #f08730; /* flyer orange base */
+  --fire-field-deep: #d06020; /* the Instagram field, deepening toward the edges */
+  --fire-field-edge: #b16021; /* flyer shadow */
+  --fire-field: radial-gradient(120% 95% at 28% 18%, var(--fire-field-hi) 0%, var(--fire-field-base) 42%, var(--fire-field-deep) 78%, var(--fire-field-edge) 100%);
+
+  /* campaign faces, for the bespoke hero only */
+  --font-campaign-display: "Clash Display", "Geist", system-ui, sans-serif;
+  --font-campaign-sans: "Switzer", "Geist", system-ui, sans-serif;
+}
+
+/* The header while it floats over the orange field (Nav variant "overlay", Curtain.astro): burgundy ink,
+   cream on the action. No vermilion text on orange (docs/design-decisions.md). */
+[data-nav="overlay"] {
+  --nav-ink: var(--fire-burgundy);
+  --nav-ink-on: var(--fire-cream);
+}
+
+[data-theme="start-your-fire"] {
   /* semantic overrides */
   --surface: var(--fire-black);
   --surface-alt: #241c19;

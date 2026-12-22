@@ -1,0 +1,20 @@
+---
+// The orange flyer field behind the kinetic hero: the amber-orange gradient of the five Fall 2026 social
+// flyers (Joanna's Figma exports), values from docs/creative-brief.md "Campaign palette". Local custom
+// properties until Implementation maps them in theme.css. Grain goes on top separately (Grain.astro).
+interface Props { class?: string }
+const { class: extra = "" } = Astro.props;
+---
+
+<div aria-hidden="true" class:list={["kt-field pointer-events-none absolute inset-0", extra]}></div>
+
+<style>
+  .kt-field {
+    --kt-field-hi: #f6a54c;   /* flyer highlight */
+    --kt-field-base: #f08730; /* flyer orange base */
+    --kt-field-deep: #d06020; /* the Instagram field, deepening toward the edges */
+    --kt-field-edge: #b16021; /* flyer shadow */
+    background:
+      radial-gradient(120% 95% at 28% 18%, var(--kt-field-hi) 0%, var(--kt-field-base) 42%, var(--kt-field-deep) 78%, var(--kt-field-edge) 100%);
+  }
+</style>

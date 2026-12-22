@@ -1,0 +1,56 @@
+---
+// Divergence 1 — "Through the letters" (Nike After Dark's giant sans and immersion, taken further): the
+// headline is the whole left of the frame and the footage shows only inside the letterforms. Cream
+// field, nothing else on it but the descriptor and the action. The footage is a plain <video> clipped
+// by an SVG text clipPath, so it stays real video, with its pause control.
+import { COPY, photo } from "./copy";
+import Button from "../../../../components/Button.astro";
+import Reel from "./Reel.astro";
+const uid = Math.random().toString(36).slice(2, 7);
+const lines = ["START", "YOUR", "FIRE."];
+---
+
+<section
+  aria-labelledby={`lt-h-${uid}`}
+  class="lt @container relative h-full w-full overflow-hidden bg-[var(--fire-cream)] font-['General_Sans'] text-[var(--fire-black)]"
+  style={`--lt-d: url(#lt-d-${uid}); --lt-m: url(#lt-m-${uid});`}
+>
+  <svg aria-hidden="true" width="0" height="0" class="absolute">
+    <clipPath id={`lt-d-${uid}`}>
+      {lines.map((l, i) => (
+        <text x="52" y={300 + i * 232} font-family="General Sans, sans-serif" font-weight="700" font-size="260" letter-spacing="-10">{l}</text>
+      ))}
+    </clipPath>
+    <clipPath id={`lt-m-${uid}`}>
+      {lines.map((l, i) => (
+        <text x="16" y={150 + i * 112} font-family="General Sans, sans-serif" font-weight="700" font-size="124" letter-spacing="-5">{l}</text>
+      ))}
+    </clipPath>
+  </svg>
+
+  <!-- the footage, visible only through the letters -->
+  <div class="lt-media absolute inset-0">
+    <Reel poster={photo("letters", 1600, 1000)} mediaClass="contrast-[1.2] saturate-[1.15] brightness-[0.92]" toggleClass="bottom-5 left-5" tone="dark" />
+  </div>
+  <!-- the same letters as text, for the page -->
+  <h1 id={`lt-h-${uid}`} class="sr-only">{COPY.headline}</h1>
+
+  <div class="lt-copy absolute inset-x-5 bottom-10 z-10 flex flex-col gap-4 @5xl:inset-x-auto @5xl:right-12 @5xl:top-1/2 @5xl:w-[380px] @5xl:-translate-y-1/2">
+    <p class="text-[17px] font-medium leading-snug @5xl:text-[24px]">{COPY.descriptor}</p>
+    <p class="text-[14px] leading-snug text-[var(--fire-black)]/75 @5xl:text-[17px]">{COPY.lede}</p>
+    <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <Button href={COPY.primary.href} size="lg" class="px-7 text-lg font-semibold">{COPY.primary.label}</Button>
+      <a href={COPY.secondary.href} class="text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-vermilion)]">{COPY.secondary.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lt-media :global(img), .lt-media :global(video) { clip-path: var(--lt-m); }
+  @container (min-width: 64rem) {
+    .lt-media :global(img), .lt-media :global(video) { clip-path: var(--lt-d); }
+  }
+  .lt-media { animation: lt-in 1.2s cubic-bezier(0.3, 0, 0, 1) both; }
+  .lt-copy { animation: lt-in 1.2s cubic-bezier(0.3, 0, 0, 1) 0.4s both; }
+  @keyframes lt-in { from { opacity: 0; } to { opacity: 1; } }
+</style>

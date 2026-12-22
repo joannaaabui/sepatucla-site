@@ -1,7 +1,10 @@
 ---
-// Closing call to action. One primary action, optional secondary.
+// Closing call to action: the statement at the giant step, one line, the actions, and the closing
+// date beside them (site directions, round 2). One primary action, optional secondary. No well, no rule:
+// the footer's rule follows it.
 import type { Action } from "../data/types";
 import Button from "../components/Button.astro";
+import Heading from "../components/Heading.astro";
 
 interface Props {
   id: string;
@@ -9,22 +12,21 @@ interface Props {
   body?: string;
   primary: Action;
   secondary?: Action;
-  tone?: "plain" | "accent";
+  /** A short line beside the actions, e.g. "Applications close Sep 29, 11:30 PM." */
+  note?: string;
+  size?: "giant" | "display";
 }
-const { id, title, body, primary, secondary, tone = "plain" } = Astro.props;
+const { id, title, body, primary, secondary, note, size = "giant" } = Astro.props;
 ---
 
-<section
-  aria-labelledby={id}
-  class:list={[
-    "mx-auto mt-12 max-w-site",
-    tone === "plain" ? "border-t border-line px-4 py-12" : "rounded-md bg-surface-alt p-8 md:p-12",
-  ]}
->
-  <h2 id={id} class="text-title font-medium">{title}</h2>
-  {body && <p class="mt-3 max-w-prose">{body}</p>}
-  <p class="mt-6 flex flex-wrap gap-3">
-    <Button href={primary.href}>{primary.label}</Button>
-    {secondary && <Button href={secondary.href} variant="secondary">{secondary.label}</Button>}
+<section aria-labelledby={id} class="mx-auto max-w-site px-4 py-[var(--spacing-section)]">
+  <Heading level={2} size={size} id={id}>{title}</Heading>
+  {body && <p class="mt-5 max-w-lede text-lg text-muted">{body}</p>}
+  <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+    <span class="flex flex-wrap gap-3">
+      <Button href={primary.href}>{primary.label}</Button>
+      {secondary && <Button href={secondary.href} variant="secondary">{secondary.label}</Button>}
+    </span>
+    {note && <span class="text-[0.9375rem] text-muted">{note}</span>}
   </p>
 </section>

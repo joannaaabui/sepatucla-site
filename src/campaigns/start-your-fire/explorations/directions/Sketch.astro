@@ -1,0 +1,73 @@
+---
+// Direction 3 — "The sketch" (the reference without a link: sketchy intro, huge, red + sans, film roll at
+// the bottom). Cream field; a hand-drawn scribble draws itself around the headline's place, then the
+// headline cuts in over it in vermilion; a roll of frames runs along the bottom edge.
+import { COPY, photo } from "./copy";
+import Button from "../../../../components/Button.astro";
+const frames = Array.from({ length: 8 }, (_, i) => photo(`roll-${i}`, 480, 320));
+---
+
+<section
+  aria-labelledby="sk-h"
+  class="sk @container relative h-full w-full overflow-hidden bg-[var(--fire-cream)] font-['General_Sans'] text-[var(--fire-vermilion)]"
+>
+  <!-- the scribble -->
+  <svg aria-hidden="true" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" class="sk-scribble pointer-events-none absolute inset-x-0 top-0 h-[64%] w-full @5xl:h-[72%]">
+    <path
+      pathLength="1"
+      fill="none"
+      stroke="var(--fire-vermilion)"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M160 420 C 120 300, 260 170, 520 160 C 820 150, 1180 180, 1270 300 C 1340 400, 1180 540, 900 560 C 620 580, 300 560, 230 460 C 170 380, 330 250, 600 230 C 880 210, 1160 250, 1200 350 C 1230 440, 1040 520, 760 520 C 480 520, 310 470, 300 400 C 290 330, 480 290, 700 290 C 940 290, 1120 330, 1120 390"
+    />
+  </svg>
+
+  <div class="relative z-10 flex h-[calc(100%-110px)] flex-col items-center justify-center px-5 text-center @5xl:h-[calc(100%-180px)]">
+    <h1 id="sk-h" class="sk-head text-[78px] font-bold uppercase leading-[0.86] tracking-[-0.04em] @5xl:text-[230px]">
+      <span class="block">Start your</span>
+      <span class="block">fire.</span>
+    </h1>
+    <p class="sk-rest mt-5 max-w-[320px] text-[17px] font-medium leading-snug text-[var(--fire-black)] @5xl:mt-7 @5xl:max-w-none @5xl:text-[24px]">
+      {COPY.descriptor}
+    </p>
+    <div class="sk-rest mt-6 flex flex-col items-center gap-3 @5xl:mt-8 @5xl:flex-row @5xl:gap-8">
+      <Button href={COPY.primary.href} size="lg" class="px-8 text-lg font-semibold @5xl:text-xl">{COPY.primary.label}</Button>
+      <a href={COPY.secondary.href} class="text-base font-semibold text-[var(--fire-black)] transition-colors duration-fast ease-standard hover:text-[var(--fire-vermilion)] @5xl:text-lg">
+        {COPY.secondary.label}
+      </a>
+    </div>
+  </div>
+
+  <!-- the roll -->
+  <div aria-hidden="true" class="sk-roll absolute inset-x-0 bottom-0 h-[110px] overflow-hidden bg-[var(--fire-black)] @5xl:h-[180px]">
+    <div class="sk-track flex h-full w-max">
+      {[...frames, ...frames].map((src) => (
+        <img src={src} alt="" class="h-full w-auto flex-none border-x-[6px] border-[var(--fire-black)] object-cover @5xl:border-x-[10px]" />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @property --sk-intro { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .sk { animation: sk-intro 2.6s cubic-bezier(0.4, 0, 0.1, 1) both; }
+  @keyframes sk-intro { from { --sk-intro: 0; } to { --sk-intro: 1; } }
+  .sk-scribble path {
+    --draw: clamp(0, var(--sk-intro) / 0.55, 1);
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--draw));
+  }
+  .sk-scribble { opacity: calc(1 - 0.75 * clamp(0, (var(--sk-intro) - 0.6) / 0.4, 1)); }
+  .sk-head {
+    --d: clamp(0, (var(--sk-intro) - 0.5) / 0.3, 1);
+    opacity: var(--d);
+    transform: translateY(calc(30px * (1 - var(--d)))) scale(calc(0.98 + 0.02 * var(--d)));
+  }
+  .sk-rest { opacity: clamp(0, (var(--sk-intro) - 0.72) / 0.28, 1); }
+  .sk-roll { opacity: clamp(0, (var(--sk-intro) - 0.6) / 0.3, 1); }
+  /* the roll runs; reduced motion collapses it to its end state, which is identical to its start */
+  .sk-track { animation: sk-roll 40s linear infinite; }
+  @keyframes sk-roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>

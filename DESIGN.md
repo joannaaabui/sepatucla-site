@@ -42,24 +42,39 @@ Semantic tokens are declared with `@theme inline` and resolve to runtime CSS var
 under `[data-theme="slug"]` and every utility follows.
 
 **Type.** One family, Geist, self-hosted from `public/fonts/` (variable, 100–900, SIL OFL), with
-the body at 16px and `-0.01em` tracking. Five steps: `text-display` (`clamp(2.25rem, 5vw, 3.5rem)`,
-tracking -0.03em), `text-title` (`clamp(1.75rem, 3.5vw, 3rem)`), `text-statement` (1.625rem),
-body, and `text-sm`. A campaign may set its own `--text-display` under `[data-theme]` for its hero.
-The `Heading` component decouples level from size so a visual hierarchy never forces a wrong
-HTML outline. Hierarchy comes from size and from `muted` against `ink`, never from decoration.
+the body at 16px and `-0.01em` tracking. Six steps, all at weight 500: `text-giant`
+(`clamp(3rem, 8vw, 7rem)`, the closing statement only), `text-display` (`clamp(2.5rem, 5.5vw, 4.5rem)`,
+tracking -0.03em; a section opens with it), `text-title` (`clamp(1.75rem, 3.5vw, 3rem)`),
+`text-statement` (1.625rem; a list row, a lede), body, and `text-sm`. Meta lines (dates, places,
+bylines) are 15px muted. A campaign may set its own `--text-display` under `[data-theme]` for its
+hero. The `Heading` component decouples level from size so a visual hierarchy never forces a wrong
+HTML outline. Hierarchy comes from size and from `muted` against `ink`, never from decoration:
+there are no eyebrows, labels or badges above headings anywhere in the chapter layer.
 
-**Spacing and layout.** Tailwind's 4px scale; sections 80px apart, grids 16px apart. One content
+**Spacing and layout.** Tailwind's 4px scale; sections 6rem apart (`--spacing-section`), separated
+by whitespace and never by a rule; grids 16px apart, tile grids 2px apart. One content
 container, `max-w-site` (1280px), one reading width, `max-w-prose` (42rem), and one lede width,
 `max-w-lede` (34rem). Breakpoints are Tailwind defaults, used mobile-first.
 
-**Shape.** `rounded-sm` 8px for images, `rounded-md` 12px for tiles and wells, `rounded-lg` 16px,
-and `rounded-full` for buttons. No borders on tiles, no shadows, no gradients, no underlines
-anywhere in the chapter layer. The direction behind these values is Gallery, chosen on 2026-12-22;
-see `docs/foundations-explorations.md`.
+**Shape.** `rounded-sm` 8px for images, `rounded-md` 12px for wells (the search field), `rounded-lg`
+16px, `rounded-xl` 24px for the page sheet and the curtain opener, and `rounded-full` for buttons; tiles
+are square-cornered. No borders on tiles, no shadows,
+no gradients, no underlines anywhere in the chapter layer.
+
+**Rules.** A hairline (`border-line`) separates the rows of a list (nights, projects, features) and
+the footer from the page. Nothing else carries a rule: not sections, not the header, not cards.
+
+The tokens are Gallery's (`docs/foundations-explorations.md`, 2026-12-22); the scale, the rules, the
+tiles and the footer are the second convergence of the site directions (`docs/site-directions.md`).
 
 **Motion.** Three durations (`fast` 120ms, `base` 200ms, `slow` 400ms) and two easings
 (`standard`, `emphasized`). `prefers-reduced-motion` collapses every transition and animation
 globally, so components never need their own reduced-motion branch.
+
+**Scroll.** The page is an opaque sheet (`Base.astro`) with `rounded-xl` corners. It slides over a
+pinned, receding opener at the top (`Curtain`, with the header floating in the opener's ink until the
+sheet passes under it) and lifts off the pinned footer at the end. Those are the only scroll-driven
+moves; sections, rows and tiles arrive as they are. Decided in `docs/site-directions.md`, "Scroll".
 
 **Focus.** One global `:focus-visible` outline in the accent color. Components do not define
 their own.
@@ -74,13 +89,15 @@ fetches or knows which campaign it is on.
 | --- | --- | --- |
 | `Button` | `primary` `secondary` `ghost` × `sm` `md` `lg`, `disabled` | Pills at weight 500; `secondary` is a surface-alt pill. Renders `<a>` with `href`, else `<button>` |
 | `Link` | `default` (weight 500, no underline) `arrow` | `external` adds rel/target |
-| `Heading` | `level` 1–6 × `size` display/xl/lg/md/sm, `eyebrow` | Level is semantics, size is looks. `display` is the Gallery step at weight 500 |
-| `SectionHeader` | — | Heading + subtitle at the top of a section |
-| `EventCard` | `card` `row` | `card` is a flat surface-alt tile, 12px radius, title at the statement step; `inviteOnly` is a muted line; `row` is used inside timelines |
-| `Media` | `video` `square` `portrait` `wide` | Image via `src`, anything else via slot |
+| `Heading` | `level` 1–6 × `size` giant/display/title/statement/md/sm | Level is semantics, size is looks. No eyebrow prop |
+| `SectionHeader` | `size` display/title | Heading (display by default) + one lede line, capped at 20ch, 40px above the content |
+| `EventCard` | `tile` (`tone` alt/ink) `row` | `tile`: square-cornered, the day number read off the end of `date` at up to 8rem, the rest of the date and the time under it, the title at the bottom; `inviteOnly` is one more meta phrase. `row`: date, title at the statement step, meta right, in a ruled list |
+| `Media` | `video` `square` `portrait` (4:5) `landscape` (4:3) `wide` | Image via `src`, anything else via slot |
 | `MemberCard` | filled / with `role` / placeholder | Vue, shared by directory and sections. 4:5 photo at 8px, no well, no border; name at 600 over one muted line. The directory lays cards in a regular 2 / 3 / 4 grid under a title-step class heading |
 | `ProjectReel` | `fit` viewport/parent | Vue. The Building page's looping, scroll-driven list of projects, after auge-xp.com/works: wheel, drag and arrow keys move it, a click jumps, the active title grows to the title step beside the media, a band of ink tracks progress and the text inverts over it. Takes `projects: Project[]`, `title`, `subtitle` |
-| `Nav`, `Footer` | — | Rendered once by `Base.astro`. Header: People, Alumni and Recruitment left, wordmark centred, Apply to SEP right (default from `src/data/site.ts`, overridable per campaign), no rule; footer: centred column under the one rule |
+| `Nav` | `sticky` `overlay` | Rendered once by `Base.astro`: People, Alumni and Recruitment left, wordmark centred, Apply to SEP right (default from `src/data/site.ts`, overridable per campaign), no rule. `overlay` (a page with a Curtain) is fixed with no surface, in the colour the campaign sets as `--nav-ink` / `--nav-ink-on`, until the Curtain removes `data-over` |
+| `Footer` | — | Rendered once by `Base.astro`, pinned beneath the sheet on the alt surface: one row of links, the email and the copyright, then the wordmark at 17vw cut off the bottom of the page (decorative, `aria-hidden`). No rule: the sheet's edge separates them |
+| `Curtain` | — | A full-viewport opener the sheet slides over: pinned, then scaled to 92%, rounded to `rounded-xl` and dimmed as the first viewport scrolls; stops painting (and pauses any video) once covered. Use through Base's `curtain` slot. An element in it marked `data-curtain-ink` lends the overlay header its live text colour |
 
 Variant pattern: a `base` class string plus a `variants` map keyed by prop. Add a variant by
 adding a key. Add a new component only when no variant of an existing one fits.
@@ -92,12 +109,13 @@ Pages are lists of sections.
 
 | Section | Content in | Variation |
 | --- | --- | --- |
-| `Hero` | `title`, `eyebrow`, default slot (lede), `actions` slot, optional `media` slot | `align`, `size`; media slot switches to two columns |
-| `EditorialSplit` | `title`, default slot, `media` slot | `reverse` |
-| `FeatureGrid` | `items: Feature[]` | `columns` 2/3/4 |
-| `RecruitmentTimeline` | `events: Event[]`, default slot for a closing action | — |
-| `MemberProfiles` | `members`, `limit`, `moreHref` | — |
-| `CTA` | `title`, `body`, `primary`, `secondary` | `tone` plain/accent |
+| `Hero` | `title`, default slot (lede), `actions` slot, optional `media` slot | `align`, `size` display/giant; media slot switches to two columns. The chapter pages' opener; the campaign hero is bespoke |
+| `EditorialSplit` | `title`, default slot, optional `media` slot, optional `below` slot (full width) | Title left at the display step, copy right at 20px; with `media` the copy sits under the title; `reverse` |
+| `FeatureGrid` | `items: Feature[]` | `columns` 2/3/4; each item under a hairline, figure at the title step |
+| `RecruitmentTimeline` | `events: Event[]`, default slot (closing line + action, laid out as one row) | `layout` tiles (two-pixel grid, tones alternating ink / alt) or rows (ruled list) |
+| `MemberProfiles` | `members`, `limit`, `moreHref`, `moreLabel` | Six across (three on a phone); `size` display/statement, `standalone` false to sit inside another section's `below` slot |
+| `ProjectShowcase` | `projects: Project[]`, default slot for a link to everything | `layout` rows (numbered, thumbnail, title at the statement step, byline and outcome right) or grid (`columns` 2/4, portrait media) |
+| `CTA` | `title`, `body`, `primary`, `secondary`, `note` | `size` giant/display. No well: the statement, the actions and the note beside them, then the footer's rule |
 
 Content types are in `src/data/types.ts`.
 

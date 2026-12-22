@@ -1,0 +1,37 @@
+---
+// Mobbin B — "The portrait" (Locomotive's homepage: one face fills the frame, flooded red, the name
+// bottom-left). One member, flash-lit, multiplied into the vermilion field so the whole hero is one
+// colour; the headline, descriptor and action in the lower left. Nothing else.
+import { COPY, photo } from "./copy";
+import Button from "../../../../components/Button.astro";
+import Grain from "./Grain.astro";
+---
+
+<section
+  aria-labelledby="pt-h"
+  class="pt @container relative h-full w-full overflow-hidden bg-[var(--fire-vermilion)] font-['General_Sans'] text-[var(--fire-cream)]"
+  style="--accent: var(--fire-cream); --accent-ink: var(--fire-vermilion);"
+>
+  <img
+    src={photo("portrait", 1200, 1500)}
+    alt=""
+    class="pt-img absolute inset-0 h-full w-full object-cover object-[50%_20%] grayscale contrast-[1.15] mix-blend-multiply @5xl:object-[65%_30%]"
+  />
+  <Grain opacity={0.12} />
+
+  <div class="pt-copy relative z-10 flex h-full flex-col justify-end px-5 pb-8 @5xl:px-12 @5xl:pb-12">
+    <h1 id="pt-h" class="text-[62px] font-bold uppercase leading-[0.88] tracking-[-0.03em] @5xl:max-w-[900px] @5xl:text-[132px]">{COPY.headline}</h1>
+    <p class="mt-4 max-w-[340px] text-[17px] font-medium leading-snug @5xl:mt-6 @5xl:max-w-[560px] @5xl:text-[24px]">{COPY.descriptor}</p>
+    <div class="mt-7 flex flex-col items-start gap-3 @5xl:mt-9 @5xl:flex-row @5xl:items-center @5xl:gap-8">
+      <Button href={COPY.primary.href} size="lg" class="px-8 text-lg font-semibold @5xl:text-xl">{COPY.primary.label}</Button>
+      <a href={COPY.secondary.href} class="text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-black)] @5xl:text-lg">{COPY.secondary.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pt-img { animation: pt-img 1.8s cubic-bezier(0.3, 0, 0, 1) both; }
+  @keyframes pt-img { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+  .pt-copy { animation: pt-copy 1.2s cubic-bezier(0.3, 0, 0, 1) 0.5s both; }
+  @keyframes pt-copy { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+</style>

@@ -139,3 +139,11 @@ export const MEMBERS: Member[] = [
   { name: "Valerie Fan",         cls: "gamma", photo: F + "ou6PSyjdUitIy1WH2PVbwRrYGBw.png?width=620&height=937", major: "", year: "", role: "", building: "", link: "" },
 ];
 
+
+/** A spread of n members across the classes, newest class first: the homepage's "Who's in the room" strip. */
+export function spreadMembers(n: number): Member[] {
+  const out: Member[] = [];
+  const perClass = Math.ceil(n / CLASSES.length);
+  for (const c of CLASSES) out.push(...MEMBERS.filter((m) => m.cls === c.key).slice(0, perClass));
+  return out.slice(0, n);
+}

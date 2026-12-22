@@ -6,25 +6,30 @@ import type { ExplorationMeta } from "./types";
 interface Props extends ExplorationMeta {
   index: number;
   audienceKey: string;
+  /** Frame size in CSS px. Defaults to the 1440×900 comparison frame; pass 390×844 for a phone. */
+  width?: number;
+  height?: number;
+  /** Hide the rationale column (for a second frame of the same hero, e.g. the mobile one). */
+  compact?: boolean;
 }
-const { index, audienceKey, title, rationale, storytelling, references = [] } = Astro.props;
+const { index, audienceKey, title, rationale, storytelling, references = [], width = 1440, height = 900, compact = false } = Astro.props;
 const id = `${audienceKey}-${index}`;
 ---
 
-<article id={id} class="grid gap-6 border-t border-line py-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+<article id={id} class:list={["grid gap-6 border-t border-line py-10", !compact && "lg:grid-cols-[minmax(0,1fr)_320px]"]}>
   <div class="min-w-0">
     <p class="mb-3 text-xs uppercase tracking-widest text-muted">
-      {audienceKey} · {index} · 1440 × 900
+      {audienceKey} · {index} · {width} × {height}
     </p>
-    <div class="exploration-viewport overflow-hidden rounded-lg border border-line" data-w="1440" data-h="900">
-      <div class="exploration-scale origin-top-left" style="width:1440px;height:900px">
-        <div data-theme="start-your-fire" class="relative h-[900px] w-[1440px] overflow-hidden bg-surface text-ink">
+    <div class="exploration-viewport overflow-hidden rounded-lg border border-line" data-w={width} data-h={height} style={`max-width:${width}px`}>
+      <div class="exploration-scale origin-top-left" style={`width:${width}px;height:${height}px`}>
+        <div data-theme="start-your-fire" class="relative overflow-hidden bg-surface text-ink" style={`width:${width}px;height:${height}px`}>
           <slot />
         </div>
       </div>
     </div>
   </div>
-  <aside class="text-sm">
+  {!compact && <aside class="text-sm">
     <h3 class="text-lg font-semibold leading-snug">{title}</h3>
     {storytelling && <p class="mt-2 font-medium">{storytelling}</p>}
     <p class="mt-3 text-muted">{rationale}</p>
@@ -45,5 +50,5 @@ const id = `${audienceKey}-${index}`;
         </ul>
       </div>
     )}
-  </aside>
+  </aside>}
 </article>

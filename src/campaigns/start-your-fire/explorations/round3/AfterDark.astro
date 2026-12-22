@@ -1,0 +1,90 @@
+---
+// Round three — "After dark", pushed. Same bones as round two (black field, one colour of type, the four
+// nights stepped under the headline like Nike's cities, the warm orb). What changed: the orb is now the
+// footage, seen through a soft circle and tinted by the one gradient, so the video Nike opens with is on
+// the page from the first frame; the headline is a step smaller and the stack a step bigger so they read
+// as one block; each event line shows its venue in place of its date on hover or focus; the intro opens
+// on the footage, then the type steps in. The campaign reel is 9:16, which a circle crops without loss.
+import { COPY, photo } from "../directions/copy";
+import Button from "../../../../components/Button.astro";
+import Grain from "../directions/Grain.astro";
+import Footage from "./Footage.astro";
+import FootageToggle from "./FootageToggle.astro";
+---
+
+<section
+  data-footage
+  aria-labelledby="ad3-h"
+  class="ad3 @container relative h-full w-full overflow-hidden bg-[var(--fire-black)] font-['General_Sans'] text-[var(--fire-vermilion)]"
+  style="--accent: var(--fire-cream); --accent-ink: var(--fire-black);"
+>
+  <!-- the orb: the footage inside the one gradient -->
+  <div
+    aria-hidden="true"
+    class="ad3-orb pointer-events-none absolute right-[-42%] top-[-26%] aspect-square w-[128%] overflow-hidden rounded-full @5xl:right-[-300px] @5xl:top-[-400px] @5xl:w-[980px]"
+  >
+    <Footage poster={photo("afterdark-orb", 1000, 1000)} mediaClass="ad3-footage" />
+    <div
+      class="absolute inset-0"
+      style="background: radial-gradient(circle at 50% 50%, var(--fire-orange) 0%, var(--fire-vermilion) 42%, var(--fire-burgundy) 68%); mix-blend-mode: multiply;"
+    ></div>
+  </div>
+  <Grain opacity={0.16} />
+  <FootageToggle class="bottom-6 right-5 @5xl:bottom-10 @5xl:right-12" />
+
+  <div class="relative z-10 flex h-full flex-col justify-end px-5 pb-6 pt-16 @5xl:px-12 @5xl:pb-10">
+    <h1 id="ad3-h" class="text-[58px] font-bold uppercase leading-[0.88] tracking-[-0.03em] @5xl:text-[136px]">
+      <span class="ad3-line block" style="--i:0">START YOUR</span>
+      <span class="ad3-line block" style="--i:1">FIRE.</span>
+    </h1>
+    <p class="ad3-line mt-3 text-[16px] font-medium leading-snug text-[var(--fire-cream)] @5xl:mt-4 @5xl:text-[24px]" style="--i:2">
+      {COPY.descriptor}
+    </p>
+
+    <ul class="mt-4 pl-[8%] @5xl:mt-6 @5xl:pl-[9%]" aria-label="Rush week">
+      {COPY.events.map((e, i) => (
+        <li class="ad3-line" style={`--i:${3 + i}`}>
+          <a
+            href="#rush"
+            class="ad3-event inline-flex items-start gap-1.5 text-[34px] font-bold uppercase leading-[0.9] tracking-[-0.02em] transition-colors duration-fast ease-standard hover:text-[var(--fire-cream)] focus-visible:text-[var(--fire-cream)] @5xl:text-[84px]"
+          >
+            {e.title}
+            <span class="mt-[2px] relative inline-block whitespace-nowrap text-[13px] font-semibold tracking-normal @5xl:mt-1.5 @5xl:text-[22px]">
+              <span class="ad3-date">{e.date}</span>
+              <span class="ad3-venue absolute left-0 top-0" aria-hidden="true">{e.location}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="ad3-line mt-7 flex flex-col items-start gap-3 @5xl:mt-10 @5xl:flex-row @5xl:items-center @5xl:gap-8" style="--i:7">
+      <Button href={COPY.primary.href} size="lg" class="px-8 text-lg font-semibold @5xl:text-xl">{COPY.primary.label}</Button>
+      <a href={COPY.secondary.href} class="text-base font-semibold text-[var(--fire-cream)] transition-colors duration-fast ease-standard hover:text-[var(--fire-amber)] @5xl:text-lg">
+        {COPY.secondary.label}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @property --ad3-intro { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .ad3 { animation: ad3-intro 2.6s cubic-bezier(0.3, 0, 0, 1) both; }
+  @keyframes ad3-intro { from { --ad3-intro: 0; } to { --ad3-intro: 1; } }
+  .ad3-orb {
+    --d: clamp(0, var(--ad3-intro) / 0.4, 1);
+    opacity: var(--d);
+    transform: scale(calc(1.08 - 0.08 * var(--d)));
+    mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 71%);
+  }
+  :global(.ad3-footage) { filter: grayscale(1) contrast(1.15); }
+  .ad3-line {
+    --d: clamp(0, (var(--ad3-intro) - 0.22 - var(--i) * 0.055) / 0.35, 1);
+    opacity: var(--d);
+    transform: translateY(calc(40px * (1 - var(--d))));
+  }
+  .ad3-date, .ad3-venue { transition: opacity var(--duration-fast) var(--ease-standard); }
+  .ad3-venue { opacity: 0; }
+  .ad3-event:hover .ad3-venue, .ad3-event:focus-visible .ad3-venue { opacity: 1; }
+  .ad3-event:hover .ad3-date, .ad3-event:focus-visible .ad3-date { opacity: 0; }
+</style>

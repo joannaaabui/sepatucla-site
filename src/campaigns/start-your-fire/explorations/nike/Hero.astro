@@ -1,0 +1,130 @@
+---
+// "After dark, rebuilt" (Joanna, 2026-12-22): Nike's After Dark Tour hero remade as ours, beat for beat from the
+// live site. Joanna's notes on the first cut, all applied here: the motion is springy (fast in, one overshoot,
+// stops dead) and staggered like dominoes, not eased in and out; no hand-drawn stroke; the flashing background
+// is real frames from the campaign reel; the title stays top-left throughout; the phoenix sits in the middle.
+//   1. Title card: six reel frames cut every 0.3 s under the vermilion flood; START YOUR FIRE. snaps in word by
+//      word top-left in cream; the phoenix springs in at the centre.
+//   2. The card lifts away (fast out, no bounce) and the orb rises from the foot with one soft overshoot until it
+//      fills the frame, the reel inside it under the one gradient; the title turns vermilion the instant the card
+//      goes. The phoenix stays centred over the flood.
+//   3. The orb sinks to the bottom edge and rests as the glow (Nike: scale 2, one viewport down, 55%); the phoenix
+//      drops out with it; the four nights knock in one after another under the title; the action last.
+// Clash Display + Switzer (decided). Every element has its own keyframes with a delay; springs are sampled damped
+// oscillators in linear(). Reduced motion collapses the durations globally so each piece lands at its delay.
+import { COPY } from "../directions/copy";
+import Button from "../../../../components/Button.astro";
+import Grain from "../directions/Grain.astro";
+import Footage from "../round3/Footage.astro";
+import FootageToggle from "../round3/FootageToggle.astro";
+import { REEL } from "../directions/copy";
+import logo from "./sep-logo.png";
+import f1 from "./frames/flash-1.jpg";
+import f2 from "./frames/flash-2.jpg";
+import f3 from "./frames/flash-3.jpg";
+import f4 from "./frames/flash-4.jpg";
+import f5 from "./frames/flash-5.jpg";
+import f6 from "./frames/flash-6.jpg";
+const frames = [f1, f2, f3, f4, f5, f6];
+const words = ["START", "YOUR", "FIRE."];
+const uid = Math.random().toString(36).slice(2, 7);
+---
+
+<section
+  data-footage
+  aria-labelledby={`nk-h-${uid}`}
+  class="nk @container relative h-full w-full overflow-hidden bg-[var(--fire-black)] text-[var(--fire-vermilion)]"
+  style="--accent: var(--fire-cream); --accent-ink: var(--fire-black);"
+>
+  <!-- 2/3. the orb: outer wrapper rises, inner wrapper sinks -->
+  <div aria-hidden="true" class="nk-rise pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[160%] @5xl:w-[115%]">
+    <div class="nk-sink absolute inset-0 overflow-hidden rounded-full">
+      <Footage src={REEL.src} poster={REEL.poster} mediaClass="nk-orb-media" />
+      <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 45%, var(--fire-orange) 0%, var(--fire-vermilion) 38%, var(--fire-burgundy) 64%, var(--fire-black) 73%); mix-blend-mode: multiply;"></div>
+    </div>
+  </div>
+  <Grain opacity={0.14} />
+
+  <!-- 1. the title card: the reel frames flashing under the flood -->
+  <div aria-hidden="true" class="nk-card absolute inset-0 z-10 overflow-hidden bg-[var(--fire-vermilion)]">
+    {frames.map((f, i) => (
+      <img src={f.src} alt="" class="nk-frame absolute inset-0 h-full w-full object-cover opacity-0" style={`--k:${i}`} />
+    ))}
+    <div class="absolute inset-0 bg-[var(--fire-vermilion)] mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-[var(--fire-black)]/20"></div>
+  </div>
+
+  <!-- the phoenix, in the middle, through the card and the flood -->
+  <div aria-hidden="true" class="nk-logo absolute left-1/2 top-1/2 z-20 h-[46vw] w-[46vw] max-h-[320px] max-w-[320px] bg-[var(--fire-cream)] @5xl:h-[300px] @5xl:w-[300px]" style={`mask-image: url(${logo.src}); mask-size: contain; mask-repeat: no-repeat; mask-position: center;`}></div>
+
+  <!-- the page: the title stays top-left throughout; the stack and the action knock in under it -->
+  <div class="relative z-30 flex h-full flex-col justify-start px-5 pb-6 pt-[72px] @5xl:px-12 @5xl:pt-[96px]">
+    <h1 id={`nk-h-${uid}`} class="nk-title nk-display flex flex-wrap gap-x-[0.22em] text-[44px] leading-[0.9] tracking-[-0.03em] @5xl:text-[80px]">
+      {words.map((w, i) => <span class="nk-word inline-block" style={`--i:${i}`}>{w}</span>)}
+    </h1>
+    <ul class="mt-3 pl-[7%] @5xl:mt-4 @5xl:pl-[9%]" aria-label="Rush week">
+      {COPY.events.map((e, i) => (
+        <li class="nk-line" style={`--i:${i}`}>
+          <a href="#rush" class="nk-event nk-display inline text-[36px] leading-[0.92] tracking-[-0.025em] transition-colors duration-fast ease-standard hover:text-[var(--fire-cream)] focus-visible:text-[var(--fire-cream)] @5xl:text-[96px]">
+            {e.title}
+            <span class="nk-sup relative ml-1 inline-block whitespace-nowrap align-top font-['Switzer'] text-[13px] font-semibold tracking-normal @5xl:ml-2 @5xl:text-[22px]">
+              <span class="nk-date">{e.date}</span>
+              <span class="nk-venue absolute left-0 top-0" aria-hidden="true">{e.location}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="nk-cta mt-6 flex flex-col items-start gap-4 font-['Switzer'] text-[var(--fire-cream)] @5xl:mt-8 @5xl:flex-row @5xl:items-center @5xl:gap-8">
+      <p class="text-[16px] font-medium leading-snug @5xl:text-[20px]">{COPY.descriptor}</p>
+      <div class="flex items-center gap-6">
+        <Button href={COPY.primary.href} size="lg" class="px-7 font-['Switzer'] text-lg font-semibold">{COPY.primary.label}</Button>
+        <a href={COPY.secondary.href} class="text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-amber)]">{COPY.secondary.label}</a>
+      </div>
+    </div>
+  </div>
+  <FootageToggle class="bottom-5 right-5 @5xl:bottom-10 @5xl:right-12" />
+</section>
+
+<style>
+  .nk-display { font-family: "Clash Display", sans-serif; font-weight: 700; text-transform: uppercase; }
+  .nk {
+    font-family: "Switzer", sans-serif;
+    /* sampled damped springs: fast in, one overshoot, dead stop */
+    --snap: linear(0.000, 0.092, 0.306, 0.561, 0.800, 0.987, 1.109, 1.168, 1.178, 1.153, 1.112, 1.066, 1.025, 0.995, 0.976, 0.969, 0.969, 0.974, 0.982, 0.990, 0.997, 1.002, 1.005, 1.006, 1.005, 1.004, 1.003, 1.001, 1.000);
+    --rise: linear(0.000, 0.045, 0.156, 0.302, 0.459, 0.610, 0.744, 0.856, 0.943, 1.006, 1.048, 1.073, 1.083, 1.082, 1.075, 1.064, 1.051, 1.038, 1.026, 1.016, 1.008, 1.002, 0.997, 0.995, 0.993, 0.993, 0.993, 0.994, 1.000);
+    --out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* 1. title card, 0–1.8 s: frame k shows from k·0.3 s; each stays, the next covers it */
+  @keyframes nk-show { to { opacity: 1; } }
+  .nk-frame { animation: nk-show 0.01s linear calc(var(--k) * 0.3s) forwards; }
+  @keyframes nk-knock { from { opacity: 0; translate: 0 0.5em; } to { opacity: 1; translate: 0 0; } }
+  .nk-word { opacity: 0; animation: nk-knock 0.55s var(--snap) calc(var(--i) * 0.09s) forwards; }
+  @keyframes nk-pop { from { opacity: 0; translate: -50% -50%; scale: 0.6; } to { opacity: 1; translate: -50% -50%; scale: 1; } }
+  .nk-logo { opacity: 0; translate: -50% -50%; animation: nk-pop 0.7s var(--snap) 0.25s forwards, nk-drop 0.45s var(--out) 3.4s forwards; }
+  @keyframes nk-drop { from { opacity: 1; translate: -50% -50%; scale: 1; } to { opacity: 0; translate: -50% 40%; scale: 0.5; } }
+
+  /* 2. the card lifts at 1.8 s; the title turns vermilion the same instant */
+  @keyframes nk-lift { to { translate: 0 -100%; } }
+  .nk-card { animation: nk-lift 0.7s var(--out) 1.8s forwards; }
+  @keyframes nk-ink { from { color: var(--fire-cream); } to { color: var(--fire-vermilion); } }
+  .nk-title { color: var(--fire-cream); animation: nk-ink 0.01s linear 1.8s forwards; }
+
+  /* 2/3. the orb rises from the foot at 1.7 s with one soft overshoot, fills, sinks at 3.4 s to rest as the glow */
+  @keyframes nk-orb-rise { from { translate: -50% 110%; scale: 0.55; } to { translate: -50% -50%; scale: 1; } }
+  .nk-rise { translate: -50% 110%; scale: 0.55; animation: nk-orb-rise 1s var(--rise) 1.7s forwards; }
+  @keyframes nk-orb-sink { from { translate: 0 0; scale: 1; opacity: 1; } to { translate: 0 45%; scale: 0.8; opacity: 0.6; } }
+  .nk-sink { animation: nk-orb-sink 0.8s var(--out) 3.4s forwards; mask-image: radial-gradient(circle at 50% 50%, #000 58%, transparent 72%); }
+  :global(.nk-orb-media) { filter: grayscale(1) contrast(1.2) brightness(0.9); }
+
+  /* 3. the nights knock in one after another from 3.55 s; the action last */
+  .nk-line { opacity: 0; animation: nk-knock 0.55s var(--snap) calc(3.55s + var(--i) * 0.1s) forwards; }
+  @keyframes nk-fade { to { opacity: 1; } }
+  .nk-cta { opacity: 0; animation: nk-fade 0.4s var(--out) 4.1s forwards; }
+
+  .nk-date, .nk-venue { transition: opacity var(--duration-fast) var(--ease-standard); }
+  .nk-venue { opacity: 0; }
+  .nk-event:hover .nk-venue, .nk-event:focus-visible .nk-venue { opacity: 1; }
+  .nk-event:hover .nk-date, .nk-event:focus-visible .nk-date { opacity: 0; }
+</style>

@@ -32,10 +32,14 @@
 
   /* --- primitives: type --------------------------------------------------- */
   --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Five steps: display, title, statement, body (Tailwind base, 16px), small (text-sm). A campaign
-     may override --text-display under [data-theme] for its own hero. */
-  --text-display: clamp(2.25rem, 5vw, 3.5rem);
-  --text-display--line-height: 1.05;
+  /* Six steps: giant (the closing statement), display, title, statement, body (Tailwind base, 16px),
+     small (text-sm). Sizes decided in the site directions (docs/site-directions.md, round 2: "large").
+     A campaign may override --text-display under [data-theme] for its own hero. */
+  --text-giant: clamp(3rem, 8vw, 7rem);
+  --text-giant--line-height: 0.95;
+  --text-giant--letter-spacing: -0.04em;
+  --text-display: clamp(2.5rem, 5.5vw, 4.5rem);
+  --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.03em;
   --text-title: clamp(1.75rem, 3.5vw, 3rem);
   --text-title--line-height: 1.05;
@@ -46,9 +50,10 @@
 
   /* --- primitives: shape -------------------------------------------------- */
   --radius-sm: 0.5rem;   /* images */
-  --radius-md: 0.75rem;  /* tiles, wells */
+  --radius-md: 0.75rem;  /* wells (the search field) */
   --radius-lg: 1rem;
-  /* Buttons are pills: Tailwind's rounded-full. */
+  --radius-xl: 1.5rem;   /* the page sheet and the curtain opener (site directions, scroll) */
+  /* Buttons are pills: Tailwind's rounded-full. Tiles (the schedule) are square-cornered. */
 
   /* --- primitives: motion ------------------------------------------------- */
   --duration-fast: 120ms;
@@ -61,6 +66,8 @@
   --container-site: 1280px;
   --container-prose: 42rem;
   --container-lede: 34rem;
+  /* Vertical rhythm: sections are separated by whitespace, not rules (site directions, round 2). */
+  --spacing-section: 6rem;
 }
 
 @theme inline {

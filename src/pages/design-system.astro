@@ -1,7 +1,7 @@
 ---
 // Design-system preview. Not linked from the nav. Shows every token, component variant and
 // section pattern with sample content. Check this page after any change to src/components,
-// src/sections or src/styles.
+// src/sections or src/styles. The system is the one decided in docs/site-directions.md (round 2).
 import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
 import Link from "../components/Link.astro";
@@ -16,8 +16,10 @@ import FeatureGrid from "../sections/FeatureGrid.astro";
 import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
 import MemberProfiles from "../sections/MemberProfiles.astro";
 import ProjectShowcase from "../sections/ProjectShowcase.astro";
+import ProjectReel from "../components/ProjectReel.vue";
+import { PROJECTS } from "../data/projects";
 import CTA from "../sections/CTA.astro";
-import { MEMBERS } from "../data/members";
+import { MEMBERS, spreadMembers } from "../data/members";
 import type { Event, Feature } from "../data/types";
 import "../campaigns/example/theme.css";
 
@@ -47,25 +49,27 @@ const motion = [
 ];
 
 const events: Event[] = [
-  { date: "Mon, Sep 28", title: "Meet the Chapter", time: "7–9 PM", location: "De Neve Auditorium", attire: "Casual" },
-  { date: "Tue, Sep 29", title: "Social Night", time: "7–9 PM", location: "Pauley Pavilion", attire: "Casual" },
-  { date: "Wed, Sep 30", title: "Professional Night", time: "7–9 PM", location: "Bruin Viewpoint Room", attire: "Business professional", inviteOnly: true },
-  { date: "Fri, Oct 2", title: "Final Interviews", inviteOnly: true },
+  { date: "Mon · Sep 28", title: "Meet the Chapter", time: "7–9 PM", location: "De Neve Auditorium" },
+  { date: "Tue · Sep 29", title: "Social Night", time: "7–9 PM", location: "Pauley Pavilion" },
+  { date: "Wed · Sep 30", title: "Professional Night", time: "7–9 PM", location: "Bruin Viewpoint Room", attire: "Business professional", inviteOnly: true },
+  { date: "Thu · Oct 1", title: "Coffee Chats", time: "7–9 PM", location: "Engineering IV Patio", inviteOnly: true },
 ];
 const features: Feature[] = [
   { figure: "$1.2B+", title: "Raised by alumni", body: "Total funding across alumni-founded companies." },
   { figure: "6", title: "Y Combinator alumni", body: "Members who went through YC after SEP." },
   { figure: "30+", title: "Companies", body: "Where alumni have started their careers." },
 ];
-
+const label = "px-4 pt-3 text-xs text-muted";
+const frame = "mx-4 mt-6 rounded-lg border border-dashed border-line";
 ---
 
 <Base title="Design system" description="Component and token preview for the SEP at UCLA site.">
   <div class="mx-auto max-w-site px-4 pt-12">
-    <Heading level={1} size="xl" eyebrow="Internal">Design system</Heading>
+    <Heading level={1} size="display">Design system</Heading>
     <p class="mt-3 max-w-prose text-muted">
       Every token, component and section with sample content. Check this page after changing anything in
-      <code>src/components</code>, <code>src/sections</code> or <code>src/styles</code>. See DESIGN.md for the reasoning.
+      <code>src/components</code>, <code>src/sections</code> or <code>src/styles</code>. See DESIGN.md for the reasoning
+      and docs/site-directions.md for how the system was chosen.
     </p>
     <nav aria-label="Sections" class="mt-6 flex flex-wrap gap-4 text-sm">
       <Link href="#tokens">Tokens</Link>
@@ -77,9 +81,9 @@ const features: Feature[] = [
 
   <!-- ============================ TOKENS ============================ -->
   <section id="tokens" class="mx-auto max-w-site px-4 pt-16">
-    <SectionHeader id="tokens-title" title="Tokens" subtitle="Defined in src/styles/tokens.css." />
+    <SectionHeader id="tokens-title" title="Tokens" subtitle="Defined in src/styles/tokens.css." size="title" />
 
-    <h3 class="mt-8 font-semibold">Semantic colors (components use only these)</h3>
+    <h3 class="mt-8 font-medium">Semantic colors (components use only these)</h3>
     <ul class="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-7">
       {semantic.map(([name, cls]) => (
         <li>
@@ -90,7 +94,7 @@ const features: Feature[] = [
       ))}
     </ul>
 
-    <h3 class="mt-8 font-semibold">Primitives (reference only; never use directly in components)</h3>
+    <h3 class="mt-8 font-medium">Primitives (reference only; never use directly in components)</h3>
     <ul class="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-5">
       {primitives.map(([name, cls]) => (
         <li>
@@ -100,19 +104,20 @@ const features: Feature[] = [
       ))}
     </ul>
 
-    <h3 class="mt-8 font-semibold">Type scale</h3>
-    <div class="mt-3 space-y-4">
-      <Heading level={2} size="display">Display</Heading>
-      <Heading level={2} size="xl">Extra large</Heading>
-      <Heading level={2} size="lg">Large</Heading>
-      <Heading level={2} size="md">Medium</Heading>
-      <Heading level={2} size="sm">Small</Heading>
-      <p class="text-lg">Lede text, 18px.</p>
+    <h3 class="mt-8 font-medium">Type scale: six steps, all at weight 500</h3>
+    <div class="mt-3 space-y-6">
+      <Heading level={2} size="giant">Giant, the closing.</Heading>
+      <Heading level={2} size="display">Display, a section opens.</Heading>
+      <Heading level={2} size="title">Title, a class or a company.</Heading>
+      <Heading level={2} size="statement">Statement, a list row or a lede.</Heading>
+      <Heading level={2} size="md">Medium, a card title.</Heading>
+      <Heading level={2} size="sm">Small, a label that is content.</Heading>
+      <p class="text-lg text-muted">Lede, 18px, muted.</p>
       <p>Body text, 16px. <Link href="#">A default link</Link> and <Link href="#" variant="arrow">an arrow link</Link>.</p>
-      <p class="text-sm text-muted">Meta text, 14px, muted.</p>
+      <p class="text-[0.9375rem] text-muted">Meta text, 15px, muted.</p>
     </div>
 
-    <h3 class="mt-8 font-semibold">Spacing</h3>
+    <h3 class="mt-8 font-medium">Spacing: a 4px unit; sections are 6rem apart (--spacing-section), with no rule between them</h3>
     <ul class="mt-3 flex flex-wrap items-end gap-4">
       {spacing.map((n) => (
         <li class="text-center">
@@ -122,9 +127,9 @@ const features: Feature[] = [
       ))}
     </ul>
 
-    <h3 class="mt-8 font-semibold">Radius</h3>
+    <h3 class="mt-8 font-medium">Radius: 8px images, 12px wells, pill buttons; tiles are square</h3>
     <ul class="mt-3 flex gap-4">
-      {["rounded-sm", "rounded-md", "rounded-lg", "rounded-full"].map((r) => (
+      {["rounded-none", "rounded-sm", "rounded-md", "rounded-full"].map((r) => (
         <li class="text-center">
           <div class:list={["h-12 w-12 border border-ink", r]}></div>
           <p class="mt-1 text-xs text-muted">{r}</p>
@@ -132,7 +137,13 @@ const features: Feature[] = [
       ))}
     </ul>
 
-    <h3 class="mt-8 font-semibold">Motion</h3>
+    <h3 class="mt-8 font-medium">Rules: hairlines separate the rows of a list and the footer from the page, nothing else</h3>
+    <ul class="mt-3 divide-y divide-line border-y border-line">
+      <li class="py-3">A row of a list</li>
+      <li class="py-3">Another row</li>
+    </ul>
+
+    <h3 class="mt-8 font-medium">Motion</h3>
     <ul class="mt-3 grid gap-2 text-sm sm:grid-cols-2">
       {motion.map(([name, value]) => (
         <li class="flex justify-between border-b border-line py-1"><code>{name}</code><span class="text-muted">{value}</span></li>
@@ -144,9 +155,9 @@ const features: Feature[] = [
 
   <!-- ========================== COMPONENTS ========================== -->
   <section id="components" class="mx-auto max-w-site px-4 pt-16">
-    <SectionHeader id="components-title" title="Components" subtitle="Defined in src/components." />
+    <SectionHeader id="components-title" title="Components" subtitle="Defined in src/components." size="title" />
 
-    <h3 class="mt-8 font-semibold">Button — pills, variants × sizes, plus disabled</h3>
+    <h3 class="mt-8 font-medium">Button — pills, variants × sizes, plus disabled</h3>
     <div class="mt-3 space-y-3">
       {(["sm", "md", "lg"] as const).map((size) => (
         <p class="flex flex-wrap items-center gap-3">
@@ -160,110 +171,137 @@ const features: Feature[] = [
       <p class="text-sm text-muted">Tab to a button to see the shared focus-visible outline.</p>
     </div>
 
-    <h3 class="mt-8 font-semibold">EventCard — card and row</h3>
-    <div class="mt-3 grid gap-6 md:grid-cols-2">
-      <EventCard {...events[2]} href="#" />
-      <div class="rounded-lg border border-dashed border-line p-5"><EventCard {...events[2]} variant="row" /></div>
-    </div>
+    <h3 class="mt-8 font-medium">EventCard — tile (ink and alt tones, in a two-pixel grid) and row</h3>
+    <ol class="mt-3 grid grid-cols-2 gap-0.5 md:grid-cols-4">
+      <li class="contents"><EventCard {...events[0]} tone="ink" /></li>
+      <li class="contents"><EventCard {...events[1]} tone="alt" /></li>
+      <li class="contents"><EventCard {...events[2]} tone="ink" href="#" /></li>
+      <li class="contents"><EventCard {...events[3]} tone="alt" /></li>
+    </ol>
+    <ol class="mt-6 divide-y divide-line border-y border-line">
+      <li><EventCard {...events[2]} variant="row" /></li>
+      <li><EventCard {...events[3]} variant="row" href="#" /></li>
+    </ol>
 
-    <h3 class="mt-8 font-semibold">Media — ratios</h3>
-    <div class="mt-3 grid grid-cols-2 gap-4 md:grid-cols-4">
+    <h3 class="mt-8 font-medium">Media — ratios</h3>
+    <div class="mt-3 grid grid-cols-2 gap-4 md:grid-cols-5">
       <Media ratio="video" caption="video" />
       <Media ratio="square" caption="square" />
-      <Media ratio="portrait" caption="portrait" />
-      <Media ratio="wide" caption="wide" />
+      <Media ratio="portrait" caption="portrait (4:5)" />
+      <Media ratio="landscape" caption="landscape (4:3)" />
       <Media ratio="square" caption="placeholder label" placeholder="Candid photo: pending" />
     </div>
 
-    <h3 class="mt-8 font-semibold">MemberCard — filled, with role, placeholder (directory lays them 2 / 3 / 4 across)</h3>
-    <ul class="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
+    <h3 class="mt-8 font-medium">MemberCard — filled, with role, placeholder (the strip lays them 3 / 6 across)</h3>
+    <ul class="mt-3 grid grid-cols-3 gap-4 md:grid-cols-6">
       <MemberCard member={MEMBERS[0]} />
       <MemberCard member={MEMBERS[1]} role="VP Recruitment" />
       <MemberCard role="President" />
     </ul>
 
-    <h3 class="mt-8 font-semibold">Nav and Footer</h3>
-    <p class="mt-2 text-sm text-muted">Rendered once per page by the Base layout; see the top and bottom of this page.</p>
+    <h3 class="mt-8 font-medium">Nav, Footer and Curtain</h3>
+    <p class="mt-2 text-sm text-muted">Nav and Footer are rendered once per page by the Base layout; see the top and bottom of this page. The page is a sheet: scroll to the end to see it lift off the pinned footer and the wordmark. The Curtain (the opener the sheet slides over, with the header floating in its ink) is on the homepage only; it cannot be previewed inside another page.</p>
   </section>
 
   <!-- =========================== SECTIONS =========================== -->
   <div id="sections" class="mx-auto mt-16 max-w-site px-4">
-    <SectionHeader id="sections-title" title="Section patterns" subtitle="Defined in src/sections. Each is shown with sample content and outlined." />
+    <SectionHeader id="sections-title" title="Section patterns" subtitle="Defined in src/sections. Each is shown with sample content and outlined." size="title" />
   </div>
 
-  <div class="mx-4 rounded-lg border border-dashed border-line">
-    <p class="px-4 pt-3 text-xs text-muted">Hero · left, with actions</p>
-    <Hero title="Find your future." eyebrow="Fall 2026 recruitment">
-      One sentence that frames the campaign for a prospective member and sets the tone.
+  <div class={frame}>
+    <p class={label}>Hero · left, with actions (the chapter pages' opener)</p>
+    <Hero title="People">
+      One sentence that frames the page for a prospective member and sets the tone.
       <Fragment slot="actions">
-        <Button href="#">Apply now</Button>
+        <Button href="#">Apply to SEP</Button>
         <Button href="#" variant="secondary">See the schedule</Button>
       </Fragment>
     </Hero>
   </div>
 
-  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
-    <p class="px-4 pt-3 text-xs text-muted">Hero · with media</p>
-    <Hero title="Start your fire." eyebrow="Fall 2026 recruitment">
+  <div class={frame}>
+    <p class={label}>Hero · centred, giant</p>
+    <Hero title="Alumni" align="center" size="giant">
       With a media slot the hero becomes two columns on desktop and stacks on mobile.
-      <Fragment slot="actions"><Button href="#">Apply now</Button></Fragment>
-      <Media slot="media" ratio="square" />
     </Hero>
   </div>
 
-  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
-    <p class="px-4 pt-3 text-xs text-muted">EditorialSplit · reverse</p>
-    <EditorialSplit id="ds-split" title="What a week looks like" eyebrow="The experience" reverse>
-      <p>Body copy goes in the default slot. Several paragraphs are fine; the column is capped at prose width.</p>
+  <div class={frame}>
+    <p class={label}>RecruitmentTimeline · tiles (default) with the closing line and action in the slot</p>
+    <RecruitmentTimeline id="ds-timeline" title="Come meet us." subtitle="Get to know our people, hear what we've been working on, and see where you might fit in." events={events}>
+      <span>Applications close Sep 29, 11:30 PM.</span>
+      <Button href="#">Apply to SEP</Button>
+    </RecruitmentTimeline>
+  </div>
+
+  <div class={frame}>
+    <p class={label}>RecruitmentTimeline · rows</p>
+    <RecruitmentTimeline id="ds-timeline-rows" title="Recruitment week" events={events} layout="rows" />
+  </div>
+
+  <div class={frame}>
+    <p class={label}>EditorialSplit · title left, copy right, a full-width band below</p>
+    <EditorialSplit id="ds-split" title="Get carried away by the things you love.">
+      <p>Body copy goes in the default slot. Several paragraphs are fine; the column is capped at the lede width.</p>
+      <p>SEP brings these people together.</p>
+      <ul slot="below" class="grid grid-cols-3 gap-4">
+        <Media ratio="portrait" placeholder="Candid photo" />
+        <Media ratio="portrait" placeholder="Candid photo" />
+        <Media ratio="portrait" placeholder="Candid photo" />
+      </ul>
+    </EditorialSplit>
+  </div>
+
+  <div class={frame}>
+    <p class={label}>EditorialSplit · with media, reverse</p>
+    <EditorialSplit id="ds-split-media" title="What a week looks like" reverse>
+      <p>With a media slot the body sits under the title and the media takes the other column.</p>
       <p><Link href="#" variant="arrow">A follow-up link</Link></p>
       <Media slot="media" ratio="video" />
     </EditorialSplit>
   </div>
 
-  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
-    <p class="px-4 pt-3 text-xs text-muted">FeatureGrid · 3 columns with figures</p>
+  <div class={frame}>
+    <p class={label}>FeatureGrid · 3 columns with figures</p>
     <FeatureGrid id="ds-features" title="By the numbers" items={features} />
   </div>
 
-  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
-    <p class="px-4 pt-3 text-xs text-muted">RecruitmentTimeline</p>
-    <RecruitmentTimeline id="ds-timeline" title="Recruitment week" subtitle="Applications due Sep 29, 11:30 PM." events={events}>
-      <Button href="#">Apply</Button>
-    </RecruitmentTimeline>
+  <div class={frame}>
+    <p class={label}>MemberProfiles · the strip, limit 12, with the link to everyone</p>
+    <MemberProfiles id="ds-members" title="Who's in the room" members={spreadMembers(12)} moreHref="/people" moreLabel="Everyone" />
   </div>
 
-  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
-    <p class="px-4 pt-3 text-xs text-muted">MemberProfiles · limit 6, with more link</p>
-    <MemberProfiles id="ds-members" title="Meet the recruitment team" members={MEMBERS} limit={6} moreHref="/people" />
+  <div class={frame}>
+    <p class={label}>ProjectShowcase · rows (default): numbered, a thumbnail, the title at the statement step</p>
+    <ProjectShowcase id="ds-projects" title="What we're building." subtitle="Things members are putting into the world." projects={PROJECTS.slice(0, 4)}>
+      <Button href="/building" variant="secondary">Everything we're building</Button>
+    </ProjectShowcase>
   </div>
 
-  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
-    <p class="px-4 pt-3 text-xs text-muted">ProjectShowcase · member-made work as evidence, 4 columns, image placeholders</p>
-    <ProjectShowcase
-      id="ds-projects"
-      title="What we’re building."
-      subtitle="Things members are putting into the world."
-      projects={[
-        { title: "[Startup or venture]", byline: "Founded by [member]", outcome: "[Specific outcome]", imageNote: "Product photo" },
-        { title: "[Music event]", byline: "Created by [member]", outcome: "[Specific outcome]", imageNote: "Event photo" },
-        { title: "[Design project]", byline: "Designed by [member]", outcome: "[Specific outcome]", imageNote: "Lookbook" },
-        { title: "[Film]", byline: "Produced by [member]", outcome: "[Specific outcome]", imageNote: "Still" },
-      ]}
-    />
+  <div class={frame}>
+    <p class={label}>ProjectShowcase · grid, 4 columns</p>
+    <ProjectShowcase id="ds-projects-grid" title="What we're building." projects={PROJECTS.slice(0, 4)} layout="grid" />
   </div>
 
-  <div class="mx-4 mt-6 rounded-lg border border-dashed border-line">
-    <p class="px-4 pt-3 text-xs text-muted">CTA · plain and accent tones</p>
-    <CTA id="ds-cta-1" title="Ready to apply?" body="Applications close Sep 29." primary={{ href: "#", label: "Apply now" }} secondary={{ href: "#", label: "Ask a question" }} />
-    <div class="px-4 pb-4"><CTA id="ds-cta-2" title="Ready to apply?" tone="accent" primary={{ href: "#", label: "Apply now" }} /></div>
+  <div class={frame}>
+    <p class={label}>ProjectReel · the Building page's looping reel (Vue): wheel, drag or arrow keys move it, click a row to jump, the band tracks progress</p>
+    <div class="m-4 h-[80vh] overflow-hidden rounded-md">
+      <ProjectReel client:visible projects={PROJECTS} title="What we're building." subtitle="Things members are putting into the world." headingId="ds-reel-title" />
+    </div>
+  </div>
+
+  <div class={frame}>
+    <p class={label}>CTA · giant (default) with a note, and display</p>
+    <CTA id="ds-cta-1" title="Start somewhere." body="Whether you're pursuing something you love or still figuring out what that is, we'd love to meet you." primary={{ href: "#", label: "Apply to SEP" }} secondary={{ href: "#", label: "See the schedule" }} note="Applications close Sep 29, 11:30 PM." />
+    <CTA id="ds-cta-2" title="Want to meet them?" primary={{ href: "#", label: "Apply to SEP" }} size="display" />
   </div>
 
   <!-- =========================== THEMING ============================ -->
   <section id="theming" class="mx-auto max-w-site px-4 pt-16">
-    <SectionHeader id="theming-title" title="Theming" subtitle="The same components under src/campaigns/example/theme.css. Only semantic variables changed." />
+    <SectionHeader id="theming-title" title="Theming" subtitle="The same components under src/campaigns/example/theme.css. Only semantic variables changed." size="title" />
   </section>
   <div data-theme="example" class="mx-4 rounded-lg bg-surface text-ink">
-    <Hero title="Same system, different cycle." eyebrow="Example campaign">
+    <Hero title="Same system, different cycle.">
       This block is wrapped in <code>data-theme="example"</code>. Surface, ink, accent and the display font come from the theme file; nothing in the components changed.
       <Fragment slot="actions">
         <Button href="#">Primary</Button>
@@ -272,6 +310,6 @@ const features: Feature[] = [
       </Fragment>
     </Hero>
     <FeatureGrid id="ds-themed-features" items={features} />
-    <div class="px-4 pb-6"><EventCard {...events[0]} href="#" /></div>
+    <div class="grid grid-cols-2 gap-0.5 px-4 pb-6"><EventCard {...events[0]} tone="ink" /><EventCard {...events[1]} /></div>
   </div>
 </Base>

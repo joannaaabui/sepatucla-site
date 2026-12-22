@@ -1,5 +1,12 @@
-// START YOUR FIRE — approved campaign copy from the creative brief. Do not paraphrase the locked lines.
-import type { Action } from "../../data/types";
+// START YOUR FIRE — approved campaign copy, transcribed from docs/website-copy.md (approved 2026-12-22).
+// Do not paraphrase the locked lines; change the doc first, then this file.
+import type { Action, Event, Project } from "../../data/types";
+
+/** A candid for the homepage: the image, its crop, and the shot the approved copy asked for (website-copy.md
+ *  §03 and §05). Until the photo shoot, the images are frames from the chapter's own reel
+ *  (public/campaign/start-your-fire/frames); the brief is what replaces each one. */
+export interface Candid { src: string; pos: string; brief: string }
+const FRAMES = "/campaign/start-your-fire/frames/";
 
 export const CAMPAIGN = {
   slug: "start-your-fire",
@@ -16,40 +23,67 @@ export const CAMPAIGN = {
     "There is still so much you haven't discovered.",
     "Pursue your interests unapologetically.",
   ],
-  cta: { href: "https://airtable.com/appSnX1iSjVDpRnfu/pagx7m7xtSaUQWM4S/form", label: "Rush SEP" } as Action,
-  secondaryCta: { href: "/recruitment", label: "See the schedule" } as Action,
-  // TODO: confirm dates for this cycle. Fall 2026 dates from the current site, for layout only.
-  dates: { applicationsDue: "Sep 29, 11:30 PM", eventsRange: "Sep 28 – Oct 2" },
+  // One primary label everywhere (website-copy.md, Global) and one secondary label; the secondary
+  // points at the homepage schedule from other pages, and at /recruitment from the nav.
+  cta: { href: "https://airtable.com/appSnX1iSjVDpRnfu/pagx7m7xtSaUQWM4S/form", label: "Apply to SEP" } as Action,
+  secondaryCta: { href: "/#rush", label: "See the schedule" } as Action,
+  // Fall 2026 (docs/creative-brief.md, Dates).
+  dates: { applicationsDue: "Sep 29, 11:30 PM", eventsRange: "Sep 28 – Oct 1" },
   positioning: "A professional fraternity at UCLA for people with more than one thing going on.",
 };
 
-// Homepage: six sections, one idea — SEP is people who are genuinely excited about what they do,
-// and who make each other's lives more interesting. Visitor motivations: aspiration, belonging, action.
-// Everything in [brackets] is a placeholder to replace with verified SEP assets before publishing.
-import type { Event, Project } from "../../data/types";
+/** The four rush nights (website-copy.md §02; the chapter's announcement of 2026-09-22). One source for the
+ *  hero's stack (title + short date) and the timeline (day-first date, time, place, entry). */
+export const RUSH_NIGHTS = [
+  { day: "Mon", date: "Sep 28", title: "Meet the Chapter", time: "7–9 PM", location: "De Neve Auditorium", inviteOnly: false },
+  { day: "Tue", date: "Sep 29", title: "Social Night", time: "7–9 PM", location: "Pauley Pavilion", inviteOnly: false },
+  { day: "Wed", date: "Sep 30", title: "Professional Night", time: "7–9 PM", location: "Bruin Viewpoint Room", inviteOnly: true },
+  { day: "Thu", date: "Oct 1", title: "Coffee Chats", time: "7–9 PM", location: "Engineering IV Patio", inviteOnly: true },
+];
 
+const EVENTS: Event[] = RUSH_NIGHTS.map(({ day, date, title, time, location, inviteOnly }) => ({
+  date: `${day} · ${date}`,
+  title,
+  time,
+  location,
+  inviteOnly,
+}));
+
+/** The kinetic hero (Joanna's final cut, 2026-12-22; built in KineticHero.astro from the kinetic exploration).
+ *  The locked headline is set with a star in place of the full stop; the nights are the four event titles with
+ *  their dates; the labels are Joanna's shortened "Apply" and "See schedule" (website-copy.md §01, 2026-12-22).
+ *  No eyebrow, lede or event line: the stack is the whole hero. */
+export const HERO = {
+  title: "START YOUR FIRE",
+  nights: RUSH_NIGHTS.map(({ title, date }) => ({ title, date })),
+  nightsHref: "#rush",
+  primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
+  secondary: { href: "#rush", label: "See schedule" } as Action,
+  /** The chapter's reel: an 8 s, 480 px stand-in capture (seconds 29.5–37.5) until the real export lands. */
+  reel: { src: "/campaign/start-your-fire/rush.webm", poster: "/campaign/start-your-fire/rush-poster.jpg" },
+};
+
+// Homepage: six sections, one idea — SEP is people who are genuinely excited about what they do,
+// and who make each other's lives more interesting. Event first, then the chapter.
+// Everything in [brackets] is a placeholder to replace with verified SEP assets before publishing.
 export const HOMEPAGE = {
   navCta: { href: CAMPAIGN.cta.href, label: "Apply to SEP" } as Action,
 
+  // §01 as approved: the kinetic hero renders only the stack (HERO above), but these rows are approved copy
+  // and the explorations read them, so they stay transcribed here.
   hero: {
-    eyebrow: "Sigma Eta Pi · UCLA",
-    lede: "UCLA's entrepreneurship fraternity for curious minds, ambitious creators and people excited by what's possible.",
+    eyebrow: "Sigma Eta Pi · UCLA · Fall rush",
+    eventLine: `${CAMPAIGN.dates.eventsRange} · Applications close ${CAMPAIGN.dates.applicationsDue}`,
+    lede: "UCLA's entrepreneurship fraternity, for founders, musicians, designers and people who haven't decided yet.",
     primary: { href: CAMPAIGN.cta.href, label: "Apply to SEP" } as Action,
-    secondary: { href: "#rush", label: "Explore rush week" } as Action,
-    photo: "Candid photo: a gathering, direct flash, people mid-conversation",
+    secondary: { href: "#rush", label: "See the schedule" } as Action,
+    indexHeading: "Who's in the room",
   },
 
   rush: {
-    eyebrow: `Recruitment · ${CAMPAIGN.dates.eventsRange}`,
     title: "Come meet us.",
     body: "Get to know our people, hear what we've been working on, and see where you might fit in.",
-    // TODO: real events for this cycle. Day-first dates keep the list scannable on mobile.
-    events: [
-      { date: "Mon · [date]", title: "[Recruitment event]", time: "[Time]", location: "[Location]" },
-      { date: "Tue · [date]", title: "[Recruitment event]", time: "[Time]", location: "[Location]" },
-      { date: "Wed · [date]", title: "[Recruitment event]", time: "[Time]", location: "[Location]" },
-      { date: "Thu · [date]", title: "[Recruitment event]", time: "[Time]", location: "[Location]" },
-    ] as Event[],
+    events: EVENTS,
     closes: `Applications close ${CAMPAIGN.dates.applicationsDue}.`,
   },
 
@@ -60,16 +94,16 @@ export const HOMEPAGE = {
       "SEP brings these people together.",
     ],
     photos: [
-      "Candid photo: a member at a studio desk, sketches everywhere",
-      "Candid photo: a DJ set in a small room, crowd lit by one light",
-      "Candid photo: a pop-up storefront, members in the doorway",
-    ],
+      { src: FRAMES + "candid-guitars.jpg", pos: "50% 62%", brief: "Candid photo: a member at a studio desk, sketches everywhere" },
+      { src: FRAMES + "candid-beach.jpg", pos: "50% 78%", brief: "Candid photo: a DJ set in a small room, crowd lit by one light" },
+      { src: FRAMES + "candid-flash.jpg", pos: "50% 52%", brief: "Candid photo: a pop-up storefront, members in the doorway" },
+    ] as Candid[],
   },
 
   work: {
     title: "What we're building.",
     subtitle: "Take a look at the things our members are putting into the world.",
-    // TODO: four real, verified examples. Member-made work first; employers and milestones can go below.
+    // Placeholders until Joanna supplies the four cards (needed by 2026-12-29); ships labelled if missed.
     projects: [
       { title: "[Startup or venture name]", byline: "Founded by [member name]", outcome: "[Specific accomplishment or project outcome]", imageNote: "Product or team photo" },
       { title: "[Music collective or event]", byline: "Created by [member name]", outcome: "[Specific accomplishment or project outcome]", imageNote: "Photo from the event" },
@@ -83,21 +117,35 @@ export const HOMEPAGE = {
     paragraphs: [
       CAMPAIGN.promise,
       "Get introduced to something you never thought you'd love. Bring someone along to the things you do.",
-      "There's still so much to discover.",
+      CAMPAIGN.supporting[3], // There is still so much you haven't discovered.
     ],
+    // The strip of faces under "Who's in the room" is real members (members.ts); these are the candids the
+    // shoot owes the section, kept as the shot list.
     photos: [
-      "Candid photo: two members laughing, flash, slightly blurred",
-      "Candid photo: a group on a late-night walk",
-      "Candid photo: someone showing a friend their work on a phone",
-      "Candid photo: a kitchen table covered in a project",
-    ],
+      { src: FRAMES + "candid-flash.jpg", pos: "50% 52%", brief: "Candid photo: two members laughing, flash, slightly blurred" },
+      { src: FRAMES + "candid-beach.jpg", pos: "50% 78%", brief: "Candid photo: a group on a late-night walk" },
+      { src: FRAMES + "candid-table.jpg", pos: "50% 50%", brief: "Candid photo: someone showing a friend their work on a phone" },
+      { src: FRAMES + "candid-guitars.jpg", pos: "50% 62%", brief: "Candid photo: a kitchen table covered in a project" },
+    ] as Candid[],
+    indexHeading: "Who's in the room",
+    more: { href: "/people", label: "Everyone" } as Action,
   },
 
   finalCta: {
     title: "Start somewhere.",
     body: "Whether you're pursuing something you love or still figuring out what that is, we'd love to meet you.",
     primary: { href: CAMPAIGN.cta.href, label: "Apply to SEP" } as Action,
-    secondary: { href: "#rush", label: "View rush schedule" } as Action,
+    secondary: { href: "#rush", label: "See the schedule" } as Action,
     closes: `Applications close ${CAMPAIGN.dates.applicationsDue}.`,
   },
+};
+
+// /recruitment: the kinetic stack on the dark field as the opener, then the same schedule and application
+// details as the homepage (website-copy.md §02 and §06); no copy of its own.
+export const RECRUITMENT = {
+  title: "Recruitment",
+  description: `Rush week ${CAMPAIGN.dates.eventsRange}. ${HOMEPAGE.rush.closes}`,
+  hero: { ...HERO, reel: undefined },
+  rush: HOMEPAGE.rush,
+  finalCta: HOMEPAGE.finalCta,
 };

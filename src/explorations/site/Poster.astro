@@ -1,0 +1,159 @@
+---
+// Direction 3, Poster: bands. Each section is a full-bleed poster in one of the campaign's fields, with a Clash
+// Display headline at 8vw, and a tape of the schedule across the orange band.
+import Frame from "./Frame.astro";
+import KineticHero from "../../campaigns/start-your-fire/KineticHero.astro";
+import { ORG, NAV, APPLY, HERO, HOMEPAGE, RUSH_NIGHTS, candid, pickMembers } from "./shared";
+const { rush, positioning, work, community, finalCta } = HOMEPAGE;
+const members = pickMembers(12);
+const tape = RUSH_NIGHTS.map((e) => `${e.title} · ${e.day} ${e.date} · ${e.location}`).join("  ✦  ") + "  ✦  ";
+---
+
+<Frame slug="poster">
+  <div class="d" data-theme="start-your-fire">
+    <header class="top">
+      <div class="wrap bar">
+        <a href="/" class="word" aria-label="Sigma Eta Pi at UCLA, home">{ORG.name}</a>
+        <nav aria-label="Site">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+        <a href={APPLY.href} class="block">{APPLY.label}</a>
+      </div>
+    </header>
+
+    <KineticHero title={HERO.title} nights={HERO.nights} primary={HERO.primary} secondary={HERO.secondary} reel={HERO.reel} />
+
+    <main>
+      <section class="band orange" id="rush" aria-labelledby="rush-t">
+        <div class="tape" aria-hidden="true"><span>{tape}{tape}</span></div>
+        <div class="wrap">
+          <h2 id="rush-t" class="h">{rush.title}</h2>
+          <p class="lede">{rush.body}</p>
+          <ol class="nights">
+            {RUSH_NIGHTS.map((e) => (
+              <li>
+                <span class="date">{e.day}<br />{e.date}</span>
+                <span class="t">{e.title}</span>
+                <span class="meta">{e.time} · {e.location}{e.inviteOnly && " · Invite only"}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="after"><span>{rush.closes}</span><a href={APPLY.href} class="block dark">{APPLY.label}</a></p>
+        </div>
+      </section>
+
+      <section class="band white" aria-labelledby="pos-t">
+        <div class="wrap">
+          <h2 id="pos-t" class="h">{positioning.title}</h2>
+          <div class="copy">{positioning.paragraphs.map((p) => <p>{p}</p>)}</div>
+        </div>
+        <img class="full" src={candid(0).src} alt="" style={`object-position:${candid(0).pos}`} />
+      </section>
+
+      <section class="band black" aria-labelledby="work-t">
+        <div class="wrap">
+          <h2 id="work-t" class="h">{work.title}</h2>
+          <p class="lede">{work.subtitle}</p>
+          <ul class="work">
+            {work.projects.map((p, i) => (
+              <li>
+                <img src={candid((i + 1)).src} alt="" style={`object-position:${candid((i + 1)).pos}`} />
+                <span class="over"><span class="t">{p.title}</span><span class="meta">{p.byline}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="band cream" aria-labelledby="room-t">
+        <div class="wrap">
+          <h2 id="room-t" class="h">{community.title}</h2>
+          <p class="lede">{community.paragraphs[0]}</p>
+          <ul class="faces">{members.map((m) => <li><img src={m.photo} alt={m.name} loading="lazy" /></li>)}</ul>
+          <p class="after"><span>{community.paragraphs[2]}</span><a href="/people" class="block">{ORG.indexHeading}</a></p>
+        </div>
+      </section>
+
+      <section class="band red" aria-labelledby="cta-t">
+        <div class="wrap">
+          <h2 id="cta-t" class="h giant">{finalCta.title}</h2>
+          <p class="lede">{finalCta.body}</p>
+          <p class="actions"><a href={finalCta.primary.href} class="block cream">{finalCta.primary.label}</a><span>{finalCta.closes}</span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="band black foot">
+      <div class="wrap foot-row">
+        <nav aria-label="Footer">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+        <a href={`mailto:${ORG.email}`}>{ORG.email}</a>
+        <span>© {new Date().getFullYear()} {ORG.name} at {ORG.campus}</span>
+      </div>
+      <p class="word-giant" aria-hidden="true">SIGMA ETA PI</p>
+    </footer>
+  </div>
+</Frame>
+
+<style>
+  .d { background: var(--fire-black); color: var(--fire-cream); font: 500 1rem/1.5 "Switzer", "Geist", system-ui, sans-serif; letter-spacing: -0.005em; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+  a { color: inherit; text-decoration: none; }
+  .h { margin: 0; font-family: "Clash Display", "Geist", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; line-height: .92; font-size: clamp(3rem, 8vw, 8rem); }
+  .h.giant { font-size: clamp(4rem, 13vw, 13rem); }
+  .lede { max-width: 36rem; margin: 1.5rem 0 0; font-size: 1.25rem; line-height: 1.35; }
+  .copy { max-width: 36rem; margin: 2rem 0 0; display: grid; gap: 1rem; font-size: 1.25rem; line-height: 1.35; }
+  .copy p { margin: 0; }
+  .block { display: inline-flex; align-items: center; padding: .625rem 1.25rem; font-family: "Clash Display", sans-serif; font-weight: 500; font-size: 1.25rem; text-transform: uppercase; line-height: 1; background: var(--fire-vermilion); color: var(--fire-cream); white-space: nowrap; }
+  .block:hover { background: var(--fire-burgundy); }
+  .block.dark { background: var(--fire-burgundy); } .block.dark:hover { background: var(--fire-black); }
+  .block.cream { background: var(--fire-cream); color: var(--fire-vermilion); } .block.cream:hover { background: #fff; }
+  .after, .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 3rem 0 0; font-size: 1.125rem; }
+  .actions { justify-content: flex-start; gap: 1.5rem; }
+  .meta { opacity: .8; }
+
+  .top { position: sticky; top: 2.25rem; z-index: 10; background: var(--fire-black); color: var(--fire-cream); }
+  .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 3.75rem; }
+  .bar nav { display: flex; gap: 1.25rem; margin-left: auto; font-size: .9375rem; }
+  .bar nav a:hover { color: var(--fire-amber); }
+  .bar .block { font-size: 1rem; padding: .5rem 1rem; }
+  .word { font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 1.125rem; text-transform: uppercase; letter-spacing: -0.01em; }
+  @media (max-width: 640px) { .bar nav { display: none; } }
+
+  .band { padding: 6rem 0; }
+  .band.orange { background: var(--fire-field); color: var(--fire-brown); padding-top: 0; }
+  .band.white { background: #fff; color: var(--fire-black); padding-bottom: 0; }
+  .band.black { background: var(--fire-black); color: var(--fire-cream); }
+  .band.cream { background: var(--fire-cream); color: var(--fire-black); }
+  .band.red { background: var(--fire-vermilion); color: var(--fire-cream); }
+  .band.white .block { background: var(--fire-black); color: var(--fire-cream); }
+
+  .tape { overflow: hidden; margin-bottom: 5rem; padding: .75rem 0; background: var(--fire-burgundy); color: var(--fire-cream); font-family: "Clash Display", sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.5rem); text-transform: uppercase; white-space: nowrap; }
+  .tape span { display: inline-block; animation: tape 40s linear infinite; }
+  @keyframes tape { to { transform: translateX(-50%); } }
+  .nights { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+  @media (min-width: 768px) { .nights { grid-template-columns: repeat(4, 1fr); } }
+  .nights li { display: grid; gap: .5rem; padding-top: 1rem; border-top: 3px solid var(--fire-brown); }
+  .nights .date { font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 2.5rem; line-height: .95; text-transform: uppercase; }
+  .nights .t { font-size: 1.375rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+  .nights .meta { font-size: .9375rem; }
+
+  .full { display: block; width: 100%; height: clamp(18rem, 55vw, 44rem); object-fit: cover; margin-top: 4rem; }
+
+  .work { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 1024px) { .work { grid-template-columns: repeat(4, 1fr); } }
+  .work li { position: relative; }
+  .work img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+  .over { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: .125rem; padding: 1rem; background: var(--fire-black); }
+  .over .t { font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 1.25rem; text-transform: uppercase; line-height: 1; }
+  .over .meta { font-size: .875rem; }
+
+  .faces { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(3, 1fr); }
+  @media (min-width: 768px) { .faces { grid-template-columns: repeat(6, 1fr); } }
+  .faces img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+
+  .foot { padding: 3rem 0 0; overflow: hidden; }
+  .foot-row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; font-size: .9375rem; }
+  .foot-row nav { display: flex; gap: 1.25rem; }
+  .foot-row span { margin-left: auto; opacity: .7; }
+  .word-giant { margin: 2rem 0 0; font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 17vw; line-height: .78; letter-spacing: -0.02em; text-align: center; white-space: nowrap; color: var(--fire-vermilion); transform: translateY(.16em); }
+
+  @media (prefers-reduced-motion: reduce) { .tape span { animation: none; } }
+</style>

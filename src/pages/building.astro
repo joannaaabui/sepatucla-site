@@ -1,0 +1,25 @@
+---
+// Building: every member project as one looping reel. The interaction is auge-xp.com/works rebuilt
+// on the chapter tokens (src/components/ProjectReel.vue). The page is the reel: it fills the window
+// under the header and takes the wheel, so the shared footer is left off; the header keeps every
+// link and the Apply action. Title and subtitle are the approved §04 copy in docs/website-copy.md;
+// the projects are labelled placeholders until src/data/projects.ts has real ones.
+import Base from "../layouts/Base.astro";
+import ProjectReel from "../components/ProjectReel.vue";
+import { PROJECTS } from "../data/projects";
+---
+
+<Base
+  title="Building"
+  description="The things the members of Sigma Eta Pi at UCLA are putting into the world."
+  footer={false}
+>
+  <ProjectReel
+    client:load
+    projects={PROJECTS}
+    title="What we're building."
+    subtitle="Take a look at the things our members are putting into the world."
+    headingId="building-title"
+    fit="viewport"
+  />
+</Base>

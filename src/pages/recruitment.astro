@@ -1,0 +1,42 @@
+---
+// /recruitment: rush schedule and application details for the current cycle, on the same system as the
+// homepage. The kinetic stack opens the page on the campaign's black field (the ink stays vermilion; no reel),
+// then the schedule tiles and the closing, on the chapter tokens, all from the campaign's content.ts.
+import Base from "../layouts/Base.astro";
+import KineticHero from "../campaigns/start-your-fire/KineticHero.astro";
+import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
+import CTA from "../sections/CTA.astro";
+import Button from "../components/Button.astro";
+import "../campaigns/start-your-fire/theme.css";
+import { CAMPAIGN, HOMEPAGE, RECRUITMENT } from "../campaigns/start-your-fire/content";
+
+const { hero, rush, finalCta } = RECRUITMENT;
+---
+
+<Base title={RECRUITMENT.title} description={RECRUITMENT.description} navCta={HOMEPAGE.navCta}>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin />
+  </Fragment>
+
+  <!-- The opener: the kinetic stack on the dark field -->
+  <div data-theme={CAMPAIGN.slug}>
+    <KineticHero
+      title={hero.title}
+      nights={hero.nights}
+      nightsHref={hero.nightsHref}
+      primary={hero.primary}
+      secondary={hero.secondary}
+      field="dark"
+    />
+  </div>
+
+  <!-- The schedule -->
+  <RecruitmentTimeline id="rush" title={rush.title} subtitle={rush.body} events={rush.events}>
+    <span>{rush.closes}</span>
+    <Button href={CAMPAIGN.cta.href}>{CAMPAIGN.cta.label}</Button>
+  </RecruitmentTimeline>
+
+  <!-- The application -->
+  <CTA id="apply" title={finalCta.title} body={finalCta.body} primary={finalCta.primary} note={finalCta.closes} />
+</Base>

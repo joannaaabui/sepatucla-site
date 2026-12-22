@@ -1,0 +1,110 @@
+---
+// START YOUR FIRE — event-first hero on the flyer palette ("The flyer, pinned up").
+// Joanna's direction (2026-12-22): the hero advertises the recruitment event itself, on the orange grainy
+// field from the social flyers, with the event block where the people index was. Same responsive scheme as
+// Hero.astro: the root is a container and `@5xl:` switches from stacked to two columns. No script.
+// The flyer palette is scoped to this file (local overrides of the --fire-* and semantic variables) so the
+// campaign theme.css is untouched; the proposed token values are in meta.ts for Implementation.
+import { CAMPAIGN, HOMEPAGE } from "../../content";
+import Button from "../../../../components/Button.astro";
+
+// Approved eyebrow is "Sigma Eta Pi · UCLA · Fall rush"; content.ts still carries the shorter draft.
+const EYEBROW = HOMEPAGE.hero.eyebrow.includes("Fall rush") ? HOMEPAGE.hero.eyebrow : `${HOMEPAGE.hero.eyebrow} · Fall rush`;
+const words = CAMPAIGN.headline.split(" ");
+const last = words.length - 1;
+const events = HOMEPAGE.rush.events;
+// Palette sampled from the five flyers. See meta.ts → SHARED_LAYER_NEEDS_EVENT for the theme.css mapping.
+const palette = [
+  "--fire-vermilion:#D74311", "--fire-orange:#F08730", "--fire-amber:#F6A54C", "--fire-burgundy:#5A1F12",
+  "--fire-cream:#FFD7A8", "--fire-brown:#5C3512", "--fire-rule:#B7652E",
+  "--surface:#F08730", "--surface-alt:#F6A54C", "--ink:#5C3512", "--muted:#8A4A1E", "--line:#B7652E",
+  "--accent:#D74311", "--accent-ink:#FFD7A8",
+].join(";");
+---
+
+<section
+  aria-labelledby="re-h"
+  class="@container relative h-full w-full overflow-hidden bg-[var(--fire-orange)] text-[var(--fire-brown)]"
+  style={palette}
+>
+  <!-- The flyer field: orange–amber gradient with heat in the top-right corner and light low-left. -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="background:
+      radial-gradient(ellipse 60% 55% at 12% 70%, var(--fire-amber) 0%, transparent 60%),
+      radial-gradient(ellipse 42% 48% at 108% 32%, #A13119 0%, #B16021 38%, transparent 72%),
+      radial-gradient(ellipse 70% 60% at 60% 110%, #B87E3E 0%, transparent 65%),
+      linear-gradient(160deg, var(--fire-orange) 0%, var(--fire-orange) 50%, #E9964E 100%);"
+  ></div>
+  <!-- heavy analog grain, as on the flyers -->
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 z-20 h-full w-full opacity-[0.22] mix-blend-multiply">
+    <filter id="re-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" /></filter>
+    <rect width="100%" height="100%" filter="url(#re-grain)"></rect>
+  </svg>
+
+  <div class="relative z-10 grid h-full grid-rows-[auto_minmax(0,1fr)] @5xl:grid-cols-[minmax(0,1fr)_560px] @5xl:grid-rows-1">
+    <!-- Words -->
+    <div class="flex flex-col justify-between px-5 pb-5 pt-5 @5xl:px-14 @5xl:pb-12 @5xl:pt-10">
+      <header class="flex items-center justify-between font-['General_Sans'] text-[13px] font-semibold uppercase tracking-[0.2em] @5xl:text-base">
+        <p>{EYEBROW}</p>
+      </header>
+
+      <div class="mt-7 @5xl:mt-0">
+        <!-- Brown, not the flyer's vermilion: vermilion on this field is 1.75:1, brown is 4.16:1. The heat lives in the flame, the dates and the button. -->
+        <h1 id="re-h" class="relative font-['General_Sans'] font-bold text-[80px] uppercase leading-[0.86] tracking-[-0.03em] text-[var(--fire-brown)] @5xl:text-[160px]">
+          <!-- the flame tick that precedes START on the flyers -->
+          <svg aria-hidden="true" viewBox="0 0 24 32" class="absolute -left-4 top-1 h-6 w-4 fill-[var(--fire-vermilion)] @5xl:-left-9 @5xl:top-2 @5xl:h-12 @5xl:w-8">
+            <path d="M12 0c1 7 8 9 8 18a8 8 0 0 1-16 0c0-4 2-6 3-8 .5 3 2 4 3 4 0-5-1-9 2-14z" />
+          </svg>
+          {words.map((w, i) => (
+            <span class:list={["block", i === last && "text-[var(--fire-burgundy)]"]}>{w}</span>
+          ))}
+        </h1>
+        <p class="mt-4 max-w-[520px] text-balance font-['General_Sans'] text-[24px] font-semibold leading-[1.05] @5xl:mt-7 @5xl:text-[38px]">
+          {CAMPAIGN.descriptor}
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 @5xl:mt-8">
+          <Button href={HOMEPAGE.hero.primary.href} size="lg" class="px-7 font-['General_Sans'] text-xl uppercase tracking-wider @5xl:text-2xl">
+            {HOMEPAGE.hero.primary.label}
+          </Button>
+          <a
+            href="#rush"
+            class="font-['General_Sans'] text-lg font-semibold uppercase tracking-wider text-[var(--fire-brown)] underline decoration-[var(--fire-vermilion)] underline-offset-[6px] transition-colors duration-fast ease-standard hover:text-[var(--fire-vermilion)] @5xl:text-xl"
+          >
+            {CAMPAIGN.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- The event: a cream notice on the field, sized to its content. Title, dates, the four days, the deadline. -->
+    <aside
+      aria-labelledby="re-event"
+      class="relative mx-5 mb-5 flex min-h-0 flex-col bg-[var(--fire-cream)] text-[var(--fire-brown)] @5xl:my-12 @5xl:mr-14 @5xl:ml-0 @5xl:self-start"
+    >
+      <!-- strike strip along the top edge, from the matchbook motif in the brief -->
+      <div aria-hidden="true" class="h-3 w-full" style="background: repeating-linear-gradient(90deg, var(--fire-brown) 0 8px, var(--fire-vermilion) 8px 11px);"></div>
+      <div class="border-b border-[var(--fire-rule)] px-5 pb-4 pt-4 @5xl:px-8 @5xl:pb-6 @5xl:pt-6">
+        <h2 id="re-event" class="font-['General_Sans'] text-[20px] font-bold uppercase leading-none tracking-wide @5xl:text-[24px]">
+          {HOMEPAGE.rush.title}
+        </h2>
+        <p class="mt-2 whitespace-nowrap font-['General_Sans'] font-bold text-[36px] uppercase leading-[0.95] tracking-[-0.02em] text-[var(--fire-vermilion)] @5xl:text-[56px]">{CAMPAIGN.dates.eventsRange}</p>
+      </div>
+      <ol class="min-h-0 overflow-hidden">
+        {events.map((e, i) => (
+          <li class:list={["grid grid-cols-[88px_1fr] items-baseline gap-4 border-b border-[var(--fire-rule)]/60 px-5 py-3 @5xl:px-8 @5xl:py-[14px]", i >= 1 && "hidden @5xl:grid"]}>
+            <span class="font-['General_Sans'] text-[17px] font-bold uppercase tracking-wide text-[var(--fire-burgundy)] @5xl:text-[20px]">{e.date}</span>
+            <span class="min-w-0">
+              <span class="block truncate font-['General_Sans'] text-[20px] font-bold uppercase leading-none @5xl:text-[24px]">{e.title}</span>
+              <span class="mt-1 block truncate font-['General_Sans'] text-[15px] text-[var(--fire-brown)]/70 @5xl:text-[17px]">{e.time} · {e.location}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="px-5 py-3 font-['General_Sans'] text-[15px] font-bold uppercase tracking-[0.12em] @5xl:px-8 @5xl:py-5 @5xl:text-[18px]">
+        {HOMEPAGE.rush.closes}
+      </p>
+    </aside>
+  </div>
+</section>

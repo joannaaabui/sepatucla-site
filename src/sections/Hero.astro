@@ -1,16 +1,16 @@
 ---
-// Page opener. align: left | center.  With a `media` slot it becomes a two-column hero.
+// Page opener for the chapter pages. align: left | center.  With a `media` slot it becomes two columns.
 // Slots: default (lede paragraph), actions (buttons), media (optional image/video).
 import Heading from "../components/Heading.astro";
 
 interface Props {
   title: string;
-  eyebrow?: string;
   align?: "left" | "center";
-  size?: "display" | "xl";
+  size?: "giant" | "display";
 }
-const { title, eyebrow, align = "left", size = "xl" } = Astro.props;
+const { title, align = "left", size = "display" } = Astro.props;
 const hasMedia = Astro.slots.has("media");
+const centred = align === "center" && !hasMedia;
 ---
 
 <section
@@ -18,18 +18,18 @@ const hasMedia = Astro.slots.has("media");
   class:list={[
     "mx-auto max-w-site px-4 pb-12 pt-16 md:pt-24",
     hasMedia && "grid items-center gap-10 md:grid-cols-2",
-    align === "center" && !hasMedia && "text-center",
+    centred && "text-center",
   ]}
 >
-  <div class:list={[align === "center" && !hasMedia && "mx-auto"]}>
-    <Heading level={1} size={size} id="hero-title" eyebrow={eyebrow}>{title}</Heading>
+  <div class:list={[centred && "mx-auto"]}>
+    <Heading level={1} size={size} id="hero-title">{title}</Heading>
     {Astro.slots.has("default") && (
-      <div class:list={["mt-5 max-w-prose text-lg", align === "center" && !hasMedia && "mx-auto"]}>
+      <div class:list={["mt-5 max-w-lede text-lg text-muted", centred && "mx-auto"]}>
         <slot />
       </div>
     )}
     {Astro.slots.has("actions") && (
-      <div class:list={["mt-8 flex flex-wrap gap-3", align === "center" && !hasMedia && "justify-center"]}>
+      <div class:list={["mt-8 flex flex-wrap gap-3", centred && "justify-center"]}>
         <slot name="actions" />
       </div>
     )}

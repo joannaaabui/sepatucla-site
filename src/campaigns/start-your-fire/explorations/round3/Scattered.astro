@@ -1,0 +1,67 @@
+---
+// Round three — "Scattered", pushed. The layout is the decided one: the three words in three places across
+// the frame, the inset window in the middle, descriptor and action bottom right. What changed: the field is
+// graded toward the brief's dark warm palette (burgundy over the footage) instead of a sepia filter; the
+// inset is a 9:16 window, the campaign reel's own shape, with its own footage of a person mid-sentence,
+// and it arrives last; the words are a step heavier; the approved event line sits above the actions; one
+// control pauses both videos.
+import { COPY, REEL, photo } from "../directions/copy";
+import Button from "../../../../components/Button.astro";
+import Grain from "../directions/Grain.astro";
+import Footage from "./Footage.astro";
+import FootageToggle from "./FootageToggle.astro";
+---
+
+<section
+  data-footage
+  aria-labelledby="sc3-h"
+  class="sc3 @container relative h-full w-full overflow-hidden bg-[var(--fire-black)] font-['General_Sans'] text-[var(--fire-cream)]"
+>
+  <div class="sc3-field absolute inset-0">
+    <Footage poster={photo("dwell-field", 1600, 1000)} mediaClass="sc3-grade" />
+  </div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[var(--fire-burgundy)]/35"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[var(--fire-black)]/30"></div>
+  <Grain opacity={0.12} />
+
+  <h1 id="sc3-h" class="pointer-events-none absolute inset-0 z-20 text-[84px] font-bold uppercase leading-none tracking-[-0.03em] @5xl:text-[170px]">
+    <span class="sc3-word absolute left-5 top-[9%] @5xl:left-12 @5xl:top-[7%]" style="--i:0">START</span>
+    <span class="sc3-word absolute right-5 top-[36%] @5xl:right-16 @5xl:top-[33%]" style="--i:1">YOUR</span>
+    <span class="sc3-word absolute left-[14%] top-[58%] @5xl:left-[30%] @5xl:top-[61%]" style="--i:2">FIRE.</span>
+  </h1>
+
+  <!-- the inset: the reel's own shape, a person mid-sentence -->
+  <figure class="sc3-inset absolute left-[24%] top-[28%] z-10 aspect-[9/16] w-[52%] overflow-hidden bg-[var(--fire-black)] @5xl:left-[47%] @5xl:top-[17%] @5xl:w-[330px]">
+    <Footage src={`${REEL.src}-inset`} poster={photo("dwell-inset", 720, 1280)} mediaClass="sc3-grade" />
+  </figure>
+
+  <div class="sc3-copy absolute inset-x-5 bottom-14 z-20 flex flex-col gap-3 @5xl:inset-x-auto @5xl:bottom-10 @5xl:right-12 @5xl:w-[420px] @5xl:gap-4">
+    <p class="text-[17px] font-medium leading-snug @5xl:text-[22px]">{COPY.descriptor}</p>
+    <p class="text-[14px] font-medium leading-snug text-[var(--fire-cream)]/80 @5xl:text-[16px]">{COPY.eventLine}</p>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <Button href={COPY.primary.href} size="lg" class="px-7 text-lg font-semibold">{COPY.primary.label}</Button>
+      <a href={COPY.secondary.href} class="text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-amber)]">{COPY.secondary.label}</a>
+    </div>
+  </div>
+  <FootageToggle class="bottom-5 left-5" />
+</section>
+
+<style>
+  @property --sc3-intro { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .sc3 { animation: sc3-intro 2.4s cubic-bezier(0.3, 0, 0, 1) both; }
+  @keyframes sc3-intro { from { --sc3-intro: 0; } to { --sc3-intro: 1; } }
+  .sc3-field { opacity: clamp(0, var(--sc3-intro) / 0.3, 1); }
+  .sc3-word {
+    --d: clamp(0, (var(--sc3-intro) - 0.2 - var(--i) * 0.14) / 0.35, 1);
+    opacity: var(--d);
+    transform: translateY(calc(24px * (1 - var(--d))));
+  }
+  .sc3-inset {
+    --d: clamp(0, (var(--sc3-intro) - 0.6) / 0.3, 1);
+    opacity: var(--d);
+    transform: scale(calc(0.96 + 0.04 * var(--d)));
+  }
+  .sc3-copy { opacity: clamp(0, (var(--sc3-intro) - 0.75) / 0.25, 1); }
+  /* grade the stand-ins toward the flyer palette; the real footage is graded in the edit, not here */
+  :global(.sc3-grade) { filter: saturate(0.85) contrast(1.1) brightness(0.85) sepia(0.25); }
+</style>

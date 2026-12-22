@@ -1,0 +1,34 @@
+---
+// Mobbin C — "Daylight" (Browserbase's cream field with a coarse, pixel-rendered landscape under the
+// headline; Eventbrite Reconvene's crowd photo with the title cut across it). Cream, black type, the
+// headline and the action above; a full-width band of the chapter, rendered coarse and red, below.
+// The only daytime direction: calm, confident, the campaign's modern register without the dark field.
+import { COPY, photo } from "./copy";
+import Button from "../../../../components/Button.astro";
+---
+
+<section
+  aria-labelledby="dl-h"
+  class="dl @container relative h-full w-full overflow-hidden bg-[var(--fire-cream)] font-['General_Sans'] text-[var(--fire-black)]"
+>
+  <div class="dl-copy relative z-10 flex h-[58%] flex-col items-center justify-center px-5 text-center @5xl:h-[56%] @5xl:px-12">
+    <h1 id="dl-h" class="text-[64px] font-bold uppercase leading-[0.88] tracking-[-0.035em] @5xl:text-[150px]">{COPY.headline}</h1>
+    <p class="mt-4 max-w-[340px] text-[17px] font-medium leading-snug @5xl:mt-6 @5xl:max-w-[640px] @5xl:text-[24px]">{COPY.descriptor}</p>
+    <div class="mt-6 flex flex-col items-center gap-3 @5xl:mt-8 @5xl:flex-row @5xl:gap-8">
+      <Button href={COPY.primary.href} size="lg" class="px-8 text-lg font-semibold @5xl:text-xl">{COPY.primary.label}</Button>
+      <a href={COPY.secondary.href} class="text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-vermilion)] @5xl:text-lg">{COPY.secondary.label}</a>
+    </div>
+  </div>
+
+  <!-- the band: a tiny image scaled up with nearest-neighbour rendering, multiplied into vermilion -->
+  <div aria-hidden="true" class="dl-band absolute inset-x-0 bottom-0 h-[42%] overflow-hidden bg-[var(--fire-vermilion)] @5xl:h-[44%]">
+    <img src={photo("daylight", 120, 44)} alt="" class="h-full w-full object-cover grayscale contrast-[1.5] mix-blend-multiply [image-rendering:pixelated]" />
+  </div>
+</section>
+
+<style>
+  .dl-copy { animation: dl-copy 1.2s cubic-bezier(0.3, 0, 0, 1) both; }
+  @keyframes dl-copy { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .dl-band { animation: dl-band 1.4s cubic-bezier(0.3, 0, 0, 1) 0.3s both; }
+  @keyframes dl-band { from { transform: translateY(30%); } to { transform: none; } }
+</style>

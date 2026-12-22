@@ -17,6 +17,8 @@ before changing anything visual. `AGENTS.md` has the Astro dev-server notes.
   nothing here is imported by a production page.
 - `src/explorations/foundations/` + `src/pages/foundations/` — chapter-foundation directions. Preview only;
   see `docs/foundations-explorations.md`.
+- `src/explorations/site/` + `src/pages/directions/` — whole-site directions (two rounds of six). Preview only;
+  see `docs/site-directions.md`. The chapter layer is the converged result.
 - `docs/` — the shared source of truth between chats: `creative-brief.md`, `website-copy.md`,
   `information-architecture.md`, `design-decisions.md`, `qa-findings.md`.
 

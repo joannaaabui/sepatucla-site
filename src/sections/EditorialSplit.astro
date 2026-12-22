@@ -1,27 +1,30 @@
 ---
-// Text beside media. reverse puts media first on desktop.
-// Slots: default (body), media.
+// A statement and its copy: the title in the left column at the display step, the body in the right, and an
+// optional full-width band under both (photographs, a strip of faces). With a `media` slot the media takes
+// the right column instead and the body sits under the title. Site directions, round 2.
+// Slots: default (body), media (optional), below (optional, full width).
 import Heading from "../components/Heading.astro";
 
 interface Props {
   title: string;
-  eyebrow?: string;
   reverse?: boolean;
   id?: string;
 }
-const { title, eyebrow, reverse = false, id } = Astro.props;
+const { title, reverse = false, id } = Astro.props;
+const hasMedia = Astro.slots.has("media");
 ---
 
-<section aria-labelledby={id} class="mx-auto max-w-site px-4 py-12 md:py-16">
-  <div class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
-    <div class:list={[reverse && "md:order-2"]}>
-      <Heading level={2} size="lg" id={id} eyebrow={eyebrow}>{title}</Heading>
-      <div class="mt-4 max-w-prose space-y-4 text-base">
-        <slot />
-      </div>
+<section aria-labelledby={id} class="mx-auto max-w-site px-4 py-[var(--spacing-section)]">
+  <div class:list={["grid gap-8 lg:grid-cols-2 lg:gap-12", hasMedia ? "items-center" : "items-start"]}>
+    <div class:list={[reverse && hasMedia && "lg:order-2"]}>
+      <Heading level={2} size="display" id={id} class="max-w-[16ch]">{title}</Heading>
+      {hasMedia && <div class="mt-6 max-w-lede space-y-4 text-lg"><slot /></div>}
     </div>
-    <div class:list={[reverse && "md:order-1"]}>
-      <slot name="media" />
-    </div>
+    {hasMedia ? (
+      <div class:list={[reverse && "lg:order-1"]}><slot name="media" /></div>
+    ) : (
+      <div class="max-w-lede space-y-4 text-lg lg:text-xl lg:leading-[1.4]"><slot /></div>
+    )}
   </div>
+  {Astro.slots.has("below") && <div class="mt-12"><slot name="below" /></div>}
 </section>

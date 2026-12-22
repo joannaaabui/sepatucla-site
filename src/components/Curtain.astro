@@ -1,0 +1,49 @@
+---
+// A full-screen opener the page slides over (site directions, scroll, 2026-12-22; after Waabi's full-bleed
+// opener under a floating header and Superpower's page-as-a-sheet on Mobbin). The opener is pinned at the
+// top of the page. As the visitor scrolls, the page sheet (Base.astro) covers it and the opener recedes:
+// it scales to 92%, its corners round to the sheet radius and it dims toward ink. The header, when it is
+// the overlay variant, settles onto its surface the moment the sheet passes under it. Once covered, the
+// opener stops painting and any reel in it pauses. An element in the opener marked data-curtain-ink lends
+// the header its current text colour, so the header reads over whatever the opener is showing.
+// Reduced motion: the script does not drive the recession (the opener is simply covered); no transition
+// or animation is involved, so the global rule needs no help.
+// Slot: the opener, full height. Use it through Base's `curtain` slot so the sheet follows it.
+---
+
+<div data-curtain class="sticky top-0 z-0 h-[100svh] bg-surface [--p:0]">
+  <div class="relative h-full origin-center overflow-hidden rounded-[calc(var(--p)*var(--radius-xl))] [transform:scale(calc(1-0.08*var(--p)))] will-change-transform">
+    <slot />
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-40 bg-ink opacity-[calc(var(--p)*0.45)]"></div>
+  </div>
+</div>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const nav = document.querySelector<HTMLElement>('[data-nav="overlay"]');
+
+  document.querySelectorAll<HTMLElement>("[data-curtain]").forEach((el) => {
+    const video = el.querySelector("video");
+    const inkEl = el.querySelector<HTMLElement>("[data-curtain-ink]");
+    if (inkEl && nav) {
+      const sync = () => nav.style.setProperty("--nav-ink", getComputedStyle(inkEl).color);
+      sync();
+      new MutationObserver(sync).observe(inkEl, { attributes: true, attributeFilter: ["style", "class"] });
+    }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const h = el.offsetHeight || innerHeight;
+      const y = Math.max(0, scrollY);
+      if (!reduce) el.style.setProperty("--p", Math.min(1, y / h).toFixed(4));
+      nav?.toggleAttribute("data-over", y < h - (nav.offsetHeight || 0));
+      const covered = y >= h;
+      el.style.visibility = covered ? "hidden" : "";
+      if (covered) video?.pause();
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    update();
+  });
+</script>

@@ -1,32 +1,44 @@
 ---
-// One recruitment event. variant: card (flat tile) | row (plain, for timelines).
-// Gallery foundations: the card is a surface-alt well with a 12px radius, no border, no badge, no hover.
-// Date at the top in muted; the title sits at the bottom at the statement step; time, location and
-// entry follow in muted. The row keeps its compact shape; "Invite only" is a muted line in both.
+// One recruitment event. variant: tile (date-first, for the schedule grid) | row (one line of a ruled list).
+// Site directions, round 2: the tile is square-cornered, the day number is the largest thing on it, and the
+// list alternates ink and off-white tiles (tone). No badge, no hover, no border; "Invite only" is a muted line.
+// The day number is read off the end of `date` ("Mon · Sep 28" → 28, "Mon · Sep"); a date without one
+// shows as text.
 import type { Event } from "../data/types";
 import Link from "./Link.astro";
 
 interface Props extends Event {
-  variant?: "card" | "row";
+  variant?: "tile" | "row";
+  /** tile only: alt (off-white) or ink (black); the schedule alternates them. */
+  tone?: "alt" | "ink";
 }
-const { date, title, time, location, attire, inviteOnly = false, href, variant = "card" } = Astro.props;
+const { date, title, time, location, attire, inviteOnly = false, href, variant = "tile", tone = "alt" } = Astro.props;
 
-const meta = [time, location, attire].filter(Boolean);
+const num = date.match(/(\d+)\s*$/)?.[1];
+const rest = num ? date.replace(/\s*[·,]?\s*\d+\s*$/, "") : date;
+const meta = [location, attire].filter(Boolean);
 if (inviteOnly) meta.push("Invite only");
+const rowMeta = [time, ...meta].filter(Boolean);
+
+const tones = {
+  alt: "bg-surface-alt text-ink [&_.meta]:text-muted",
+  ink: "bg-ink text-surface [&_.meta]:text-surface/70",
+};
 ---
 
-{variant === "card" ? (
-  <article class="flex min-h-56 flex-col gap-1 rounded-md bg-surface-alt p-6">
-    <p class="text-[0.9375rem] text-muted">{date}</p>
-    <h3 class="mt-auto text-statement font-medium">{title}</h3>
-    {meta.length > 0 && <p class="text-[0.9375rem] text-muted">{meta.join(" · ")}</p>}
-    {href && <p class="mt-2 text-[0.9375rem]"><Link href={href} variant="arrow">Details</Link></p>}
+{variant === "tile" ? (
+  <article class:list={["flex min-h-[17rem] flex-col gap-1 p-5", tones[tone]]}>
+    {num && <p class="text-[clamp(4rem,8vw,8rem)] font-medium leading-[0.85] tracking-[-0.06em]">{num}</p>}
+    <p class="meta text-[0.9375rem]">{[rest, time].filter(Boolean).join(" · ")}</p>
+    <h3 class="mt-auto pt-6 text-[1.375rem] font-medium leading-[1.1] tracking-[-0.02em]">{title}</h3>
+    {meta.length > 0 && <p class="meta text-[0.9375rem]">{meta.join(" · ")}</p>}
+    {href && <p class="mt-2 text-[0.9375rem]"><Link href={href} variant="arrow" class="text-inherit">Details</Link></p>}
   </article>
 ) : (
-  <article class="py-1">
-    <p class="text-sm font-medium uppercase tracking-wide text-muted">{date}</p>
-    <h3 class="mt-1 text-lg font-medium leading-snug">{title}</h3>
-    {meta.length > 0 && <p class="mt-1 text-sm text-muted">{meta.join(" · ")}</p>}
-    {href && <p class="mt-3 text-sm"><Link href={href} variant="arrow">Details</Link></p>}
+  <article class="grid items-baseline gap-x-6 gap-y-1 py-5 md:grid-cols-[9rem_1fr_auto]">
+    <p class="text-[0.9375rem] text-muted">{date}</p>
+    <h3 class="text-statement font-medium">{title}</h3>
+    {rowMeta.length > 0 && <p class="text-[0.9375rem] text-muted md:text-right">{rowMeta.join(" · ")}</p>}
+    {href && <p class="text-[0.9375rem] md:col-start-2"><Link href={href} variant="arrow">Details</Link></p>}
   </article>
 )}

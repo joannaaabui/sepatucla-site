@@ -4,7 +4,10 @@
 // page. Below 768px the wordmark and the action share the first row and the links wrap underneath.
 // No rule under the header; the current page is marked by weight.
 // cta: the header action; defaults to APPLY so it is on every page (docs/information-architecture.md).
-// The header sticks so the action stays reachable while scrolling.
+// variant "sticky": the header sticks on its own surface. "overlay" (a page with a Curtain opener): the
+// header is fixed and floats over the opener with no surface, in the ink the campaign sets as --nav-ink
+// (and --nav-ink-on for the action); Curtain.astro removes data-over once the page sheet passes under it,
+// and the header settles onto its surface.
 import type { Action } from "../data/types";
 import { APPLY } from "../data/site";
 import Button from "./Button.astro";
@@ -12,26 +15,37 @@ import Button from "./Button.astro";
 interface Props {
   current: string;
   cta?: Action;
+  variant?: "sticky" | "overlay";
 }
-const { current, cta = APPLY } = Astro.props;
+const { current, cta = APPLY, variant = "sticky" } = Astro.props;
+const overlay = variant === "overlay";
 
 // Order follows the visitor motivations: belonging (People, Alumni), then action (Recruitment, Apply).
-// Recruitment is the homepage rush section.
+// Recruitment is its own page (/recruitment, built 2026-12-22); the homepage keeps the schedule at #rush.
 export const NAV_ITEMS = [
   { href: "/people", label: "People" },
   { href: "/alumni", label: "Alumni" },
-  { href: "/#rush", label: "Recruitment" },
+  { href: "/recruitment", label: "Recruitment" },
 ];
 ---
 
-<header class="sticky top-0 z-20 bg-surface/85 backdrop-blur-md">
+<header
+  data-nav={variant}
+  data-over={overlay ? "" : undefined}
+  class:list={[
+    "top-0 z-20 bg-surface/85 text-ink backdrop-blur-md transition-colors duration-base ease-standard",
+    overlay
+      ? "fixed inset-x-0 data-over:bg-transparent data-over:text-[var(--nav-ink,var(--ink))] data-over:backdrop-blur-none"
+      : "sticky",
+  ]}
+>
   <div class="mx-auto grid max-w-site grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3 md:min-h-16 md:grid-cols-[1fr_auto_1fr]">
     <nav aria-label="Site" class="col-span-2 row-start-2 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] font-medium md:col-span-1 md:col-start-1 md:row-start-1">
       {NAV_ITEMS.map((item) => (
         <a
           href={item.href}
           aria-current={current.startsWith(item.href) ? "page" : undefined}
-          class="text-ink no-underline transition-colors duration-fast ease-standard hover:text-muted aria-[current]:font-semibold"
+          class="text-inherit no-underline transition-opacity duration-fast ease-standard hover:opacity-70 aria-[current]:font-semibold"
         >
           {item.label}
         </a>
@@ -39,13 +53,19 @@ export const NAV_ITEMS = [
     </nav>
     <a
       href="/"
-      class="col-start-1 row-start-1 text-sm font-semibold uppercase tracking-[0.06em] no-underline md:col-start-2 md:justify-self-center"
+      class="col-start-1 row-start-1 text-sm font-semibold uppercase tracking-[0.06em] text-inherit no-underline md:col-start-2 md:justify-self-center"
       aria-label="Sigma Eta Pi at UCLA – home"
     >
       Sigma Eta Pi
     </a>
     <div class="col-start-2 row-start-1 justify-self-end md:col-start-3">
-      <Button href={cta.href} size="sm">{cta.label}</Button>
+      <Button
+        href={cta.href}
+        size="sm"
+        class={overlay ? "[[data-over]_&]:bg-[var(--nav-ink,var(--ink))] [[data-over]_&]:text-[var(--nav-ink-on,var(--surface))]" : ""}
+      >
+        {cta.label}
+      </Button>
     </div>
   </div>
 </header>

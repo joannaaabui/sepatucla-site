@@ -1,0 +1,78 @@
+---
+// Full-bleed footage field shared by the direction heroes: a poster (or stand-in photo) underneath,
+// the rush video over it once it plays, and the pause control autoplay requires (WCAG 2.2.2).
+// No autoplay under reduced motion. Place it inside a `relative` parent; it fills it.
+import { REEL } from "./copy";
+
+interface Props {
+  src?: string;
+  poster: string;
+  /** Extra classes for the media (e.g. a duotone filter). */
+  mediaClass?: string;
+  /** Where the pause control sits. */
+  toggleClass?: string;
+  /** Dark or light control. */
+  tone?: "light" | "dark";
+}
+const { src = REEL.src, poster, mediaClass = "", toggleClass = "bottom-5 right-5", tone = "light" } = Astro.props;
+const toneClass =
+  tone === "light"
+    ? "border-[var(--fire-cream)]/45 text-[var(--fire-cream)] hover:border-[var(--fire-cream)]"
+    : "border-[var(--fire-black)]/45 text-[var(--fire-black)] hover:border-[var(--fire-black)]";
+---
+
+<div data-reel-field class="absolute inset-0">
+  <img src={poster} alt="" class:list={["absolute inset-0 h-full w-full object-cover", mediaClass]} />
+  <video
+    class:list={["reel-field-video absolute inset-0 h-full w-full object-cover", mediaClass]}
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <source src={`${src}.webm`} type="video/webm" />
+    <source src={`${src}.mp4`} type="video/mp4" />
+  </video>
+  <button
+    type="button"
+    data-reel-toggle
+    class:list={[
+      "reel-field-toggle absolute z-30 hidden items-center gap-2 border px-3 py-1.5 font-['General_Sans'] text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-fast ease-standard",
+      toggleClass,
+      toneClass,
+    ]}
+  >
+    <span data-reel-label>Pause video</span>
+  </button>
+</div>
+
+<style>
+  .reel-field-video { opacity: 0; transition: opacity var(--duration-slow) var(--ease-standard); }
+  [data-reel-field][data-playing="true"] .reel-field-video { opacity: 1; }
+  [data-reel-field][data-ready="true"] .reel-field-toggle { display: inline-flex; }
+</style>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>("[data-reel-field]").forEach((root) => {
+    const video = root.querySelector<HTMLVideoElement>("video");
+    const toggle = root.querySelector<HTMLButtonElement>("[data-reel-toggle]");
+    const label = root.querySelector<HTMLElement>("[data-reel-label]");
+    if (!video || !toggle || !label) return;
+    const sync = () => {
+      label.textContent = video.paused ? "Play video" : "Pause video";
+      toggle.setAttribute("aria-pressed", String(!video.paused));
+    };
+    const ready = () => { root.dataset.ready = "true"; sync(); };
+    video.addEventListener("loadedmetadata", ready);
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) ready();
+    video.addEventListener("playing", () => { root.dataset.playing = "true"; sync(); });
+    video.addEventListener("pause", sync);
+    toggle.addEventListener("click", () => { if (video.paused) video.play(); else video.pause(); });
+    if (reduce) { video.pause(); video.removeAttribute("autoplay"); }
+    sync();
+  });
+</script>
