@@ -1,21 +1,44 @@
 ---
-// Homepage for the current cycle: START YOUR FIRE. The page is the kinetic hero alone (Joanna, 2026-12-22):
-// it fills the viewport under the floating header, and following About, Recruitment or People plays the
-// hero's recession under the rising page sheet (Curtain) before the next page loads. Copy and data live in
-// the campaign's content.ts; to run a new cycle, point this page at a new campaign folder.
+// Homepage for the current cycle: START YOUR FIRE, then the case (Joanna, 2026-12-23; docs/information-architecture.md,
+// "The homepage carries the case"). The kinetic hero fills the first viewport under the floating header and recedes
+// under the page sheet as the visitor scrolls (Curtain); under it, the case in the five moves: 02 who we are (§03
+// Positioning with the candids), 03 proof (§04 Work, the wall of companies, §05 Community with the faces), 04 is
+// this for me (This is for you if), 05 the nights (§02 as tiles, the week as a flow, §06 the close). The sections
+// alternate surface and surface-alt (Band) and no two neighbours share a shape: text over a photo strip, numbered
+// rows, a grid of names, a split with a photo and the faces, one wide list, the tiles and the flow, the closing
+// line (2026-12-23). Copy and data live in the campaign's content.ts; to run a new cycle, point this page at a new
+// campaign folder.
 import Base from "../layouts/Base.astro";
 import KineticHero from "../campaigns/start-your-fire/KineticHero.astro";
+import ApplicationFlow from "../campaigns/start-your-fire/ApplicationFlow.astro";
 import Curtain from "../components/Curtain.astro";
+import Band from "../components/Band.astro";
+import Heading from "../components/Heading.astro";
+import Hero from "../sections/Hero.astro";
+import ProjectShowcase from "../sections/ProjectShowcase.astro";
+import LogoWall from "../sections/LogoWall.astro";
+import EditorialSplit from "../sections/EditorialSplit.astro";
+import MemberProfiles from "../sections/MemberProfiles.astro";
+import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
+import CTA from "../sections/CTA.astro";
+import Media from "../components/Media.astro";
 import "../campaigns/start-your-fire/theme.css";
-import { CAMPAIGN, HERO, HOMEPAGE } from "../campaigns/start-your-fire/content";
+import { CAMPAIGN, HERO, HOMEPAGE, RUSH_NIGHTS, FLOW_CAPTION } from "../campaigns/start-your-fire/content";
+import { spreadMembers, alumniCompanies } from "../data/members";
+
+const { positioning, work, community, forYou, rush, finalCta } = HOMEPAGE;
+const room = spreadMembers(12);
+const companies = alumniCompanies();
+const communityPhoto = community.photos[2];
 ---
 
-<Base title="Start your fire" description={CAMPAIGN.positioning} navCta={HOMEPAGE.navCta} nav="overlay" footer={false}>
+<Base title="Start your fire" description={CAMPAIGN.positioning} navCta={HOMEPAGE.navCta} nav="overlay">
   <Fragment slot="head">
     <link rel="preload" href="/fonts/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   </Fragment>
 
+  <!-- 01 The hero -->
   <Curtain slot="curtain">
     <div data-theme={CAMPAIGN.slug} class="h-full">
       <KineticHero
@@ -32,4 +55,59 @@ import { CAMPAIGN, HERO, HOMEPAGE } from "../campaigns/start-your-fire/content";
       />
     </div>
   </Curtain>
+
+  <!-- 02 Who we are: §03 Positioning, shown not declared. Text at the giant step over a strip of candids. -->
+  <Hero id="who" level={2} title={positioning.title} size="giant">
+    {positioning.paragraphs.map((p) => <p>{p}</p>)}
+  </Hero>
+  <ul aria-hidden="true" class="mx-auto grid max-w-site grid-cols-3 gap-4 px-4 pb-[var(--spacing-section)]">
+    {positioning.photos.map((c) => (
+      <li class="aspect-[4/5] overflow-hidden rounded-sm bg-surface-alt">
+        <img src={c.src} alt="" loading="lazy" class="h-full w-full object-cover" style={`object-position:${c.pos}`} />
+      </li>
+    ))}
+  </ul>
+
+  <!-- 03 Proof: §04 Work as numbered rows, the wall of companies, then §05 Community with the photo and the room -->
+  <Band>
+    <ProjectShowcase id="proof" title={work.title} subtitle={work.subtitle} projects={work.projects} layout="rows" />
+  </Band>
+  <LogoWall
+    id="companies"
+    title={community.alumni.title}
+    names={companies}
+    figure={`${companies.length} ${community.alumni.unit}`}
+    more={community.alumni.more}
+  />
+  <Band>
+    <EditorialSplit id="community" title={community.title}>
+      {community.paragraphs.map((p) => <p>{p}</p>)}
+      <Media slot="media" ratio="landscape" src={communityPhoto.src} alt="" />
+      <MemberProfiles
+        slot="below"
+        id="room"
+        title={community.indexHeading}
+        members={room}
+        size="statement"
+        standalone={false}
+        moreHref={community.more.href}
+        moreLabel={community.more.label}
+      />
+    </EditorialSplit>
+  </Band>
+
+  <!-- 04 Is this for me: the self-portrait, as an invitation. One wide list, each line a statement. -->
+  <section id="for-you" aria-labelledby="for-you-title" class="mx-auto max-w-site px-4 py-[var(--spacing-section)]">
+    <Heading level={2} size="display" id="for-you-title" class="max-w-[16ch]">{forYou.title}</Heading>
+    <ol class="mt-10 max-w-[32ch] divide-y divide-line border-y border-line text-title font-medium">
+      {forYou.lines.map((line) => <li class="py-5">{line}</li>)}
+    </ol>
+  </section>
+
+  <!-- 05 The nights: §02 as tiles and the week as a flow on one band, then §06 the close -->
+  <Band>
+    <RecruitmentTimeline id="rush" title={rush.title} subtitle={rush.body} events={rush.events} lightTile="surface" />
+    <ApplicationFlow nights={RUSH_NIGHTS} closes={CAMPAIGN.dates.applicationsDue} caption={FLOW_CAPTION} />
+  </Band>
+  <CTA id="apply" title={finalCta.title} body={finalCta.body} primary={finalCta.primary} secondary={finalCta.secondary} note={finalCta.closes} />
 </Base>

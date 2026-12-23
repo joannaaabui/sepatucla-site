@@ -1,0 +1,33 @@
+---
+// A wall of wordmarks: the companies members went on to. Each name is set in the chapter's sans at one
+// size and one colour, left-aligned, with a hairline above, in a grid of five (the ledger language of the
+// site directions; no logo files, no cards). The header is small, a statement with the figure at its right,
+// so the wall itself carries the section. From Mobbin (2026-12-23): Granola's and incident.io's uniform
+// wordmark rows, Vercel's ruled grid of names. `names` come from the data layer (alumniCompanies()).
+import type { Action } from "../data/types";
+import Heading from "../components/Heading.astro";
+import Link from "../components/Link.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  names: string[];
+  /** e.g. "25 companies"; sits at the right of the title. */
+  figure?: string;
+  more?: Action;
+}
+const { id, title, names, figure, more } = Astro.props;
+---
+
+<section aria-labelledby={id} class="mx-auto max-w-site px-4 py-[var(--spacing-section)]">
+  <header class="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+    <Heading level={2} size="statement" id={id}>{title}</Heading>
+    {figure && <p class="text-statement text-muted">{figure}</p>}
+  </header>
+  <ul class="grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-5">
+    {names.map((name) => (
+      <li class="border-t border-line py-6 text-xl font-medium leading-tight tracking-[-0.02em] text-ink md:text-2xl">{name}</li>
+    ))}
+  </ul>
+  {more && <p class="mt-8"><Link href={more.href} variant="arrow">{more.label}</Link></p>}
+</section>

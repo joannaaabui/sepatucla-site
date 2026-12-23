@@ -153,3 +153,9 @@ export function spreadMembers(n: number): Member[] {
   for (const c of CLASSES) out.push(...MEMBERS.filter((m) => m.cls === c.key).slice(0, perClass));
   return out.slice(0, n);
 }
+
+/** The companies alumni went on to, unique, in roster order, without the notes in brackets
+ *  ("Lantern (YC S26)" → "Lantern"). Feeds the homepage's wall of wordmarks (LogoWall). */
+export function alumniCompanies(): string[] {
+  return [...new Set(ALUMNI.map((a) => a.company.replace(/\s*\([^)]*\)\s*$/, "").trim()))];
+}

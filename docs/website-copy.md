@@ -179,3 +179,46 @@ Copy lives in `src/pages/people.astro` and `src/data/members.ts`. Not yet review
 campaign; add rows here when it is. One change is required now by the IA decision: the
 "30+ companies" figure in the hero must not link to `/building#where-we-go` (no such page this
 cycle). Render it as plain text.
+
+## Campaign page (`/start-your-fire`) and the flow figure — DRAFT 2026-12-23, for Joanna's approval
+
+`/start-your-fire` ships from 2026-12-23 (`docs/information-architecture.md`, review of 2026-12-23): the page
+about the campaign itself, for the interview. The brief's lines on it are verbatim (`docs/creative-brief.md`:
+the concept, the promise, the positioning, the five supporting lines); §02 and §06 close it as written. The
+rows below are new and are **Draft** until Joanna approves them; `content.ts` (`CAMPAIGN_PAGE`,
+`FLOW_CAPTION`) follows. Facts in them come from the brief, `theme.css`, `KineticHero.astro` and the
+chapter's Instagram; nothing claims anything about the chapter that is not in those.
+
+| Row | Copy | Status |
+| --- | --- | --- |
+| Page title | The campaign | Draft 2026-12-23 |
+| Meta description | START YOUR FIRE, Sigma Eta Pi's Fall 2026 recruitment campaign: the idea, the palette, the type and the hero. | Draft 2026-12-23 |
+| The idea, title | Passion is contagious. | Draft 2026-12-23 (the first sentence of the brief's concept) |
+| The idea, paragraphs | The rest of the concept · the promise · the positioning, verbatim from the brief; then the five supporting lines as a list | Approved lines, draft arrangement |
+| The system, title | The system. | Draft 2026-12-23 |
+| The system, lede | The palette is sampled from the chapter's five Fall 2026 flyers. The campaign sets Clash Display and Switzer; the chapter's pages stay in Geist. | Draft 2026-12-23 |
+| Swatch names | Vermilion · Orange · Amber · Yellow · Burgundy · Brown · Black · Cream, each with the hex `theme.css` renders | Draft 2026-12-23 |
+| The field | **The flyer field** · #F6A54C to #B16021, the gradient of the chapter's flyers, under film grain | Draft 2026-12-23 |
+| The rule, title | Vermilion is never text on the orange field. | Draft 2026-12-23 (the decision of 2026-12-22) |
+| The rule, body | The pairing measures 1.75:1, under the 3:1 floor for large text. Text on orange is brown or burgundy; vermilion is for marks only. | Draft 2026-12-23 |
+| The rule, tile labels | Brown · Text / Burgundy · Text / Vermilion · Marks only | Draft 2026-12-23 |
+| Type specimens | **Clash Display Bold**, The headline and the nights / **Switzer Semibold**, The dates, the actions and the corner line / **Geist**, Everything on the chapter's pages | Draft 2026-12-23 |
+| The intro, title | The intro. | Draft 2026-12-23 |
+| The intro, lede | The reel plays first. It lifts, the orange field rises, and the nights fall into place from the bottom up; the title lands last. | Draft 2026-12-23 |
+| The intro, frames | Six stills at 1.65 s · 2.0 s · 2.5 s · 3.3 s · 4.0 s · Settled; alt text "The intro at …" | Draft 2026-12-23 (stills from the PR 15 capture; the hover pass has since moved 1 s earlier) |
+| The intro, beats | 0 – 1.6 s The reel plays. The only line on it is SIGMA ETA PI, set like the title. · 1.5 – 2.1 s The name sets off upward in one move; the reel lifts; the orange field rises from the bottom edge and settles. · 1.9 – 3.5 s The stack falls from above the top edge, Coffee Chats first, each line a beat later, the title last. · 2.1 – 3.6 s A scripted hover pass lights each night from the bottom up as it lands. · 4.8 s Apply fades in and the header comes back. | Draft 2026-12-23 (from `KineticHero.astro`'s CONFIG) |
+| The intro, link | See it live → `/` | Draft 2026-12-23 |
+| Instagram, title | On @sepatucla. | Draft 2026-12-23 |
+| Instagram, lede | The campaign ran on the chapter's Instagram: the rush announcement on Sep 22, the reel on Sep 26. | Draft 2026-12-23 |
+| Instagram, posts | Sep 22 **Rush announcement** → instagram.com/p/DdnC-g5GLq1 · Sep 26 **Campaign reel** → instagram.com/p/Ddw7RumSZve · each with Open →; then @sepatucla → instagram.com/sepatucla | Draft 2026-12-23 |
+| Flow figure, sentence (homepage and Recruitment) | Come to the open nights, then apply by Sep 29, 11:30 PM. Wednesday and Thursday are by invitation. | Draft 2026-12-23 (the funnel from the IA decision of 2026-12-23) |
+| Flow figure, labels | The nights' day, date and title from §02; "Invite only"; "Applications close Sep 29, 11:30 PM" | Approved (§02 and §06), reused |
+| Wall of companies (homepage), title | Where members went. | Draft 2026-12-23 (replaces the proposed "Alumni destinations · 30+ companies") |
+| Wall of companies, figure | "<count> companies", the count from the alumni data; the names are the `company` field of `members.ts` (placeholder until the real list) | Draft 2026-12-23 |
+| Wall of companies, link | Alumni → `/alumni` | Approved (People page), reused |
+| Footer labels | Alumni · Start Your Fire · Instagram | Draft 2026-12-23 |
+
+**Why SEP page: retired 2026-12-23.** Its sections are the homepage scroll now (`#who`, `#proof`,
+`#community`, `#for-you`, `#rush`, `#apply`). What you get is not rendered until Joanna approves the rows;
+This is for you if renders as Proposed. The alumni figure and the Alumni and Everyone links render as
+written above.

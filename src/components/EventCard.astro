@@ -9,8 +9,9 @@ import Link from "./Link.astro";
 
 interface Props extends Event {
   variant?: "tile" | "row";
-  /** tile only: alt (off-white) or ink (black); the schedule alternates them. */
-  tone?: "alt" | "ink";
+  /** tile only: alt (off-white) or ink (black); the schedule alternates them. surface is the light tile
+   *  for a schedule that sits on a surface-alt band (2026-12-23). */
+  tone?: "alt" | "ink" | "surface";
 }
 const { date, title, time, location, attire, inviteOnly = false, href, variant = "tile", tone = "alt" } = Astro.props;
 
@@ -22,6 +23,7 @@ const rowMeta = [time, ...meta].filter(Boolean);
 
 const tones = {
   alt: "bg-surface-alt text-ink [&_.meta]:text-muted",
+  surface: "bg-surface text-ink [&_.meta]:text-muted",
   ink: "bg-ink text-surface [&_.meta]:text-surface/70",
 };
 ---

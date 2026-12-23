@@ -1,0 +1,33 @@
+---
+// The hero's intro as a filmstrip (the campaign page, 2026-12-23): six stills from the capture at 1440 wide,
+// the time under each, then the beats as a ruled list and the link to the live hero. The stills are in
+// public/campaign/start-your-fire/intro (copied from docs/screenshots/hero-timing-2026-12-23).
+import SectionHeader from "../../components/SectionHeader.astro";
+import Link from "../../components/Link.astro";
+import type { CAMPAIGN_PAGE } from "./content";
+
+type Intro = typeof CAMPAIGN_PAGE.intro;
+interface Props extends Intro { id?: string }
+const { id = "intro", title, body, frames, beats, live } = Astro.props;
+---
+
+<section aria-labelledby={id} class="mx-auto max-w-site px-4 py-[var(--spacing-section)]">
+  <SectionHeader id={id} title={title} subtitle={body} />
+  <ol class="grid grid-cols-3 gap-x-2 gap-y-6 lg:grid-cols-6">
+    {frames.map((f, i) => (
+      <li>
+        <img src={f.src} alt={`The intro at ${f.time}`} loading="lazy" width="1280" height="800" class="aspect-[16/10] w-full rounded-sm bg-surface-alt object-cover" />
+        <p class="mt-2 text-[0.9375rem] text-muted tabular-nums">{f.time}</p>
+      </li>
+    ))}
+  </ol>
+  <ol class="mt-12 divide-y divide-line border-y border-line">
+    {beats.map((b) => (
+      <li class="grid gap-x-6 gap-y-1 py-4 md:grid-cols-[9rem_1fr]">
+        <p class="text-[0.9375rem] text-muted tabular-nums">{b.when}</p>
+        <p class="text-lg">{b.what}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="mt-8"><Link href={live.href} variant="arrow">{live.label}</Link></p>
+</section>
