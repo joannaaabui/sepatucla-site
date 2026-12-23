@@ -142,20 +142,35 @@ its own: the page title **Recruitment** opens it with the dates line as its lede
 week Sep 28 – Oct 1. Applications close Sep 29, 11:30 PM." (The kinetic hero stack that opened the
 page until later on 2026-12-22 is the homepage's alone now.)
 
-## About page
+## Why SEP page (`/about`)
 
-`/about` ships from 2026-12-22 (the homepage became the hero alone; see
-`docs/information-architecture.md`). It has no copy of its own: §03 Positioning opens it (the
-headline at the giant step, the two paragraphs as the lede, the three candids under them), then §04
-Work, §05 Community with "Who's in the room" and the index link, and §06 Final CTA as written. Two
-rows carried over from the Alumni page sit under the faces: the figure **30+ companies / Alumni
-destinations** and a link **Alumni → /alumni**. Page title **About**; the meta description is the
-positioning line.
+`/about` ships from 2026-12-22 (the homepage became the hero alone). Later the same day Joanna made
+it the case page, labelled **Why SEP** in the nav (route unchanged; `docs/information-architecture.md`,
+"Why us"). §03 Positioning opens it (the headline at the giant step, the two paragraphs as the lede,
+the three candids under them), then **What you get**, §04 Work, §05 Community with "Who's in the
+room", the index link and the alumni rows (the figure **30+ companies / Alumni destinations**, a link
+**Alumni → /alumni**), then **This is for you if…**, and §06 Final CTA as written. Page title
+**Why SEP**; the meta description is the positioning line.
+
+The two new sections are proposed copy: the list must be the chapter's own (concrete things, not
+professional-development language, which puts the builder off) and the self-portrait must stay an
+invitation (the explorer is put off by anything that reads as a bar), with the last line leaving
+room for being unsure. Joanna edits the rows; `content.ts` (`ABOUT.whatYouGet`, `ABOUT.forYou`)
+follows.
 
 | Row | Copy | Status |
 | --- | --- | --- |
-| Nav labels | About · Recruitment · People | Proposed 2026-12-22 (Joanna's words) |
+| Nav labels | Why SEP · Recruitment · People | Decided 2026-12-22 (Joanna: "About becomes Why SEP") |
 | Alumni link | Alumni → /alumni | Proposed 2026-12-22 |
+| What you get, heading | What you get. | Proposed 2026-12-22 |
+| What you get, 01 | **A room that's already building.** Members who are starting companies, releasing music and shipping products, and who'll show you how they did it. | Proposed 2026-12-22 |
+| What you get, 02 | **People who take your side project seriously.** Bring a half-idea to a chapter meeting and leave with a team, a deadline and someone's older sibling's phone number. | Proposed 2026-12-22 |
+| What you get, 03 | **Alumni who pick up.** Thirty-plus companies on the other end of an introduction, from founders to the people who hire at them. | Proposed 2026-12-22 |
+| What you get, 04 | **A pledge class.** The eight to twelve people you go through it with, and know for the rest of your life. | Proposed 2026-12-22; Joanna confirms the class size |
+| What you get, 05 | **A reason to ship.** Pitch nights, demo days and chapter deadlines you would never set for yourself. | Proposed 2026-12-22; Joanna confirms the events exist |
+| What you get, 06 | **Somewhere to be on a Thursday.** Dinners, trips and the parties afterwards. A fraternity, not a club. | Proposed 2026-12-22 |
+| This is for you if, heading | This is for you if… | Proposed 2026-12-22 |
+| This is for you if, lines | You're already making something and want people who'll take it seriously. · You have a half-idea and no team. · You have more than one thing going on and don't want to pick. · You'd rather be in the room than read about it afterwards. · You're not sure yet. That counts. | Proposed 2026-12-22 |
 
 ## People page
 

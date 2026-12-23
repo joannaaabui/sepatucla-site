@@ -23,11 +23,12 @@ interface Props {
 const { current, cta = APPLY, variant = "sticky" } = Astro.props;
 const overlay = variant === "overlay";
 
-// Three pages beside the homepage (Joanna, 2026-12-22): About (the chapter, and what it is building),
+// Three pages beside the homepage (Joanna, 2026-12-22): Why SEP at /about (the case page: the chapter, what it
+// is building, what you get and who it's for; the label changed from About later the same day),
 // Recruitment (the events and the application) and People. The wordmark is the only way back to the
 // homepage's hero state. Alumni stays a route, linked from About, not from here.
 export const NAV_ITEMS = [
-  { href: "/about", label: "About" },
+  { href: "/about", label: "Why SEP" },
   { href: "/recruitment", label: "Recruitment" },
   { href: "/people", label: "People" },
 ];
