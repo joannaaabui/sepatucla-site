@@ -53,7 +53,8 @@ interface Props {
   field?: "orange" | "dark";
   /** The reel that plays first and lifts away. Omit for a hero that opens on the field. */
   reel?: { src: string; poster: string };
-  /** true: the full viewport (Curtain.astro); the header stays out of it, so the type starts at the same height. */
+  /** true: the full viewport (Curtain.astro) under the floating header; the type starts below the header's
+   *  height, so the header is clear of the title once the intro lets it show (Joanna, 2026-12-22). */
   fill?: boolean;
   headingId?: string;
 }
@@ -91,7 +92,7 @@ const grainId = `grain-${headingId}`;
 
   <!-- the type -->
   <div class="kt-scroll absolute inset-0 z-20 overflow-y-auto overflow-x-hidden">
-    <div class="px-5 pb-6 pt-10 @5xl:px-12 @5xl:pb-10 @5xl:pt-16">
+    <div class:list={["px-5 pb-6 @5xl:px-12 @5xl:pb-10", fill ? "pt-[7rem] md:pt-[5.5rem] @5xl:pt-[6.5rem]" : "pt-10 @5xl:pt-16"]}>
       <h1 id={headingId} class="kt-line kt-display -ml-2 whitespace-nowrap text-[min(41px,9.45cqw)] tracking-[-0.03em] @5xl:-ml-6 @5xl:text-[7.83cqw]">
         {title}<span aria-hidden="true" class="kt-star">*</span>
       </h1>
