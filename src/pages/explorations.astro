@@ -7,9 +7,11 @@ import Link from "../components/Link.astro";
 import ExplorationFrame from "../campaigns/start-your-fire/explorations/ExplorationFrame.astro";
 import "../campaigns/start-your-fire/theme.css";
 
-import { KINETIC, SHARED_LAYER_NEEDS_KINETIC } from "../campaigns/start-your-fire/explorations/kinetic/meta";
+import { BRAND_PLACEMENTS, KINETIC, KINETIC_SEQUENCE, SHARED_LAYER_NEEDS_KINETIC } from "../campaigns/start-your-fire/explorations/kinetic/meta";
 import KineticIntro from "../campaigns/start-your-fire/explorations/kinetic/Intro.astro";
 import KineticCtaOptions from "../campaigns/start-your-fire/explorations/kinetic/CtaOptions.astro";
+import KineticSequence from "../campaigns/start-your-fire/explorations/kinetic/Sequence.astro";
+import KineticBrandOptions from "../campaigns/start-your-fire/explorations/kinetic/BrandOptions.astro";
 import { NIKE_REBUILD, SHARED_LAYER_NEEDS_NIKE } from "../campaigns/start-your-fire/explorations/nike/meta";
 import NikeHero from "../campaigns/start-your-fire/explorations/nike/Hero.astro";
 import { AXES, SHARED_LAYER_NEEDS_ROUND_FOUR } from "../campaigns/start-your-fire/explorations/round4/meta";
@@ -106,7 +108,7 @@ const audiences = [
     <header class="mb-4 max-w-prose">
       <Heading level={2} size="title" id="kinetic-title">Kinetic intro</Heading>
       <p class="mt-2 text-muted">
-        An isolated motion prototype from the kinetic-typography brief: the lines come up from the bottom edge over the playing reel in held poses, then the reel lifts last to reveal the orange flyer field. Reload to replay. The third frame is the button, five ways.
+        An isolated motion prototype from the kinetic-typography brief: the lines come up from the bottom edge over the playing reel in held poses, then the reel lifts last to reveal the orange flyer field. Reload to replay. The third frame is the button, five ways. Frames 4 to 9 place SIGMA ETA PI in the settled hero, six ways, each after a Mobbin reference. Frames 10 and 11 are the intro re-sequenced after Nike After Dark: the name over the reel, the field rising and settling, the stack falling into place. Reload to replay.
       </p>
     </header>
     <ExplorationFrame index={1} audienceKey="kinetic" {...KINETIC}>
@@ -125,6 +127,17 @@ const audiences = [
     </div>
     <ExplorationFrame index={3} audienceKey="kinetic" height={640} compact {...KINETIC} title="Button options, from Mobbin">
       <KineticCtaOptions />
+    </ExplorationFrame>
+    {BRAND_PLACEMENTS.map(({ placement, meta }, i) => (
+      <ExplorationFrame index={4 + i} audienceKey="kinetic" {...meta}>
+        <KineticBrandOptions placement={placement} />
+      </ExplorationFrame>
+    ))}
+    <ExplorationFrame index={10} audienceKey="kinetic" {...KINETIC_SEQUENCE}>
+      <KineticSequence headingId="seq-title-desktop" />
+    </ExplorationFrame>
+    <ExplorationFrame index={11} audienceKey="kinetic" width={390} height={844} compact {...KINETIC_SEQUENCE}>
+      <KineticSequence headingId="seq-title-phone" />
     </ExplorationFrame>
   </section>
 

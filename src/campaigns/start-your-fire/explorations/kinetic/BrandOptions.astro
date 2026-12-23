@@ -1,0 +1,105 @@
+---
+// SIGMA ETA PI in the landing hero: six placements to choose from (Joanna, 2026-12-22), each after a Mobbin
+// reference (see BRAND_PLACEMENTS in meta.ts). The hero is the settled state of the production kinetic hero
+// (KineticHero.astro: the same sizes, stack and corner line), drawn once per placement with no motion, so the
+// six compare like for like. The name is the chapter's, from content.ts; the tagline is the approved corner line.
+import { HERO } from "../../content";
+import Grain from "../directions/Grain.astro";
+import { BRAND_NAME, KINETIC_LABELS, type BrandPlacement } from "./meta";
+import Cta from "./Cta.astro";
+
+interface Props { placement: BrandPlacement }
+const { placement } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+const brand = BRAND_NAME;
+---
+
+<section
+  aria-labelledby={`bo-h-${uid}`}
+  data-placement={placement}
+  class="bo kt @container relative h-full w-full overflow-hidden text-[var(--fire-burgundy)]"
+>
+  <!-- 1 · top: the wordmark centred at the top, where the site header's wordmark lands -->
+  {placement === "top" && (
+    <p class="bo-mark absolute left-1/2 top-[2.9cqw] z-20 -translate-x-1/2 whitespace-nowrap">{brand}</p>
+  )}
+
+  <!-- 4 · right: top-right, on the title's cap line, opposite it -->
+  {placement === "right" && (
+    <p class="bo-mark absolute right-12 top-[6.5rem] z-20 whitespace-nowrap">{brand}</p>
+  )}
+
+  <div class="absolute inset-0 z-20 overflow-hidden">
+    <div class="px-12 pb-10 pt-[6.5rem]">
+      <!-- 2 · eyebrow: the name above the title, flush with its left edge -->
+      {placement === "eyebrow" && (
+        <p class="bo-mark -ml-6 mb-[1.6cqw]">{brand}</p>
+      )}
+      <h1 id={`bo-h-${uid}`} class="kt-line kt-display -ml-6 whitespace-nowrap text-[7.83cqw] tracking-[-0.03em]">
+        {HERO.title}<span aria-hidden="true" class="kt-star">*</span>
+        <!-- 3 · super: the name rides after the star, set like the nights' dates -->
+        {placement === "super" && (
+          <span class="kt-date kt-sans relative ml-3 inline-block text-[1.8cqw] font-semibold tracking-normal">{brand}</span>
+        )}
+      </h1>
+      <ul class="kt-stack mt-2 pl-[8.5cqw]" aria-label="Rush week">
+        {HERO.nights.map((night) => (
+          <li class="kt-item">
+            <a href="#rush" class="kt-line kt-display block text-[7.65cqw] tracking-[-0.025em]">
+              {night.title.split("\n").map((part, i, parts) => (
+                <span class="kt-part block">
+                  {part}{i === parts.length - 1 && (
+                    <span class="kt-date kt-sans relative ml-3 inline-block text-[1.8cqw] font-semibold tracking-normal">{night.date}</span>
+                  )}
+                </span>
+              ))}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="kt-cta-row kt-sans mt-12 flex items-center gap-6">
+        <Cta href={HERO.primary.href} label={KINETIC_LABELS.primary} variant="light" />
+        <a href={HERO.secondary.href} class="whitespace-nowrap text-xl font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-yellow)]">{KINETIC_LABELS.secondary} ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 · lockup: the name over the corner line, bottom-right, one lockup -->
+  {placement === "lockup" ? (
+    <div class="kt-sans pointer-events-none absolute bottom-10 right-12 z-20 text-right">
+      <p class="kt-display text-[2.2cqw] font-medium tracking-[-0.01em]">{brand}</p>
+      <p class="mt-2 text-base font-semibold">{HERO.tagline}</p>
+    </div>
+  ) : placement === "edge" ? (
+    <p class="kt-sans pointer-events-none absolute right-12 z-20 text-right text-base font-semibold" style="bottom: 7cqw;">{HERO.tagline}</p>
+  ) : (
+    <p class="kt-sans pointer-events-none absolute bottom-10 right-12 z-20 text-right text-base font-semibold">{HERO.tagline}</p>
+  )}
+
+  <!-- 6 · edge: the name as one monumental line across the bottom, its lower third cut by the hero's edge -->
+  {placement === "edge" && (
+    <p aria-hidden="true" class="bo-edge kt-line kt-display pointer-events-none absolute bottom-0 left-12 right-12 z-10 whitespace-nowrap text-[11.4cqw] tracking-[-0.03em]">{brand}</p>
+  )}
+
+  <Grain opacity={0.18} class="z-30" />
+</section>
+
+<style>
+  .bo { background: var(--fire-field); }
+  /* the production hero's type, static */
+  .kt-display { font-family: "Clash Display", sans-serif; font-weight: 700; text-transform: uppercase; }
+  .kt-sans { font-family: "Switzer", sans-serif; }
+  .kt-line, .kt-part { line-height: 0.76; text-box: trim-both cap alphabetic; }
+  .kt-item + .kt-item, .kt-part + .kt-part { margin-top: 8px; }
+  .kt-date { top: -2.2em; }
+  .kt-star { display: inline-block; font-size: 1.45em; line-height: 0; vertical-align: top; translate: 0.02em 0.2em; }
+  /* the small mark: the site header's wordmark setting (Switzer semibold, caps, tracked), at hero scale */
+  .bo-mark { font-family: "Switzer", sans-serif; font-size: 1.1cqw; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; line-height: 1; }
+  /* the monumental line: a third of its cap height below the edge */
+  .bo-edge { translate: 0 33%; }
+  .kt-part { transition: translate 0.4s cubic-bezier(0.34, 0.19, 0.15, 1) 0.1s; }
+  .kt-part + .kt-part { transition-delay: 0.18s; }
+  .kt-date, .kt-star { transition: color 0.2s ease-out 0.1s; }
+  .kt-item:hover .kt-part, .kt-item:has(:focus-visible) .kt-part { translate: 8.5cqw 0; }
+  .kt-item:hover .kt-date, .kt-item:has(:focus-visible) .kt-date, h1:hover .kt-star { color: var(--fire-yellow); }
+</style>
