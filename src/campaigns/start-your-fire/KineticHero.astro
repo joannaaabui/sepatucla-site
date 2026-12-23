@@ -1,7 +1,8 @@
 ---
 // The kinetic hero: production cut of the "Kinetic intro" exploration
 // (src/campaigns/start-your-fire/explorations/kinetic/Intro.astro; Joanna's final cut, 2026-12-22), with the
-// intro re-sequenced after Nike After Dark (explorations/kinetic/Sequence.astro; Joanna, 2026-12-23).
+// intro re-sequenced after Nike After Dark (explorations/kinetic/sequence.ts; Joanna, 2026-12-23) and timed on
+// the tuner (/explorations/kinetic-tuner; Joanna's settings, 2026-12-23, in CONFIG).
 //   - the title line top-left (pulled past the nights' edge) with a star for rank, the nights huge under it
 //     stepped in to the right, their dates as superscripts, the action last; a night may break into two lines
 //     with "\n" in its title (PROFESSIONAL / NIGHT), the second line tight under the first in the same item;
@@ -11,27 +12,31 @@
 //   - jenga: every line's box is trimmed cap height to baseline (text-box), one step of the 4px scale between
 //     lines (4px phone, 8px desktop); the nights step in from the title's edge by the hover distance;
 //   - the intro, with a reel (Joanna, 2026-12-23, after Nike After Dark's sequencing):
-//       1. the reel plays full-bleed for 1.2 s; the only line on it is SIGMA ETA PI, set exactly like the title
+//       1. the reel plays full-bleed for `start`; the only line on it is SIGMA ETA PI, set exactly like the title
 //          (top-left, display face, vermilion), no header;
-//       2. the reel slides up in one 0.5 s acceleration in and out and reveals the campaign black; the chapter's
-//          logo holds still and is wiped. As the reel sets off, the name sets off upward in ONE continuous 0.8 s
-//          move, from its place to clear of the top edge: never two moves joined at the edge, where Joanna saw it
-//          hesitate (2026-12-23);
-//       3. the orange field slides up from the bottom edge on the same curve, past full by 30% (Nike's globe
+//       2. the reel slides up (`cover`) and reveals the campaign black; the chapter's logo holds still and is
+//          wiped. Just before it, the name sets off upward in ONE continuous move (`name`), from its place to
+//          clear of the top edge: never two moves joined at the edge, where Joanna saw it hesitate (2026-12-23);
+//       3. the orange field slides up from the bottom edge (`field`), past full by `field.over` (Nike's globe
 //          rising past its rest): a panel holding the field and a mirrored copy, so the join is seamless; the name
-//          is clear of the edge before the field reaches the top (no vermilion over orange);
-//       4. the field slides back down into place, and the stack falls with it from above the top edge, the lowest
-//          line leading: COFFEE CHATS first, each line above starting 0.12 s later, START YOUR FIRE last, on top;
-//          every fall is the same 0.5 s on the same curve, so no line can land before the one beneath it;
-//       5. the action fades in as the title lands, the header comes back, then the scripted hover pass.
-//     No held poses, no springs, no knocks: every move is one 0.5 s ease in and out (CONFIG.ease). The stack is
-//     never seen over the reel, so the ink is the settled ink from the first frame it shows;
+//          is clear of the edge before the field reaches the top (no vermilion over orange). With a negative
+//          `settle.lag` the rise is cut short: it follows the first part of its curve up to the moment the settle
+//          starts, and the settle takes over from wherever the field is;
+//       4. the field slides back down into place (`settle`), and the stack falls from above the top edge
+//          (`fall`), the lowest line leading: COFFEE CHATS first, each line above `fall.stagger` later, START
+//          YOUR FIRE last, on top; every fall is the same length on the same drawn curve, so no line can land
+//          before the one beneath it;
+//       5. the scripted hover pass runs over the nights (`demo`), starting while the title is still falling;
+//          the action fades in `cta.lag` after the title lands and the header comes back with it.
+//     No held poses, no springs, no knocks: every move is one acceleration in and out. The stack is never seen
+//     over the reel, so the ink is the settled ink from the first frame it shows;
 //   - without a reel (a hero that opens on the field): a beat, then the same fall onto the field;
-//   - hover on a night slides it sideways after a 100 ms beat, Nike's move on Nike's curve, and lights its date
-//     (the title's star, likewise) in yellow; a two-line night slides line by line, the second a beat after the
-//     first (Joanna, 2026-12-22);
-//   - as the action fades in, the hero runs that hover move on each night in turn, top to bottom, as a quick
-//     scripted pass (Joanna, 2026-12-22): the same slide and the same yellow, via .is-hot;
+//   - hover on a night slides it sideways after a beat, Nike's move on Nike's curve, and lights its date (the
+//     title's star, likewise) in yellow; a two-line night slides line by line, the second a beat after the first
+//     (Joanna, 2026-12-22). The slide's duration, delay and curve are `demo.slide`, set on the hero as
+//     --kt-hover-dur / --kt-hover-delay / --kt-hover-ease, so the scripted pass and a real hover move alike;
+//   - the scripted pass: the same slide and the same yellow, via .is-hot, each night in turn top to bottom
+//     (`demo.order` "down"; "up" starts at COFFEE CHATS), held `demo.hold`, the next `demo.step` later;
 //   - with a reel, the chapter's logo sits in the middle of it, held in place while the reel lifts, so the field's
 //     edge wipes up over it (Joanna, 2026-12-22);
 //   - a short line in the bottom-right corner, the chapter in five words, fading in with the action (Joanna,
@@ -193,9 +198,10 @@ const grainId = `grain-${headingId}`;
   .kt-scroll::-webkit-scrollbar { display: none; }
   /* Nike's hover: each line of the night slides sideways 8.5% of the width on Nike's curve, after a beat, the
      second line of a two-line night a beat after the first; none on a phone. The date (and the title's star)
-     lights up in yellow with it (Joanna, 2026-12-22). */
-  .kt-part { transition: translate 0.4s cubic-bezier(0.34, 0.19, 0.15, 1) 0.1s; }
-  .kt-part + .kt-part { transition-delay: 0.18s; }
+     lights up in yellow with it (Joanna, 2026-12-22). The script sets the three variables from CONFIG.demo.slide;
+     the defaults here are the same values, so the slide is the same with or without it. */
+  .kt-part { transition: translate var(--kt-hover-dur, 0.4s) var(--kt-hover-ease, cubic-bezier(0.34, 0.19, 0.15, 1)) var(--kt-hover-delay, 0.1s); }
+  .kt-part + .kt-part { transition-delay: calc(var(--kt-hover-delay, 0.1s) + 0.08s); }
   .kt-date, .kt-star { transition: color 0.2s ease-out 0.1s; }
   @container (min-width: 64rem) {
     .kt-item:hover .kt-part, .kt-item:has(:focus-visible) .kt-part, .kt-item.is-hot .kt-part { translate: 8.5cqw 0; }
@@ -217,25 +223,59 @@ const grainId = `grain-${headingId}`;
 
 <script>
   import gsap from "gsap";
+  import { CustomEase } from "gsap/CustomEase";
 
-  // One timeline per [data-kt]; everything tunable is in CONFIG (real seconds).
+  gsap.registerPlugin(CustomEase);
+
+  // One timeline per [data-kt]; everything tunable is in CONFIG (real seconds): Joanna's settings from the tuner
+  // (/explorations/kinetic-tuner), 2026-12-23. The shape is the exploration's sequence.ts. An ease is a GSAP name
+  // ("power2.inOut") or a drawn curve ("cubic-bezier(x1, y1, x2, y2)", through CustomEase).
+  //   name starts at start + name.lag; field at the reel's end + field.lag; settle at the rise's end + settle.lag,
+  //   never before the rise starts (negative: the rise is cut there); fall at settle + fall.lag; the title lands at
+  //   fall + 4 × stagger + fall.dur; cta at landed + cta.lag; the hover pass at landed + demo.after.
   const CONFIG = {
-    start: 1.2,                  // with a reel: it plays alone this long, the name over it, before the reel lifts
-    startBare: 0.2,              // without a reel: a beat on the field before the stack falls
-    move: 0.5,                   // every slide: one quick acceleration in and out
-    ease: "power2.inOut",
-    name: { lag: 0, dur: 0.8 },  // SIGMA ETA PI leaves in one continuous move: it sets off this long after the reel
-                                 // does and takes this long from its place to clear of the top edge
-    field: { over: 0.3, lag: -0.1 }, // the field rises this far past full (as a fraction of the hero's height);
-                                 // it launches this long before the reel has cleared (negative: overlapping)
-    settle: { lag: 0 },          // the beat between the field reaching its peak and sliding back down
-    fall: { stagger: 0.12 },     // each line starts falling this long after the one below it
-    cta: 0.3,
-    demo: { after: 0.05, step: 0.4, hold: 0.34 }, // the scripted hover pass: starts as the action fades in, then each
-                                                  // night lit in turn, held this long, the next starting as it returns
+    start: 1.6,                                   // with a reel: it plays alone this long, the name over it
+    startBare: 0.2,                               // without a reel: a beat on the field before the stack falls
+    cover: { dur: 0.5, ease: "power2.inOut" },    // the reel lifts
+    name: { lag: -0.1, dur: 0.8, ease: "power2.inOut" }, // SIGMA ETA PI leaves in one continuous move
+    field: { lag: -0.6, over: 0.35, dur: 0.85, ease: "power2.inOut" }, // the field rises past full by `over` (of the hero's height)
+    settle: { lag: -0.7, dur: 0.35, ease: "power2.inOut" }, // the field slides back into place
+    fall: { lag: 0.25, stagger: 0.19, dur: 0.85, ease: "cubic-bezier(0.53, 0.21, 0.17, 0.98)" }, // the stack, lowest line first
+    cta: { lag: 1.25, dur: 0.15 },                // the action fades in after the title lands; the header comes back
+    demo: {                                       // the scripted hover pass over the nights
+      after: -0.45, step: 0.4, hold: 0.34,
+      order: "down" as "down" | "up",             // "down": MEET THE CHAPTER first; "up": COFFEE CHATS first
+      slide: { dur: 0.4, delay: 0.1, ease: "cubic-bezier(0.34, 0.19, 0.15, 1)" }, // the slide itself, a CSS transition
+    },
   };
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // GSAP's named eases, each with the cubic-bezier that comes closest (for the CSS slide)
+  const PRESETS: [string, [number, number, number, number]][] = [
+    ["power1.inOut", [0.45, 0, 0.55, 1]], ["power2.inOut", [0.65, 0, 0.35, 1]], ["power3.inOut", [0.83, 0, 0.17, 1]],
+    ["power4.inOut", [0.86, 0, 0.07, 1]], ["expo.inOut", [0.87, 0, 0.13, 1]], ["circ.inOut", [0.85, 0, 0.15, 1]],
+    ["sine.inOut", [0.37, 0, 0.63, 1]], ["power2.out", [0.33, 1, 0.68, 1]], ["power3.out", [0.22, 1, 0.36, 1]],
+    ["expo.out", [0.16, 1, 0.3, 1]], ["power2.in", [0.32, 0, 0.67, 0]], ["power3.in", [0.64, 0, 0.78, 0]],
+    ["back.out(1.2)", [0.34, 1.3, 0.64, 1]], ["none", [0.25, 0.25, 0.75, 0.75]],
+  ];
+  const parseBezier = (ease: string) => {
+    const m = ease.match(/^cubic-bezier\(([^)]+)\)$/);
+    return m ? (m[1].split(",").map((n) => Number(n.trim())) as [number, number, number, number]) : null;
+  };
+  /** The ease as CSS: a cubic-bezier as it is, a named GSAP ease as its nearest bezier. */
+  const toCssEase = (ease: string) => {
+    if (parseBezier(ease)) return ease;
+    const b = PRESETS.find(([n]) => n === ease)?.[1] ?? [0.65, 0, 0.35, 1];
+    return `cubic-bezier(${b.join(", ")})`;
+  };
+  /** A GSAP ease from a name or a CSS-style curve. */
+  const resolveEase = (ease: string): string | gsap.EaseFunction => {
+    const b = parseBezier(ease);
+    if (!b) return ease;
+    const id = `bez-${b.join("-")}`.replace(/\./g, "_").replace(/-+-/g, "-m");
+    return CustomEase.get(id) || CustomEase.create(id, `M0,0 C${b[0]},${b[1]} ${b[2]},${b[3]} 1,1`);
+  };
 
   // distance from the hero's top edge, through the offsetParent chain
   const topIn = (el: HTMLElement, root: HTMLElement) => {
@@ -255,6 +295,7 @@ const grainId = `grain-${headingId}`;
   };
 
   const play = (root: HTMLElement) => {
+    const c = CONFIG;
     const cover = root.querySelector<HTMLElement>(".kt-cover");
     const logo = cover?.querySelector<HTMLElement>(".kt-logo");
     const video = root.querySelector<HTMLVideoElement>("video");
@@ -264,40 +305,53 @@ const grainId = `grain-${headingId}`;
     const lines = [root.querySelector<HTMLElement>("h1")!, ...root.querySelectorAll<HTMLElement>(".kt-item > .kt-line")];
     const cta = [root.querySelector<HTMLElement>(".kt-cta-row")!, ...root.querySelectorAll<HTMLElement>(".kt-tag")];
     const H = root.clientHeight;
-    const { move, ease } = CONFIG;
     document.documentElement.setAttribute("data-intro", "");
-    const tl = gsap.timeline();
 
-    // when the field has settled and the stack may fall
-    let t2 = CONFIG.startBare;
+    // the hover slide's own curve, for the pass and for a real hover alike
+    root.style.setProperty("--kt-hover-dur", `${c.demo.slide.dur}s`);
+    root.style.setProperty("--kt-hover-delay", `${c.demo.slide.delay}s`);
+    root.style.setProperty("--kt-hover-ease", toCssEase(c.demo.slide.ease));
+
+    const tl = gsap.timeline();
+    // when the stack may fall
+    let fallAt = c.startBare;
     if (cover) {
       // the panel: the field exactly in its top part, then the field mirrored below it, so it can rise past full
       if (panel) {
-        panel.style.height = `${(1 + CONFIG.field.over) * 100}%`;
-        const fieldH = `${100 / (1 + CONFIG.field.over)}%`;
+        panel.style.height = `${(1 + c.field.over) * 100}%`;
+        const fieldH = `${100 / (1 + c.field.over)}%`;
         panel.querySelectorAll<HTMLElement>(".kt-field").forEach((f, i) => {
           f.style.height = fieldH;
           if (i) f.style.top = `calc(${fieldH} - 1px)`; // the mirror overlaps the join by a pixel: no seam
         });
         gsap.set(panel, { y: H });
       }
+      const sCover = c.start;
+      const sName = c.start + c.name.lag;
+      const sField = sCover + c.cover.dur + c.field.lag;
+      const sSettle = Math.max(sField + c.field.dur + c.settle.lag, sField); // never before the rise starts
+      fallAt = sSettle + c.fall.lag;
       // 2. the reel lifts and wipes the logo; the name sets off in one move, from its place to clear of the top edge
-      const t0 = CONFIG.start;
-      tl.to(cover, { yPercent: -100, duration: move, ease }, t0);
-      if (logo) tl.to(logo, { yPercent: 100, duration: move, ease }, t0);
-      tl.call(() => video?.pause(), undefined, t0 + move);
-      tl.set(cover, { display: "none" }, t0 + move);
+      tl.to(cover, { yPercent: -100, duration: c.cover.dur, ease: resolveEase(c.cover.ease) }, sCover);
+      if (logo) tl.to(logo, { yPercent: 100, duration: c.cover.dur, ease: resolveEase(c.cover.ease) }, sCover);
+      tl.call(() => video?.pause(), undefined, sCover + c.cover.dur);
+      tl.set(cover, { display: "none" }, sCover + c.cover.dur);
       if (intro) {
-        const tName = t0 + CONFIG.name.lag;
-        tl.to(intro, { y: -(topIn(intro, root) + intro.offsetHeight * 1.2), duration: CONFIG.name.dur, ease }, tName);
-        tl.set(intro, { display: "none" }, tName + CONFIG.name.dur);
+        tl.to(intro, { y: -(topIn(intro, root) + intro.offsetHeight * 1.2), duration: c.name.dur, ease: resolveEase(c.name.ease) }, sName);
+        tl.set(intro, { display: "none" }, sName + c.name.dur);
       }
-      // 3. the field rises past full
-      const t1 = t0 + move + CONFIG.field.lag;
-      if (panel) tl.to(panel, { y: -CONFIG.field.over * H, duration: move, ease }, t1);
-      // 4. the field settles back down
-      t2 = t1 + move + CONFIG.settle.lag;
-      if (panel) tl.to(panel, { y: 0, duration: move, ease }, t2);
+      if (panel) {
+        // 3. the field rises past full. If the settle starts before the rise is done, the rise is cut there: it
+        //    follows the first part of its curve up to that moment, and the settle takes over from where it is.
+        const riseDur = Math.min(c.field.dur, sSettle - sField);
+        const riseEase = gsap.parseEase(resolveEase(c.field.ease) as any);
+        const frac = c.field.dur > 0 ? riseDur / c.field.dur : 1;
+        const risen = riseEase(frac); // how much of the rise happens before the cut
+        const peak = H - (1 + c.field.over) * H * risen;
+        if (riseDur > 0) tl.to(panel, { y: peak, duration: riseDur, ease: frac < 1 ? (t: number) => riseEase(t * frac) / risen : riseEase }, sField);
+        // 4. the field settles back down
+        tl.to(panel, { y: 0, duration: c.settle.dur, ease: resolveEase(c.settle.ease) }, sSettle);
+      }
     }
     // the stack falls from above the top edge. Every line starts the same distance up (the stack's bottom edge,
     // so the whole column waits just above the top) and the lowest line leads: it is the first through the edge
@@ -307,20 +361,21 @@ const grainId = `grain-${headingId}`;
     const last = lines[lines.length - 1];
     const drop = topIn(last, root) + last.offsetHeight;
     lines.forEach((el, i) => {
-      const at = t2 + (lines.length - 1 - i) * CONFIG.fall.stagger;
+      const at = fallAt + (lines.length - 1 - i) * c.fall.stagger;
       tl.set(el, { opacity: 1 }, at);
-      tl.fromTo(el, { y: -drop }, { y: 0, duration: move, ease }, at);
+      tl.fromTo(el, { y: -drop }, { y: 0, duration: c.fall.dur, ease: resolveEase(c.fall.ease) }, at);
     });
-    const landed = t2 + (lines.length - 1) * CONFIG.fall.stagger + move;
-    // 5. the action fades in, the header comes back, then the hover pass
-    tl.fromTo(cta, { opacity: 0 }, { opacity: 1, duration: CONFIG.cta, ease: "none" }, landed - 0.1);
-    tl.call(() => document.documentElement.removeAttribute("data-intro"), undefined, landed - 0.1);
-    const items = root.querySelectorAll<HTMLElement>(".kt-item");
-    const demoAt = landed + CONFIG.demo.after;
+    const landed = fallAt + (lines.length - 1) * c.fall.stagger + c.fall.dur;
+    // 5. the action fades in and the header comes back; the hover pass runs over the nights
+    const sCta = landed + c.cta.lag;
+    tl.fromTo(cta, { opacity: 0 }, { opacity: 1, duration: c.cta.dur, ease: "none" }, sCta);
+    tl.call(() => document.documentElement.removeAttribute("data-intro"), undefined, sCta);
+    const items = [...root.querySelectorAll<HTMLElement>(".kt-item")];
+    if (c.demo.order === "up") items.reverse();
     items.forEach((item, i) => {
-      const on = demoAt + i * CONFIG.demo.step;
+      const on = landed + c.demo.after + i * c.demo.step;
       tl.call(() => item.classList.add("is-hot"), undefined, on);
-      tl.call(() => item.classList.remove("is-hot"), undefined, on + CONFIG.demo.hold);
+      tl.call(() => item.classList.remove("is-hot"), undefined, on + c.demo.hold);
     });
     tl.play(0);
   };
