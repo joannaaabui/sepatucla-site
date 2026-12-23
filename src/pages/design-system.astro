@@ -13,13 +13,15 @@ import MemberCard from "../components/MemberCard.vue";
 import Hero from "../sections/Hero.astro";
 import EditorialSplit from "../sections/EditorialSplit.astro";
 import FeatureGrid from "../sections/FeatureGrid.astro";
+import LogoWall from "../sections/LogoWall.astro";
+import Band from "../components/Band.astro";
 import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
 import MemberProfiles from "../sections/MemberProfiles.astro";
 import ProjectShowcase from "../sections/ProjectShowcase.astro";
 import ProjectReel from "../components/ProjectReel.vue";
 import { PROJECTS } from "../data/projects";
 import CTA from "../sections/CTA.astro";
-import { MEMBERS, spreadMembers } from "../data/members";
+import { MEMBERS, spreadMembers, alumniCompanies } from "../data/members";
 import type { Event, Feature } from "../data/types";
 import "../campaigns/example/theme.css";
 
@@ -264,6 +266,18 @@ const frame = "mx-4 mt-6 rounded-lg border border-dashed border-line";
   <div class={frame}>
     <p class={label}>FeatureGrid · 3 columns with figures</p>
     <FeatureGrid id="ds-features" title="By the numbers" items={features} />
+  </div>
+
+  <div class={frame}>
+    <p class={label}>LogoWall · the companies as wordmarks in one size and colour, five across, the figure at the right; inside a Band (surface-alt)</p>
+    <Band>
+      <LogoWall id="ds-wall" title="Where members went." names={alumniCompanies()} figure={`${alumniCompanies().length} companies`} more={{ href: "/alumni", label: "Alumni" }} />
+    </Band>
+  </div>
+
+  <div class={frame}>
+    <p class={label}>RecruitmentTimeline · tiles inside a Band, with lightTile="surface"</p>
+    <Band><RecruitmentTimeline id="ds-timeline-band" title="Come meet us." events={events} lightTile="surface" /></Band>
   </div>
 
   <div class={frame}>

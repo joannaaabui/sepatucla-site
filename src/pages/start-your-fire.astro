@@ -4,12 +4,15 @@
 // schedule, then shows the campaign's idea (with the reel), its system (palette, the contrast rule, the type
 // pairing), the intro as a filmstrip, the chapter's Instagram, the nights and the close. Content in content.ts
 // (CAMPAIGN_PAGE); its section titles and ledes are draft copy in docs/website-copy.md for Joanna's approval.
+// The sections alternate surface-alt bands and the lit surface: idea, intro and the nights on bands; the system,
+// Instagram and the close on the field (2026-12-23).
 import Base from "../layouts/Base.astro";
 import KineticHero from "../campaigns/start-your-fire/KineticHero.astro";
 import CampaignSystem from "../campaigns/start-your-fire/CampaignSystem.astro";
 import CampaignIntroFrames from "../campaigns/start-your-fire/CampaignIntroFrames.astro";
 import CampaignSocial from "../campaigns/start-your-fire/CampaignSocial.astro";
 import EditorialSplit from "../sections/EditorialSplit.astro";
+import Band from "../components/Band.astro";
 import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
 import CTA from "../sections/CTA.astro";
 import "../campaigns/start-your-fire/theme.css";
@@ -39,6 +42,7 @@ const { rush, finalCta } = HOMEPAGE;
   />
 
   <!-- The idea, with the reel -->
+  <Band>
   <EditorialSplit id="idea" title={idea.title}>
     {idea.paragraphs.map((p) => <p>{p}</p>)}
     <div slot="media" class="mx-auto aspect-[9/16] max-w-xs overflow-hidden rounded-sm bg-surface-alt lg:ml-auto lg:mr-0">
@@ -50,17 +54,18 @@ const { rush, finalCta } = HOMEPAGE;
       {idea.lines.map((line) => <li class="py-4 text-statement">{line}</li>)}
     </ul>
   </EditorialSplit>
+  </Band>
 
   <!-- The system: palette, the contrast rule, the type pairing -->
   <CampaignSystem {...system} />
 
   <!-- The intro, frame by frame -->
-  <CampaignIntroFrames {...intro} />
+  <Band><CampaignIntroFrames {...intro} /></Band>
 
   <!-- Instagram -->
   <CampaignSocial {...social} />
 
   <!-- The nights and the close -->
-  <RecruitmentTimeline id="rush" title={rush.title} subtitle={rush.body} events={rush.events} />
+  <Band><RecruitmentTimeline id="rush" title={rush.title} subtitle={rush.body} events={rush.events} lightTile="surface" /></Band>
   <CTA id="apply" title={finalCta.title} body={finalCta.body} primary={finalCta.primary} secondary={finalCta.secondary} note={finalCta.closes} />
 </Base>

@@ -147,8 +147,10 @@ export const HOMEPAGE = {
     ] as Candid[],
     indexHeading: "Who's in the room",
     more: { href: "/people", label: "Everyone" } as Action,
-    /** The alumni figure (approved on the People page) and the link to the roster. */
-    alumni: { figure: "30+ companies", label: "Alumni destinations", more: { href: "/alumni", label: "Alumni" } as Action },
+    /** The wall of wordmarks (LogoWall, 2026-12-23): the companies come from members.ts (alumniCompanies(),
+     *  placeholder data until Joanna supplies the real list); the figure is "<count> <unit>". Title is draft
+     *  copy (website-copy.md, campaign page draft section). */
+    alumni: { title: "Where members went.", unit: "companies", more: { href: "/alumni", label: "Alumni" } as Action },
   },
 
   // PROPOSED COPY (2026-12-22): the self-portrait, written as an invitation, never as criteria (creative brief:

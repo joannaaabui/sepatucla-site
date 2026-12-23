@@ -170,6 +170,12 @@ People, the wordmark, Apply. Footer: Home, the same three, the email.
   as a tick after the Tuesday, the two invite-only nights as rings. The tiles say when; the flow says in what
   order (come, apply, invitation). One sentence over it is draft copy.
 - **`/recruitment`** is otherwise unchanged and stays the link-in-bio destination during the week.
+- **The wall of companies** (`LogoWall`, `#companies`) is the homepage's social proof, between Work and
+  Community: the companies alumni went on to, as wordmarks from the alumni data (placeholder until Joanna
+  supplies the list), with the count and the link to `/alumni`.
+- **Sections alternate surface and surface-alt (`Band`) and no two neighbours share a shape**, on the
+  homepage, Recruitment and the campaign page. `/people` and `/alumni` are untouched by this and still run
+  on one surface.
 
 **Left for the owners.** The People and Alumni closing copy (Creative direction); removing `/building` (when
 the project list is confirmed); the Apply-disabled rule and the next-night primary action (when the dates

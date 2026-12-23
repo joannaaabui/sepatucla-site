@@ -213,6 +213,9 @@ chapter's Instagram; nothing claims anything about the chapter that is not in th
 | Instagram, posts | Sep 22 **Rush announcement** → instagram.com/p/DdnC-g5GLq1 · Sep 26 **Campaign reel** → instagram.com/p/Ddw7RumSZve · each with Open →; then @sepatucla → instagram.com/sepatucla | Draft 2026-12-23 |
 | Flow figure, sentence (homepage and Recruitment) | Come to the open nights, then apply by Sep 29, 11:30 PM. Wednesday and Thursday are by invitation. | Draft 2026-12-23 (the funnel from the IA decision of 2026-12-23) |
 | Flow figure, labels | The nights' day, date and title from §02; "Invite only"; "Applications close Sep 29, 11:30 PM" | Approved (§02 and §06), reused |
+| Wall of companies (homepage), title | Where members went. | Draft 2026-12-23 (replaces the proposed "Alumni destinations · 30+ companies") |
+| Wall of companies, figure | "<count> companies", the count from the alumni data; the names are the `company` field of `members.ts` (placeholder until the real list) | Draft 2026-12-23 |
+| Wall of companies, link | Alumni → `/alumni` | Approved (People page), reused |
 | Footer labels | Alumni · Start Your Fire · Instagram | Draft 2026-12-23 |
 
 **Why SEP page: retired 2026-12-23.** Its sections are the homepage scroll now (`#who`, `#proof`,
