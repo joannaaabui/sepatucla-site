@@ -177,17 +177,17 @@ const grainId = `grain-${headingId}`;
     start: 1.2,                        // with a reel: it plays alone this long before the first line launches
     startBare: 0.2,                    // without a reel: a beat on the field before the first line
     poses: 7,                          // held poses on the way up: stop motion
-    rise: 0.3,                         // from the bottom edge to just past the line's place
+    rise: 0.45,                        // from the bottom edge to just past the line's place
     land: 0.32,                        // the drop back: a soft spring, one small overshoot
     landEase: "M0,0 C0.2,0 0.3,1.12 0.55,1.02 C0.75,1 0.85,1 1,1",
     over: 0.1,                         // overshoot, as a fraction of the line's height
     stagger: 0.08,                     // between nights: each launches while the one before is still rising (a ripple)
-    title: { enter: 0.25, cut: 0.35, drop: 0.8 },
+    title: { enter: 0.35, cut: 0.35, drop: 0.8 },
                                        // the title: how long it takes to come in from above the edge (held poses);
                                        // how much of its height stays cut off while it waits; when it drops,
                                        // as a fraction of the first night's rise ("almost there")
     knock: { amount: 0.06, duration: 0.25, ease: "M0,0 C0.1,0 0.2,1.15 0.45,1 C0.6,0.97 0.8,1 1,1" },
-    cover: { lift: 0.3 },              // the reel is the last domino: it clears just before the last night lands
+    cover: { lift: 0.38 },             // the reel is the last domino: it clears just before the last night lands
     cta: 0.3,
     demo: { after: 0.05, step: 0.4, hold: 0.34 }, // the scripted hover pass: starts as the action fades in, then each
                                                   // night lit in turn, held this long, the next starting as it returns
