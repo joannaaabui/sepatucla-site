@@ -4,7 +4,7 @@
 //   - the title line top-left (pulled past the nights' edge) with a star for rank, the nights huge under it
 //     stepped in to the right, their dates as superscripts, the action last; a night may break into two lines
 //     with "\n" in its title (PROFESSIONAL / NIGHT), the second line tight under the first in the same item;
-//   - sizes (Joanna, 2026-12-22, up 35%): fluid with the hero's width so the longest single line, MEET THE
+//   - sizes (Joanna, 2026-12-22, up 35% then everything × 0.9): fluid with the hero's width so the longest single line, MEET THE
 //     CHAPTER, always fits; on a phone they cap so PROFESSIONAL fits on its own;
 //   - the title comes in first, from above the hero's top edge, in the same held poses as the nights, and
 //     waits top-left with a little of it cut off by that edge; then the nights rise, and it drops the rest of
@@ -23,7 +23,9 @@
 //   - as the action fades in, the hero runs that hover move on each night in turn, top to bottom, as a quick
 //     scripted pass (Joanna, 2026-12-22): the same slide and the same yellow, via .is-hot;
 //   - with a reel, the chapter's logo sits in the middle of it, held in place while the reel lifts, so the field's
-//     edge wipes up over it (Joanna, 2026-12-22).
+//     edge wipes up over it (Joanna, 2026-12-22);
+//   - a short line in the bottom-right corner, the chapter in five words, fading in with the action (Joanna,
+//     2026-12-22).
 // While the intro plays, <html> carries data-intro and the site header stays hidden (Nav.astro); it comes
 // back as the action fades in.
 // Markup is the settled state: field, settled ink, lines visible, no cover. The animated start state is applied
@@ -41,6 +43,8 @@ interface Props {
   /** The headline without its full stop; the star takes its place. */
   title: string;
   nights: Night[];
+  /** The corner line, bottom-right. */
+  tagline?: string;
   /** Where a night links: the schedule on the same page. */
   nightsHref?: string;
   primary: Action;
@@ -53,7 +57,7 @@ interface Props {
   fill?: boolean;
   headingId?: string;
 }
-const { title, nights, nightsHref = "#rush", primary, secondary, field = "orange", reel, fill = false, headingId = "hero-title" } = Astro.props;
+const { title, tagline, nights, nightsHref = "#rush", primary, secondary, field = "orange", reel, fill = false, headingId = "hero-title" } = Astro.props;
 const grainId = `grain-${headingId}`;
 ---
 
@@ -88,17 +92,17 @@ const grainId = `grain-${headingId}`;
   <!-- the type -->
   <div class="kt-scroll absolute inset-0 z-20 overflow-y-auto overflow-x-hidden">
     <div class="px-5 pb-6 pt-10 @5xl:px-12 @5xl:pb-10 @5xl:pt-16">
-      <h1 id={headingId} class="kt-line kt-display -ml-2 whitespace-nowrap text-[min(46px,10.5cqw)] tracking-[-0.03em] @5xl:-ml-6 @5xl:text-[8.7cqw]">
+      <h1 id={headingId} class="kt-line kt-display -ml-2 whitespace-nowrap text-[min(41px,9.45cqw)] tracking-[-0.03em] @5xl:-ml-6 @5xl:text-[7.83cqw]">
         {title}<span aria-hidden="true" class="kt-star">*</span>
       </h1>
       <ul class="kt-stack mt-1 pl-4 @5xl:mt-2 @5xl:pl-[8.5cqw]" aria-label="Rush week">
         {nights.map((night) => (
           <li class="kt-item">
-            <a href={nightsHref} class="kt-line kt-display block text-[min(54px,12cqw)] tracking-[-0.025em] @5xl:text-[8.5cqw]">
+            <a href={nightsHref} class="kt-line kt-display block text-[min(49px,10.8cqw)] tracking-[-0.025em] @5xl:text-[7.65cqw]">
               {night.title.split("\n").map((part, i, parts) => (
                 <span class="kt-part block">
                   {part}{i === parts.length - 1 && (
-                    <span class="kt-date kt-sans relative ml-2 inline-block text-[min(18px,4cqw)] font-semibold tracking-normal @5xl:ml-3 @5xl:text-[2cqw]">{night.date}</span>
+                    <span class="kt-date kt-sans relative ml-2 inline-block text-[min(16px,3.6cqw)] font-semibold tracking-normal @5xl:ml-3 @5xl:text-[1.8cqw]">{night.date}</span>
                   )}
                 </span>
               ))}
@@ -112,6 +116,10 @@ const grainId = `grain-${headingId}`;
       </div>
     </div>
   </div>
+
+  {tagline && (
+    <p class="kt-tag kt-sans pointer-events-none absolute bottom-5 right-5 z-20 max-w-[12rem] text-right text-sm font-semibold @5xl:bottom-10 @5xl:right-12 @5xl:max-w-none @5xl:text-base">{tagline}</p>
+  )}
 
   <!-- film grain, as on the flyers -->
   <svg aria-hidden="true" class="pointer-events-none absolute inset-0 z-30 h-full w-full mix-blend-overlay opacity-[0.18]">
@@ -142,7 +150,7 @@ const grainId = `grain-${headingId}`;
      second line of a two-line night a beat after the first; none on a phone. The date (and the title's star)
      lights up in yellow with it (Joanna, 2026-12-22). */
   .kt-part { transition: translate 0.4s cubic-bezier(0.34, 0.19, 0.15, 1) 0.1s; }
-  .kt-part + .kt-part { transition-delay: 0.26s; }
+  .kt-part + .kt-part { transition-delay: 0.18s; }
   .kt-date, .kt-star { transition: color 0.2s ease-out 0.1s; }
   @container (min-width: 64rem) {
     .kt-item:hover .kt-part, .kt-item:has(:focus-visible) .kt-part, .kt-item.is-hot .kt-part { translate: 8.5cqw 0; }
@@ -153,7 +161,7 @@ const grainId = `grain-${headingId}`;
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .kt[data-kt-reel] .kt-cover { display: block; }
     .kt[data-kt-reel] { --kt-ink: var(--fire-vermilion); }
-    .kt .kt-line, .kt .kt-cta-row { opacity: 0; }
+    .kt .kt-line, .kt .kt-cta-row, .kt .kt-tag { opacity: 0; }
   }
   /* the action is reachable from the first frame: focusing it shows it */
   .kt .kt-cta-row:focus-within { opacity: 1 !important; }
@@ -193,7 +201,7 @@ const grainId = `grain-${headingId}`;
     document.documentElement.removeAttribute("data-intro");
     root.querySelectorAll(".is-hot").forEach((el) => el.classList.remove("is-hot"));
     root.querySelectorAll("video").forEach((v) => v.pause());
-    gsap.set(root.querySelectorAll(".kt-line, .kt-cta-row"), { opacity: 1, clearProps: "transform" });
+    gsap.set(root.querySelectorAll(".kt-line, .kt-cta-row, .kt-tag"), { opacity: 1, clearProps: "transform" });
     root.style.setProperty("--kt-ink", "var(--kt-ink-settled)");
     root.querySelector<HTMLElement>(".kt-cover")?.style.setProperty("display", "none");
   };
@@ -204,7 +212,7 @@ const grainId = `grain-${headingId}`;
     const scroll = root.querySelector<HTMLElement>(".kt-scroll")!;
     // the links, not the items: GSAP folds an element's own translate into its transform, and the hover slide lives on the item
     const lines = [root.querySelector<HTMLElement>("h1")!, ...root.querySelectorAll<HTMLElement>(".kt-item > .kt-line")];
-    const cta = root.querySelector<HTMLElement>(".kt-cta-row")!;
+    const cta = [root.querySelector<HTMLElement>(".kt-cta-row")!, ...root.querySelectorAll<HTMLElement>(".kt-tag")];
     const H = scroll.clientHeight;
     const tl = gsap.timeline();
     const t0 = cover ? CONFIG.start : CONFIG.startBare;

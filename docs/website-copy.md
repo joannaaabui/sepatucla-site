@@ -66,6 +66,7 @@ What differs from `content.ts` as it stands today. Everything else transcribes a
 | Descriptor | For people with more than one thing going on. | Locked |
 | Event line | Sep 28 – Oct 1 · Applications close Sep 29, 11:30 PM | Approved (assembled from the confirmed dates; day-first keeps it scannable) |
 | Lede | UCLA's entrepreneurship fraternity, for founders, musicians, designers and people who haven't decided yet. | Approved (rewritten 2026-12-22; names all three audiences, the last clause is the explorer's permission to start unsure) |
+| Corner line | UCLA's co-ed entrepreneurship fraternity | Approved (Joanna, 2026-12-22; rendered bottom-right of the kinetic hero on the homepage and /recruitment, fading in with the action) |
 | Primary button | Apply | Approved. Shortened from "Apply to SEP" (Joanna, 2026-12-22) |
 | Secondary link | See the schedule → `#rush` | Approved |
 | Index heading | Who's in the room | Approved. Rendered in section 05 over the strip of twelve faces, not in the hero (2026-12-22) |

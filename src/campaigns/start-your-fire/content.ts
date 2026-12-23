@@ -59,6 +59,8 @@ const EVENTS: Event[] = RUSH_NIGHTS.map(({ day, date, title, time, location, inv
  *  No eyebrow, lede or event line: the stack is the whole hero. */
 export const HERO = {
   title: "START YOUR FIRE",
+  /** The corner line, bottom-right of the hero (website-copy.md §01; Joanna, 2026-12-22). */
+  tagline: "UCLA's co-ed entrepreneurship fraternity",
   nights: RUSH_NIGHTS.map(({ title, date }) => ({ title: HERO_BREAKS[title] ?? title, date })),
   nightsHref: "#rush",
   primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
