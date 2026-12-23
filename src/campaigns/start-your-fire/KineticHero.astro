@@ -13,12 +13,13 @@
 //   - the intro, with a reel (Joanna, 2026-12-23, after Nike After Dark's sequencing):
 //       1. the reel plays full-bleed for 1.2 s; the only line on it is SIGMA ETA PI, set exactly like the title
 //          (top-left, display face, vermilion), no header;
-//       2. the reel slides up in one 0.5 s acceleration in and out and reveals the campaign black; the name shifts
-//          up with it and waits at the top edge with 35% of its height cut off; the chapter's logo holds still
-//          and is wiped;
+//       2. the reel slides up in one 0.5 s acceleration in and out and reveals the campaign black; the chapter's
+//          logo holds still and is wiped. As the reel sets off, the name sets off upward in ONE continuous 0.8 s
+//          move, from its place to clear of the top edge: never two moves joined at the edge, where Joanna saw it
+//          hesitate (2026-12-23);
 //       3. the orange field slides up from the bottom edge on the same curve, past full by 30% (Nike's globe
 //          rising past its rest): a panel holding the field and a mirrored copy, so the join is seamless; the name
-//          slides up and out with it;
+//          is clear of the edge before the field reaches the top (no vermilion over orange);
 //       4. the field slides back down into place, and the stack falls with it from above the top edge, the lowest
 //          line leading: COFFEE CHATS first, each line above starting 0.12 s later, START YOUR FIRE last, on top;
 //          every fall is the same 0.5 s on the same curve, so no line can land before the one beneath it;
@@ -223,7 +224,8 @@ const grainId = `grain-${headingId}`;
     startBare: 0.2,              // without a reel: a beat on the field before the stack falls
     move: 0.5,                   // every slide: one quick acceleration in and out
     ease: "power2.inOut",
-    brand: { cut: 0.35 },        // how much of SIGMA ETA PI's height stays cut off after it shifts up with the reel
+    name: { lag: 0, dur: 0.8 },  // SIGMA ETA PI leaves in one continuous move: it sets off this long after the reel
+                                 // does and takes this long from its place to clear of the top edge
     field: { over: 0.3, lag: -0.1 }, // the field rises this far past full (as a fraction of the hero's height);
                                  // it launches this long before the reel has cleared (negative: overlapping)
     settle: { lag: 0 },          // the beat between the field reaching its peak and sliding back down
@@ -279,21 +281,20 @@ const grainId = `grain-${headingId}`;
         });
         gsap.set(panel, { y: H });
       }
-      // 2. the reel lifts; the name shifts up with it and waits at the edge, a little of it cut off
+      // 2. the reel lifts and wipes the logo; the name sets off in one move, from its place to clear of the top edge
       const t0 = CONFIG.start;
-      const introTop = intro ? topIn(intro, root) : 0;
       tl.to(cover, { yPercent: -100, duration: move, ease }, t0);
       if (logo) tl.to(logo, { yPercent: 100, duration: move, ease }, t0);
-      if (intro) tl.to(intro, { y: -(introTop + intro.offsetHeight * CONFIG.brand.cut), duration: move, ease }, t0);
       tl.call(() => video?.pause(), undefined, t0 + move);
       tl.set(cover, { display: "none" }, t0 + move);
-      // 3. the field rises past full; the name slides up and out with it
+      if (intro) {
+        const tName = t0 + CONFIG.name.lag;
+        tl.to(intro, { y: -(topIn(intro, root) + intro.offsetHeight * 1.2), duration: CONFIG.name.dur, ease }, tName);
+        tl.set(intro, { display: "none" }, tName + CONFIG.name.dur);
+      }
+      // 3. the field rises past full
       const t1 = t0 + move + CONFIG.field.lag;
       if (panel) tl.to(panel, { y: -CONFIG.field.over * H, duration: move, ease }, t1);
-      if (intro) {
-        tl.to(intro, { y: -(introTop + intro.offsetHeight * 1.2), duration: move, ease }, t1);
-        tl.set(intro, { display: "none" }, t1 + move);
-      }
       // 4. the field settles back down
       t2 = t1 + move + CONFIG.settle.lag;
       if (panel) tl.to(panel, { y: 0, duration: move, ease }, t2);
