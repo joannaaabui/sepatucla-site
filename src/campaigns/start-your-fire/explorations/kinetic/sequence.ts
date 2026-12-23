@@ -8,10 +8,13 @@
 //      from its place as the top line to clear of the top edge, so it never stops and restarts at the edge;
 //   3. the orange field rises from the bottom past full by `field.over`, starting `field.lag` after the reel
 //      has cleared (negative: overlapping);
-//   4. the field settles back, starting `settle.lag` after the peak, and the stack falls in from above the top
-//      edge with it: the lowest line first through the edge, each line above `fall.stagger` later, the title
-//      last, on top (a line from above cannot land before the lines beneath it);
-//   5. the action fades in `cta.lag` after the last line lands, the header returns, and the hover pass runs.
+//   4. the field settles back, starting `settle.lag` after the peak (negative: the rise is cut short there and
+//      settles from wherever it is), and the stack falls in from above the top edge with it: the lowest line
+//      first through the edge, each line above `fall.stagger` later, the title last, on top (a line from above
+//      cannot land before the lines beneath it);
+//   5. the action fades in `cta.lag` after the last line lands, the header returns, and the hover pass runs
+//      over the nights, `demo.after` after the last line lands (negative: while the title is still falling),
+//      on the hover slide's own CSS curve (`demo.slide`, which is also what a real hover uses).
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 
@@ -26,27 +29,54 @@ export interface SeqConfig {
   settle: Move & { lag: number };
   fall: Move & { lag: number; stagger: number };
   cta: { lag: number; dur: number };
-  demo: { after: number; step: number; hold: number };
+  demo: {
+    after: number; step: number; hold: number;
+    /** "down": MEET THE CHAPTER first; "up": COFFEE CHATS first */
+    order: "down" | "up";
+    /** the hover slide itself, a CSS transition: its curve must be a cubic-bezier */
+    slide: { dur: number; delay: number; ease: string };
+  };
 }
 
+// Joanna's settings from the tuner, 2026-12-23
 export const DEFAULT_CONFIG: SeqConfig = {
-  start: 1.2,
+  start: 1.6,
   cover: { dur: 0.5, ease: "power2.inOut" },
-  name: { lag: 0, dur: 0.8, ease: "power2.inOut" },
-  field: { lag: -0.1, over: 0.3, dur: 0.5, ease: "power2.inOut" },
-  settle: { lag: 0, dur: 0.5, ease: "power2.inOut" },
-  fall: { lag: 0, stagger: 0.12, dur: 0.5, ease: "power2.inOut" },
-  cta: { lag: -0.1, dur: 0.3 },
-  demo: { after: 0.05, step: 0.4, hold: 0.34 },
+  name: { lag: -0.1, dur: 0.8, ease: "power2.inOut" },
+  field: { lag: -0.6, over: 0.35, dur: 0.85, ease: "power2.inOut" },
+  settle: { lag: -0.7, dur: 0.35, ease: "power2.inOut" },
+  fall: { lag: 0.25, stagger: 0.19, dur: 0.85, ease: "cubic-bezier(0.53, 0.21, 0.17, 0.98)" },
+  cta: { lag: 1.25, dur: 0.15 },
+  demo: { after: -0.45, step: 0.4, hold: 0.34, order: "down", slide: { dur: 0.4, delay: 0.1, ease: "cubic-bezier(0.34, 0.19, 0.15, 1)" } },
+};
+
+/** GSAP's named eases, each with the cubic-bezier that comes closest (for drawing, and for CSS). */
+export const PRESETS: [string, [number, number, number, number]][] = [
+  ["power1.inOut", [0.45, 0, 0.55, 1]], ["power2.inOut", [0.65, 0, 0.35, 1]], ["power3.inOut", [0.83, 0, 0.17, 1]],
+  ["power4.inOut", [0.86, 0, 0.07, 1]], ["expo.inOut", [0.87, 0, 0.13, 1]], ["circ.inOut", [0.85, 0, 0.15, 1]],
+  ["sine.inOut", [0.37, 0, 0.63, 1]], ["power2.out", [0.33, 1, 0.68, 1]], ["power3.out", [0.22, 1, 0.36, 1]],
+  ["expo.out", [0.16, 1, 0.3, 1]], ["power2.in", [0.32, 0, 0.67, 0]], ["power3.in", [0.64, 0, 0.78, 0]],
+  ["back.out(1.2)", [0.34, 1.3, 0.64, 1]], ["none", [0.25, 0.25, 0.75, 0.75]],
+];
+
+export const parseBezier = (ease: string) => {
+  const m = ease.match(/^cubic-bezier\(([^)]+)\)$/);
+  return m ? (m[1].split(",").map((n) => Number(n.trim())) as [number, number, number, number]) : null;
+};
+
+/** The ease as CSS: a cubic-bezier as it is, a named GSAP ease as its nearest bezier. */
+export const toCssEase = (ease: string) => {
+  if (parseBezier(ease)) return ease;
+  const b = PRESETS.find(([n]) => n === ease)?.[1] ?? [0.65, 0, 0.35, 1];
+  return `cubic-bezier(${b.join(", ")})`;
 };
 
 /** A GSAP ease from a name ("power2.inOut") or a CSS-style curve ("cubic-bezier(0.65, 0, 0.35, 1)"). */
 export const resolveEase = (ease: string): string | gsap.EaseFunction => {
-  const m = ease.match(/^cubic-bezier\(([^)]+)\)$/);
-  if (!m) return ease;
-  const [x1, y1, x2, y2] = m[1].split(",").map((n) => Number(n.trim()));
-  const id = `bez-${x1}-${y1}-${x2}-${y2}`.replace(/\./g, "_");
-  return CustomEase.get(id) || CustomEase.create(id, `M0,0 C${x1},${y1} ${x2},${y2} 1,1`);
+  const b = parseBezier(ease);
+  if (!b) return ease;
+  const id = `bez-${b.join("-")}`.replace(/\./g, "_").replace(/-+-/g, "-m");
+  return CustomEase.get(id) || CustomEase.create(id, `M0,0 C${b[0]},${b[1]} ${b[2]},${b[3]} 1,1`);
 };
 
 /** Where each beat sits on the clock, for the build and for drawing the timeline. */
@@ -54,27 +84,27 @@ export const schedule = (c: SeqConfig, lineCount = 5) => {
   const cover = c.start;
   const name = c.start + c.name.lag;
   const field = cover + c.cover.dur + c.field.lag;
-  const settle = field + c.field.dur + c.settle.lag;
+  const settle = Math.max(field + c.field.dur + c.settle.lag, field); // never before the rise starts
   const fall = settle + c.fall.lag;
   const landed = fall + (lineCount - 1) * c.fall.stagger + c.fall.dur;
   const cta = landed + c.cta.lag;
   const demo = landed + c.demo.after;
-  const end = demo + (lineCount - 2) * c.demo.step + c.demo.hold; // the pass runs over the nights, not the title
+  const end = Math.max(demo + (lineCount - 2) * c.demo.step + c.demo.hold, cta + c.cta.dur); // the pass runs over the nights, not the title
   return { cover, name, field, settle, fall, landed, cta, demo, end };
 };
 
-export interface Track { key: keyof SeqConfig | "demo"; label: string; at: number; dur: number }
+export interface Track { key: keyof SeqConfig; label: string; at: number; dur: number }
 export const tracks = (c: SeqConfig, lineCount = 5): Track[] => {
   const s = schedule(c, lineCount);
   return [
     { key: "start", label: "Reel alone", at: 0, dur: c.start },
     { key: "cover", label: "Reel lifts", at: s.cover, dur: c.cover.dur },
     { key: "name", label: "Name leaves", at: s.name, dur: c.name.dur },
-    { key: "field", label: "Field rises", at: s.field, dur: c.field.dur },
+    { key: "field", label: "Field rises", at: s.field, dur: Math.min(c.field.dur, s.settle - s.field) },
     { key: "settle", label: "Field settles", at: s.settle, dur: c.settle.dur },
     { key: "fall", label: "Stack falls", at: s.fall, dur: (lineCount - 1) * c.fall.stagger + c.fall.dur },
     { key: "cta", label: "Action fades", at: s.cta, dur: c.cta.dur },
-    { key: "demo", label: "Hover pass", at: s.demo, dur: s.end - s.demo },
+    { key: "demo", label: "Hover pass", at: s.demo, dur: (lineCount - 2) * c.demo.step + c.demo.hold },
   ];
 };
 
@@ -124,6 +154,11 @@ export const buildSequence = (root: HTMLElement, c: SeqConfig = DEFAULT_CONFIG, 
   const s = schedule(c, lines.length);
   if (nav) document.documentElement.setAttribute("data-intro", "");
 
+  // the hover slide's own curve, for the pass and for a real hover alike
+  root.style.setProperty("--kt-hover-dur", `${c.demo.slide.dur}s`);
+  root.style.setProperty("--kt-hover-delay", `${c.demo.slide.delay}s`);
+  root.style.setProperty("--kt-hover-ease", toCssEase(c.demo.slide.ease));
+
   // the panel: the field exactly in its top part, then the field mirrored below it, so it can rise past full
   panel.style.height = `${(1 + c.field.over) * 100}%`;
   const fieldH = `${100 / (1 + c.field.over)}%`;
@@ -139,8 +174,14 @@ export const buildSequence = (root: HTMLElement, c: SeqConfig = DEFAULT_CONFIG, 
   const introTop = topIn(intro, root);
   tl.to(intro, { y: -(introTop + intro.offsetHeight * 1.2), duration: c.name.dur, ease: resolveEase(c.name.ease) }, s.name);
   tl.set(intro, { display: "none" }, s.name + c.name.dur);
-  // 3. the field rises past full
-  tl.to(panel, { y: -c.field.over * H, duration: c.field.dur, ease: resolveEase(c.field.ease) }, s.field);
+  // 3. the field rises past full. If the settle starts before the rise is done, the rise is cut there: it
+  //    follows the first part of its curve up to that moment, and the settle takes over from where it is.
+  const riseDur = Math.min(c.field.dur, s.settle - s.field);
+  const riseEase = gsap.parseEase(resolveEase(c.field.ease) as any);
+  const frac = c.field.dur > 0 ? riseDur / c.field.dur : 1;
+  const risen = riseEase(frac); // how much of the rise happens before the cut
+  const peak = H - (1 + c.field.over) * H * risen;
+  if (riseDur > 0) tl.to(panel, { y: peak, duration: riseDur, ease: frac < 1 ? (t: number) => riseEase(t * frac) / risen : riseEase }, s.field);
   // 4. the field settles back; the stack falls from above the top edge. Every line starts the same distance up
   //    (the stack's bottom edge, so the whole column waits just above the top) and the lowest line leads: first
   //    through the edge, first to stop, at the stack's bottom boundary; each line above starts a beat later and
@@ -153,10 +194,12 @@ export const buildSequence = (root: HTMLElement, c: SeqConfig = DEFAULT_CONFIG, 
     tl.set(el, { opacity: 1 }, at);
     tl.fromTo(el, { y: -drop }, { y: 0, duration: c.fall.dur, ease: resolveEase(c.fall.ease) }, at);
   });
-  // 5. the action fades in, the header comes back, then the hover pass
+  // 5. the action fades in, the header comes back, then the hover pass over the nights
   tl.fromTo(cta, { opacity: 0 }, { opacity: 1, duration: c.cta.dur, ease: "none" }, s.cta);
   if (nav) tl.call(() => document.documentElement.removeAttribute("data-intro"), undefined, s.cta);
-  root.querySelectorAll<HTMLElement>(".kt-item").forEach((item, i) => {
+  const items = [...root.querySelectorAll<HTMLElement>(".kt-item")];
+  if (c.demo.order === "up") items.reverse();
+  items.forEach((item, i) => {
     const on = s.demo + i * c.demo.step;
     tl.call(() => item.classList.add("is-hot"), undefined, on);
     tl.call(() => item.classList.remove("is-hot"), undefined, on + c.demo.hold);

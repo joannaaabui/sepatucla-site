@@ -123,8 +123,8 @@ const grainId = `grain-${headingId}`;
   .kt-scroll { scrollbar-width: none; }
   .kt-scroll::-webkit-scrollbar { display: none; }
   /* Nike's hover: each line of the night slides sideways 8.5% of the width on Nike's curve, after a beat */
-  .kt-part { transition: translate 0.4s cubic-bezier(0.34, 0.19, 0.15, 1) 0.1s; }
-  .kt-part + .kt-part { transition-delay: 0.18s; }
+  .kt-part { transition: translate var(--kt-hover-dur, 0.4s) var(--kt-hover-ease, cubic-bezier(0.34, 0.19, 0.15, 1)) var(--kt-hover-delay, 0.1s); }
+  .kt-part + .kt-part { transition-delay: calc(var(--kt-hover-delay, 0.1s) + 0.08s); }
   .kt-date, .kt-star { transition: color 0.2s ease-out 0.1s; }
   @container (min-width: 64rem) {
     .kt-item:hover .kt-part, .kt-item:has(:focus-visible) .kt-part, .kt-item.is-hot .kt-part { translate: 8.5cqw 0; }
