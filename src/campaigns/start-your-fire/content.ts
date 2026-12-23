@@ -24,9 +24,9 @@ export const CAMPAIGN = {
     "Pursue your interests unapologetically.",
   ],
   // One primary label everywhere (website-copy.md, Global) and one secondary label; the secondary
-  // points at the homepage schedule from other pages, and at /recruitment from the nav.
+  // points at the schedule on /recruitment (the homepage is the hero alone from 2026-12-22).
   cta: { href: "https://airtable.com/appSnX1iSjVDpRnfu/pagx7m7xtSaUQWM4S/form", label: "Apply" } as Action,
-  secondaryCta: { href: "/#rush", label: "See the schedule" } as Action,
+  secondaryCta: { href: "/recruitment#rush", label: "See the schedule" } as Action,
   // Fall 2026 (docs/creative-brief.md, Dates).
   dates: { applicationsDue: "Sep 29, 11:30 PM", eventsRange: "Sep 28 – Oct 1" },
   positioning: "A professional fraternity at UCLA for people with more than one thing going on.",
@@ -62,15 +62,17 @@ export const HERO = {
   /** The corner line, bottom-right of the hero (website-copy.md §01; Joanna, 2026-12-22). */
   tagline: "UCLA's co-ed entrepreneurship fraternity",
   nights: RUSH_NIGHTS.map(({ title, date }) => ({ title: HERO_BREAKS[title] ?? title, date })),
-  nightsHref: "#rush",
+  nightsHref: "/recruitment#rush",
   primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
-  secondary: { href: "#rush", label: "See schedule" } as Action,
+  secondary: { href: "/recruitment", label: "See schedule" } as Action,
   /** The chapter's reel: an 8 s, 480 px stand-in capture (seconds 29.5–37.5) until the real export lands. */
   reel: { src: "/campaign/start-your-fire/rush.webm", poster: "/campaign/start-your-fire/rush-poster.jpg" },
 };
 
-// Homepage: six sections, one idea — SEP is people who are genuinely excited about what they do,
-// and who make each other's lives more interesting. Event first, then the chapter.
+// The approved homepage sections (website-copy.md §01–§06). From 2026-12-22 the homepage itself is the
+// kinetic hero alone; §02 and §06 make the Recruitment page and §03–§05 (with §06) make the About page
+// (docs/information-architecture.md). One idea throughout — SEP is people who are genuinely excited
+// about what they do, and who make each other's lives more interesting.
 // Everything in [brackets] is a placeholder to replace with verified SEP assets before publishing.
 export const HOMEPAGE = {
   navCta: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
@@ -82,7 +84,7 @@ export const HOMEPAGE = {
     eventLine: `${CAMPAIGN.dates.eventsRange} · Applications close ${CAMPAIGN.dates.applicationsDue}`,
     lede: "UCLA's entrepreneurship fraternity, for founders, musicians, designers and people who haven't decided yet.",
     primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
-    secondary: { href: "#rush", label: "See the schedule" } as Action,
+    secondary: { href: "/recruitment#rush", label: "See the schedule" } as Action,
     indexHeading: "Who's in the room",
   },
 
@@ -143,17 +145,29 @@ export const HOMEPAGE = {
     title: "Start somewhere.",
     body: "Whether you're pursuing something you love or still figuring out what that is, we'd love to meet you.",
     primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
-    secondary: { href: "#rush", label: "See the schedule" } as Action,
+    secondary: { href: "/recruitment#rush", label: "See the schedule" } as Action,
     closes: `Applications close ${CAMPAIGN.dates.applicationsDue}.`,
   },
 };
 
-// /recruitment: the kinetic stack on the dark field as the opener, then the same schedule and application
-// details as the homepage (website-copy.md §02 and §06); no copy of its own.
+// /about: the chapter itself, and what it is building (the Building page's job, folded in here on
+// 2026-12-22). §03 Positioning opens the page, then §04 Work, §05 Community and §06 as the close.
+export const ABOUT = {
+  title: "About",
+  description: CAMPAIGN.positioning,
+  positioning: HOMEPAGE.positioning,
+  work: HOMEPAGE.work,
+  community: HOMEPAGE.community,
+  finalCta: HOMEPAGE.finalCta,
+};
+
+// /recruitment: one page about the events and the application (website-copy.md §02 and §06); no copy of
+// its own. The kinetic hero is the homepage's alone (Joanna, 2026-12-22); this page opens with its title
+// and the dates line, the primary action beside them.
 export const RECRUITMENT = {
   title: "Recruitment",
   description: `Rush week ${CAMPAIGN.dates.eventsRange}. ${HOMEPAGE.rush.closes}`,
-  hero: { ...HERO, reel: undefined },
+  primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
   rush: HOMEPAGE.rush,
   finalCta: HOMEPAGE.finalCta,
 };

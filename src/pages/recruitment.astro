@@ -1,50 +1,27 @@
 ---
-// /recruitment: rush schedule and application details for the current cycle, on the same system as the
-// homepage. The whole page is on the campaign theme (Joanna, 2026-12-22: dark throughout, nav included):
-// the kinetic stack opens on the black field (the ink stays vermilion; no reel), then the schedule tiles and
-// the closing on the same field, all from the campaign's content.ts.
+// /recruitment: one page about the events and the application (Joanna, 2026-12-22). The title and the dates
+// line open it with the primary action, then the four nights as tiles (#rush) and the closing, all from the
+// campaign's content.ts (website-copy.md §02 and §06). One primary action at the top and one in the closing;
+// the tiles carry no button. The kinetic hero is the homepage's alone, so this page is on the chapter tokens.
 import Base from "../layouts/Base.astro";
-import KineticHero from "../campaigns/start-your-fire/KineticHero.astro";
+import Hero from "../sections/Hero.astro";
 import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
 import CTA from "../sections/CTA.astro";
 import Button from "../components/Button.astro";
-import "../campaigns/start-your-fire/theme.css";
-import { CAMPAIGN, HOMEPAGE, RECRUITMENT } from "../campaigns/start-your-fire/content";
+import { HOMEPAGE, RECRUITMENT } from "../campaigns/start-your-fire/content";
 
-const { hero, rush, finalCta } = RECRUITMENT;
+const { rush, finalCta, primary } = RECRUITMENT;
 ---
 
-<Base title={RECRUITMENT.title} description={RECRUITMENT.description} theme={CAMPAIGN.slug} navCta={HOMEPAGE.navCta}>
-  <Fragment slot="head">
-    <link rel="preload" href="/fonts/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin />
-  </Fragment>
+<Base title={RECRUITMENT.title} description={RECRUITMENT.description} navCta={HOMEPAGE.navCta}>
+  <Hero title={RECRUITMENT.title} size="giant">
+    <p class="text-statement text-ink">{RECRUITMENT.description}</p>
+    <Button slot="actions" href={primary.href} size="lg">{primary.label}</Button>
+  </Hero>
 
-  <!-- The opener: the kinetic stack on the dark field -->
-  <KineticHero
-    title={hero.title}
-    tagline={hero.tagline}
-    nights={hero.nights}
-    nightsHref={hero.nightsHref}
-    primary={hero.primary}
-    secondary={hero.secondary}
-    field="dark"
-  />
-
-  <!-- The schedule -->
-  <RecruitmentTimeline id="rush" title={rush.title} subtitle={rush.body} events={rush.events}>
-    <span>{rush.closes}</span>
-    <Button href={CAMPAIGN.cta.href}>{CAMPAIGN.cta.label}</Button>
-  </RecruitmentTimeline>
+  <!-- The four nights -->
+  <RecruitmentTimeline id="rush" title={rush.title} subtitle={rush.body} events={rush.events} />
 
   <!-- The application -->
   <CTA id="apply" title={finalCta.title} body={finalCta.body} primary={finalCta.primary} note={finalCta.closes} />
 </Base>
-
-<style is:global>
-  /* Lighter secondary text on the dark field, for legibility (Joanna, 2026-12-22). Scoped to this page
-     by Astro's per-page CSS; fold into theme.css when that file is next edited. */
-  html[data-theme="start-your-fire"] {
-    --muted: #d3c6b5;
-  }
-</style>

@@ -137,9 +137,25 @@ Tuesday because Wed and Thu are invite-only.
 ## Recruitment page
 
 `/recruitment` ships from 2026-12-22 (see `docs/information-architecture.md`). It has no copy of
-its own: the kinetic hero stack opens it (same rows as "Kinetic hero" above, on the dark field),
-then §02 Rush week and §06 Final CTA as written. Page title **Recruitment**; meta description is
-assembled from the dates: "Rush week Sep 28 – Oct 1. Applications close Sep 29, 11:30 PM."
+its own: the page title **Recruitment** opens it with the dates line as its lede and **Apply**, then
+§02 Rush week and §06 Final CTA as written. The dates line doubles as the meta description: "Rush
+week Sep 28 – Oct 1. Applications close Sep 29, 11:30 PM." (The kinetic hero stack that opened the
+page until later on 2026-12-22 is the homepage's alone now.)
+
+## About page
+
+`/about` ships from 2026-12-22 (the homepage became the hero alone; see
+`docs/information-architecture.md`). It has no copy of its own: §03 Positioning opens it (the
+headline at the giant step, the two paragraphs as the lede, the three candids under them), then §04
+Work, §05 Community with "Who's in the room" and the index link, and §06 Final CTA as written. Two
+rows carried over from the Alumni page sit under the faces: the figure **30+ companies / Alumni
+destinations** and a link **Alumni → /alumni**. Page title **About**; the meta description is the
+positioning line.
+
+| Row | Copy | Status |
+| --- | --- | --- |
+| Nav labels | About · Recruitment · People | Proposed 2026-12-22 (Joanna's words) |
+| Alumni link | Alumni → /alumni | Proposed 2026-12-22 |
 
 ## People page
 

@@ -119,10 +119,12 @@ scrolls, with scroll moves that fit Hybrid, the campaign and a contemporary, you
 
 Decided: one idea, used twice. The page is an opaque sheet with 1.5rem corners (`--radius-xl`).
 
-- **Top: the Curtain** (`src/components/Curtain.astro`, used through Base's `curtain` slot). The opener is
-  pinned and fills the viewport (`KineticHero fill`). Scrolling the first viewport covers it with the sheet
-  while it recedes: scale to 92%, corners to the sheet radius, a dim toward ink at 45%. Once covered it stops
-  painting and the reel pauses.
+- **Top: the Curtain** (`src/components/Curtain.astro`, used through Base's `curtain` slot). The opener
+  fills the viewport (`KineticHero fill`) and, since later on 2026-12-22, is the whole homepage. Following
+  About, Recruitment or People covers it with the rising sheet while it recedes: scale to 92%, corners to the
+  sheet radius, a dim toward ink at 45%; then the page loads on that surface. (It began as a scroll-driven
+  recession under the homepage's sections; Joanna then made the homepage the hero alone, so the same move
+  became the exit.)
 - **The header floats** (`Nav variant="overlay"`): fixed, no surface, in the ink the opener is showing (the
   hero lends its live colour through `data-curtain-ink`: vermilion over the reel, burgundy on the field, so
   the no-vermilion-on-orange rule holds). It settles onto its 85% surface and blur the moment the sheet
@@ -132,7 +134,7 @@ Decided: one idea, used twice. The page is an opaque sheet with 1.5rem corners (
   edge is the separation.
 - Nothing else moves on scroll. Rows, tiles and faces arrive as they are; the site directions' restraint
   stands, and the three moves are structural (where the page is), not decorative.
-- Reduced motion: the opener is still covered by the sheet but does not recede; the header still settles.
+- Reduced motion: the link is simply followed; the footer reveal has no motion of its own.
 
 ## Exits: six scroll morphs on Mobbin, three closings for the hero (2026-12-22)
 

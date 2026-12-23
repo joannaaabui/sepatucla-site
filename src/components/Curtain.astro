@@ -1,49 +1,63 @@
 ---
-// A full-screen opener the page slides over (site directions, scroll, 2026-12-22; after Waabi's full-bleed
-// opener under a floating header and Superpower's page-as-a-sheet on Mobbin). The opener is pinned at the
-// top of the page. As the visitor scrolls, the page sheet (Base.astro) covers it and the opener recedes:
-// it scales to 92%, its corners round to the sheet radius and it dims toward ink. The header, when it is
-// the overlay variant, settles onto its surface the moment the sheet passes under it. Once covered, the
-// opener stops painting and any reel in it pauses. An element in the opener marked data-curtain-ink lends
-// the header its current text colour, so the header reads over whatever the opener is showing.
-// Reduced motion: the script does not drive the recession (the opener is simply covered); no transition
-// or animation is involved, so the global rule needs no help.
-// Slot: the opener, full height. Use it through Base's `curtain` slot so the sheet follows it.
+// The homepage opener, and the way off it (site directions, scroll, 2026-12-22; after Waabi's full-bleed
+// opener under a floating header and Superpower's page-as-a-sheet on Mobbin). The opener fills the viewport
+// and is the whole page. Following a link to another page of the site plays the exit: the page sheet rises
+// from the bottom while the opener recedes (scale to 92%, corners to the sheet radius, a dim toward ink),
+// the header settles onto its surface as the sheet reaches it, then the next page loads on that same
+// surface. The hero state comes back only by way of the wordmark, which loads the homepage afresh.
+// --p is the recession, 0 to 1, registered in tokens.css so it transitions on the motion tokens (and so the
+// global reduced-motion rule collapses it: under reduced motion the link is simply followed). An element
+// marked data-curtain-ink lends the overlay header its current text colour, so the header reads over
+// whatever the opener is showing. Back/forward restores the opener at rest.
 ---
 
-<div data-curtain class="sticky top-0 z-0 h-[100svh] bg-surface [--p:0]">
+<div data-curtain class="relative h-[100svh] bg-surface [--p:0] [transition:--p_var(--duration-slow)_var(--ease-emphasized)]">
   <div class="relative h-full origin-center overflow-hidden rounded-[calc(var(--p)*var(--radius-xl))] [transform:scale(calc(1-0.08*var(--p)))] will-change-transform">
     <slot />
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-40 bg-ink opacity-[calc(var(--p)*0.45)]"></div>
   </div>
+  <div data-curtain-sheet aria-hidden="true" class="pointer-events-none fixed inset-0 z-10 translate-y-full rounded-t-xl bg-surface transition-transform duration-slow ease-emphasized"></div>
 </div>
 
 <script>
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = document.querySelector<HTMLElement>('[data-nav="overlay"]');
+  const curtain = document.querySelector<HTMLElement>("[data-curtain]");
+  const sheet = curtain?.querySelector<HTMLElement>("[data-curtain-sheet]");
 
-  document.querySelectorAll<HTMLElement>("[data-curtain]").forEach((el) => {
-    const video = el.querySelector("video");
-    const inkEl = el.querySelector<HTMLElement>("[data-curtain-ink]");
+  if (curtain && sheet) {
+    const inkEl = curtain.querySelector<HTMLElement>("[data-curtain-ink]");
     if (inkEl && nav) {
       const sync = () => nav.style.setProperty("--nav-ink", getComputedStyle(inkEl).color);
       sync();
       new MutationObserver(sync).observe(inkEl, { attributes: true, attributeFilter: ["style", "class"] });
     }
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const h = el.offsetHeight || innerHeight;
-      const y = Math.max(0, scrollY);
-      if (!reduce) el.style.setProperty("--p", Math.min(1, y / h).toFixed(4));
-      nav?.toggleAttribute("data-over", y < h - (nav.offsetHeight || 0));
-      const covered = y >= h;
-      el.style.visibility = covered ? "hidden" : "";
-      if (covered) video?.pause();
+
+    const rest = () => {
+      curtain.style.setProperty("--p", "0");
+      sheet.style.translate = "";
+      nav?.setAttribute("data-over", "");
     };
-    const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
-    addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", schedule);
-    update();
-  });
+    const leave = (href: string) => {
+      curtain.style.setProperty("--p", "1");
+      sheet.style.translate = "0 0";
+      const done = () => {
+        nav?.removeAttribute("data-over");
+        location.assign(href);
+      };
+      sheet.addEventListener("transitionend", done, { once: true });
+      setTimeout(done, 700); // in case the transition never reports (a hidden tab)
+    };
+
+    document.addEventListener("click", (e) => {
+      if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest("a[href]");
+      if (!a || a.getAttribute("target") === "_blank" || a.hasAttribute("download")) return;
+      const url = new URL((a as HTMLAnchorElement).href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      e.preventDefault();
+      leave(url.href);
+    });
+    addEventListener("pageshow", (e) => { if (e.persisted) rest(); });
+  }
 </script>

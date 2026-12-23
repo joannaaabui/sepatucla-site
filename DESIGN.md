@@ -71,10 +71,12 @@ tiles and the footer are the second convergence of the site directions (`docs/si
 (`standard`, `emphasized`). `prefers-reduced-motion` collapses every transition and animation
 globally, so components never need their own reduced-motion branch.
 
-**Scroll.** The page is an opaque sheet (`Base.astro`) with `rounded-xl` corners. It slides over a
-pinned, receding opener at the top (`Curtain`, with the header floating in the opener's ink until the
-sheet passes under it) and lifts off the pinned footer at the end. Those are the only scroll-driven
-moves; sections, rows and tiles arrive as they are. Decided in `docs/site-directions.md`, "Scroll".
+**Scroll and the exit.** The page is an opaque sheet (`Base.astro`) with `rounded-xl` corners that
+lifts off the pinned footer at the end. The homepage is an opener alone (`Curtain`, the header floating
+in the opener's ink): following a link to another page plays the exit, the sheet rising while the
+opener recedes, on `duration-slow` and `ease-emphasized`. Those are the only scroll- or
+navigation-driven moves; sections, rows and tiles arrive as they are. Decided in
+`docs/site-directions.md`, "Scroll", and `docs/design-decisions.md`.
 
 **Focus.** One global `:focus-visible` outline in the accent color. Components do not define
 their own.
@@ -95,9 +97,9 @@ fetches or knows which campaign it is on.
 | `Media` | `video` `square` `portrait` (4:5) `landscape` (4:3) `wide` | Image via `src`, anything else via slot |
 | `MemberCard` | filled / with `role` / placeholder | Vue, shared by directory and sections. 4:5 photo at 8px, no well, no border; name at 600 over one muted line. The directory lays cards in a regular 2 / 3 / 4 grid under a title-step class heading |
 | `ProjectReel` | `fit` viewport/parent | Vue. The Building page's looping, scroll-driven list of projects, after auge-xp.com/works: wheel, drag and arrow keys move it, a click jumps, the active title grows to the title step beside the media, a band of ink tracks progress and the text inverts over it. Takes `projects: Project[]`, `title`, `subtitle` |
-| `Nav` | `sticky` `overlay` | Rendered once by `Base.astro`: People, Alumni and Recruitment left, wordmark centred, Apply right (default from `src/data/site.ts`, overridable per campaign), no rule. `overlay` (a page with a Curtain) is fixed with no surface, in the colour the campaign sets as `--nav-ink` / `--nav-ink-on`, until the Curtain removes `data-over` |
+| `Nav` | `sticky` `overlay` | Rendered once by `Base.astro`: People, Alumni and Recruitment left, wordmark centred, Apply right (default from `src/data/site.ts`, overridable per campaign), no rule. `overlay` (a page with a Curtain) is fixed with no surface, visible once the kinetic intro is done, in the colour the opener lends it as `--nav-ink` / `--nav-ink-on`, until the Curtain removes `data-over` on the exit |
 | `Footer` | — | Rendered once by `Base.astro`, pinned beneath the sheet on the alt surface: one row of links, the email and the copyright, then the wordmark at 17vw cut off the bottom of the page (decorative, `aria-hidden`). No rule: the sheet's edge separates them |
-| `Curtain` | — | A full-viewport opener the sheet slides over: pinned, then scaled to 92%, rounded to `rounded-xl` and dimmed as the first viewport scrolls; stops painting (and pauses any video) once covered. Use through Base's `curtain` slot. An element in it marked `data-curtain-ink` lends the overlay header its live text colour |
+| `Curtain` | — | The homepage opener and the way off it: full viewport; following a site link plays the exit, the sheet rising from the bottom while the opener scales to 92%, rounds to `rounded-xl` and dims (`--p`, registered in `tokens.css`), then the page loads. Use through Base's `curtain` slot with nothing in the default slot. An element in it marked `data-curtain-ink` lends the overlay header its live text colour. Under reduced motion the link is simply followed |
 
 Variant pattern: a `base` class string plus a `variants` map keyed by prop. Add a variant by
 adding a key. Add a new component only when no variant of an existing one fits.

@@ -1,32 +1,21 @@
 ---
-// Homepage for the current cycle: START YOUR FIRE. Copy and data live in the campaign's content.ts;
-// to run a new cycle, point this page at a new campaign folder. The hero carries the campaign theme;
-// everything under it is the chapter layer on the chapter tokens (docs/site-directions.md).
+// Homepage for the current cycle: START YOUR FIRE. The page is the kinetic hero alone (Joanna, 2026-12-22):
+// it fills the viewport under the floating header, and following About, Recruitment or People plays the
+// hero's recession under the rising page sheet (Curtain) before the next page loads. Copy and data live in
+// the campaign's content.ts; to run a new cycle, point this page at a new campaign folder.
 import Base from "../layouts/Base.astro";
 import KineticHero from "../campaigns/start-your-fire/KineticHero.astro";
-import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
-import EditorialSplit from "../sections/EditorialSplit.astro";
-import ProjectShowcase from "../sections/ProjectShowcase.astro";
-import MemberProfiles from "../sections/MemberProfiles.astro";
-import CTA from "../sections/CTA.astro";
 import Curtain from "../components/Curtain.astro";
-import Button from "../components/Button.astro";
 import "../campaigns/start-your-fire/theme.css";
 import { CAMPAIGN, HERO, HOMEPAGE } from "../campaigns/start-your-fire/content";
-import { spreadMembers } from "../data/members";
-
-const { rush, positioning, work, community, finalCta } = HOMEPAGE;
-const room = spreadMembers(12);
 ---
 
-<Base title="Start your fire" description={CAMPAIGN.positioning} navCta={HOMEPAGE.navCta} nav="overlay">
+<Base title="Start your fire" description={CAMPAIGN.positioning} navCta={HOMEPAGE.navCta} nav="overlay" footer={false}>
   <Fragment slot="head">
     <link rel="preload" href="/fonts/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   </Fragment>
 
-  <!-- 01 Hero: what's on, and when. The kinetic intro (Joanna's final cut, 2026-12-22), on the campaign theme,
-       filling the viewport under the floating header; the page sheet slides over it (Curtain). -->
   <Curtain slot="curtain">
     <div data-theme={CAMPAIGN.slug} class="h-full">
       <KineticHero
@@ -42,43 +31,4 @@ const room = spreadMembers(12);
       />
     </div>
   </Curtain>
-
-  <!-- 02 Rush week: how can I meet them? The four nights as date-first tiles. -->
-  <RecruitmentTimeline id="rush" title={rush.title} subtitle={rush.body} events={rush.events}>
-    <span>{rush.closes}</span>
-    <Button href={CAMPAIGN.cta.href}>{CAMPAIGN.cta.label}</Button>
-  </RecruitmentTimeline>
-
-  <!-- 03 Positioning: what makes SEP different? Shown, not declared. -->
-  <EditorialSplit id="positioning" title={positioning.title}>
-    {positioning.paragraphs.map((p) => <p>{p}</p>)}
-    <ul slot="below" class="grid grid-cols-3 gap-4">
-      {positioning.photos.map((c) => (
-        <li class="aspect-[4/5] overflow-hidden rounded-sm bg-surface-alt">
-          <img src={c.src} alt="" loading="lazy" class="h-full w-full object-cover" style={`object-position:${c.pos}`} />
-        </li>
-      ))}
-    </ul>
-  </EditorialSplit>
-
-  <!-- 04 Social proof: are they actually doing interesting things? -->
-  <ProjectShowcase id="work" title={work.title} subtitle={work.subtitle} projects={work.projects} layout="rows" />
-
-  <!-- 05 Community: would I enjoy being around them? The people themselves, under the approved heading. -->
-  <EditorialSplit id="community" title={community.title}>
-    {community.paragraphs.map((p) => <p>{p}</p>)}
-    <MemberProfiles
-      slot="below"
-      id="room"
-      title={community.indexHeading}
-      members={room}
-      size="statement"
-      standalone={false}
-      moreHref={community.more.href}
-      moreLabel={community.more.label}
-    />
-  </EditorialSplit>
-
-  <!-- 06 Final CTA: should I apply? -->
-  <CTA id="apply" title={finalCta.title} body={finalCta.body} primary={finalCta.primary} secondary={finalCta.secondary} note={finalCta.closes} />
 </Base>
