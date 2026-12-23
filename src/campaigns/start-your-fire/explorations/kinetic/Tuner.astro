@@ -9,21 +9,9 @@ import Sequence from "./Sequence.astro";
 ---
 
 <div data-tuner class="tuner">
-  <div class="tuner-stage" data-stage>
-    <div class="tuner-fit" data-fit>
-      <div class="tuner-frame" data-frame>
-        <Sequence manual headingId="tuner-title" />
-      </div>
-    </div>
-  </div>
-
-  <aside class="tuner-panel" aria-label="Intro timing">
-    <header>
-      <h1>Intro timing</h1>
-      <p>The homepage intro, rebuilt on every change. Drag a value, pick a curve or draw one, scrub the timeline. When it is right, copy the settings and paste them in chat.</p>
-    </header>
-
-    <section aria-label="Playback" class="tuner-transport">
+  <div class="tuner-side">
+    <section aria-label="Playback" class="tuner-pane">
+      <h2>Playback</h2>
       <div class="row">
         <button type="button" data-replay>Replay</button>
         <button type="button" data-toggle>Pause</button>
@@ -32,6 +20,8 @@ import Sequence from "./Sequence.astro";
           <option value="0.5">Half speed</option>
           <option value="0.25">Quarter speed</option>
         </select>
+      </div>
+      <div class="row">
         <select data-size aria-label="Frame size">
           <option value="1440x900">1440 × 900</option>
           <option value="1024x768">1024 × 768</option>
@@ -45,12 +35,14 @@ import Sequence from "./Sequence.astro";
         <div class="tl-labels" data-tl-labels></div>
         <div class="tl-lanes" data-tl-lanes></div>
       </div>
+      <p>Space plays and pauses, R replays, the arrow keys step 0.05 s. Drag on the lanes to scrub.</p>
     </section>
 
-    <section aria-label="Moves" class="tuner-tracks" data-tracks></section>
-
-    <section aria-label="Curve" class="tuner-curve">
-      <h2>Curve for <span data-curve-track>the reel</span></h2>
+    <section aria-label="Curve" class="tuner-pane tuner-curve" data-curve-pane hidden>
+      <header>
+        <h2>Curve for <span data-curve-track>the reel</span></h2>
+        <button type="button" data-curve-close>Close</button>
+      </header>
       <canvas data-curve width="640" height="640" aria-label="Easing curve: drag the two handles"></canvas>
       <div class="row">
         <select data-presets aria-label="Ease"></select>
@@ -61,22 +53,42 @@ import Sequence from "./Sequence.astro";
         <button type="button" data-apply-all>Use this curve for every move</button>
       </div>
     </section>
+  </div>
+
+  <div class="tuner-stage" data-stage>
+    <div class="tuner-fit" data-fit>
+      <div class="tuner-frame" data-frame>
+        <Sequence manual headingId="tuner-title" />
+      </div>
+    </div>
+  </div>
+
+  <aside class="tuner-panel" aria-label="Moves">
+    <header>
+      <h1>Intro timing</h1>
+      <p>The homepage intro, rebuilt on every change. Drag a value while it plays; Curve opens that move's curve on the left. When it is right, copy the settings and paste them in chat.</p>
+    </header>
+
+    <section aria-label="Moves" class="tuner-tracks" data-tracks></section>
 
     <section aria-label="Settings" class="tuner-export">
       <h2>Settings</h2>
-      <textarea data-json readonly rows="16" aria-label="Settings as JSON"></textarea>
+      <textarea data-json readonly rows="12" aria-label="Settings as JSON"></textarea>
       <div class="row">
         <button type="button" data-copy>Copy settings</button>
         <button type="button" data-link>Copy link</button>
         <button type="button" data-reset>Reset to defaults</button>
       </div>
-      <p>Keys: space plays and pauses, R replays, the arrow keys step 0.05 s.</p>
     </section>
   </aside>
 </div>
 
 <style is:global>
-  .tuner { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100dvh; font-family: var(--font-campaign-sans); color: var(--ink); }
+  .tuner { display: grid; grid-template-columns: 340px minmax(0, 1fr) 380px; height: 100dvh; font-family: var(--font-campaign-sans); color: var(--ink); }
+  .tuner-side { display: grid; align-content: start; min-height: 0; overflow-y: auto; border-right: 1px solid var(--line); background: var(--surface); }
+  .tuner-pane { display: grid; gap: 10px; padding: 20px; border-bottom: 1px solid var(--line); }
+  .tuner-pane[hidden] { display: none; }
+  .tuner-curve header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .tuner-stage { display: grid; place-items: center; min-width: 0; min-height: 0; padding: 24px; }
   .tuner-fit { overflow: hidden; outline: 1px solid var(--line); }
   .tuner-frame { transform-origin: top left; }
@@ -119,9 +131,13 @@ import Sequence from "./Sequence.astro";
   /* the curve */
   .tuner canvas { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--line); touch-action: none; cursor: crosshair; }
   .tuner textarea { width: 100%; resize: vertical; line-height: 1.4; font-size: 12px; font-variant-numeric: tabular-nums; }
-  @media (max-width: 900px) {
-    .tuner { grid-template-columns: 1fr; grid-template-rows: minmax(0, 50dvh) minmax(0, 1fr); }
-    .tuner-panel { border-left: 0; border-top: 1px solid var(--line); }
+  /* narrower than three columns: the hero across the top, playback and the curve on the left, the moves on the right */
+  @media (max-width: 1100px) {
+    .tuner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 42dvh) minmax(0, 1fr); }
+    .tuner-stage { grid-column: 1 / -1; grid-row: 1; }
+    .tuner-side, .tuner-panel { grid-row: 2; border-top: 1px solid var(--line); }
+    .tuner-side { border-right: 1px solid var(--line); }
+    .tuner-panel { border-left: 0; }
   }
 </style>
 
@@ -310,7 +326,7 @@ import Sequence from "./Sequence.astro";
           </label>`; }).join("")}
         ${t.ease ? `<div class="row">
           <select data-ease-for="${t.key}" aria-label="Ease for ${t.label}">${presetOptions((cfg[t.key] as any).ease)}</select>
-          <button type="button" data-edit="${t.key}" aria-pressed="${editing === t.key}">Curve</button>
+          <button type="button" data-edit="${t.key}" aria-pressed="${!curvePane.hidden && editing === t.key}">Curve</button>
         </div>` : ""}
       </div>`).join("");
   };
@@ -328,7 +344,7 @@ import Sequence from "./Sequence.astro";
     const el = e.target as HTMLSelectElement;
     if (!el.dataset.easeFor) return;
     const key = el.dataset.easeFor as keyof SeqConfig;
-    if (el.value === "custom") { editing = key; draw(); return; }
+    if (el.value === "custom") { editing = key; openCurve(); return; }
     (cfg[key] as any).ease = el.value;
     editing = key; syncCurve(); save(); rebuild(true);
   });
@@ -336,8 +352,13 @@ import Sequence from "./Sequence.astro";
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-edit]");
     if (!b) return;
     editing = b.dataset.edit as keyof SeqConfig;
-    tuner.querySelectorAll("[data-edit]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    syncCurve();
+    openCurve();
+  });
+  const curvePane = q<HTMLElement>("[data-curve-pane]");
+  const openCurve = () => { curvePane.hidden = false; syncCurve(); };
+  q<HTMLButtonElement>("[data-curve-close]").addEventListener("click", () => {
+    curvePane.hidden = true;
+    tuner.querySelectorAll("[data-edit]").forEach((x) => x.setAttribute("aria-pressed", "false"));
   });
 
   // --- the curve editor: the selected move's ease, drawn; two handles when it is a cubic-bezier
@@ -394,7 +415,7 @@ import Sequence from "./Sequence.astro";
     q<HTMLElement>("[data-curve-track]").textContent = TRACKS.find((t) => t.key === editing)!.label.toLowerCase();
     presetSel.innerHTML = presetOptions(e);
     easeInput.value = e;
-    tuner.querySelectorAll("[data-edit]").forEach((x) => x.setAttribute("aria-pressed", String((x as HTMLElement).dataset.edit === editing)));
+    tuner.querySelectorAll("[data-edit]").forEach((x) => x.setAttribute("aria-pressed", String(!curvePane.hidden && (x as HTMLElement).dataset.edit === editing)));
     draw();
   };
   presetSel.addEventListener("change", () => {
