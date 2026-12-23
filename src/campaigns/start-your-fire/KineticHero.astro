@@ -26,7 +26,12 @@
 //   - with a reel, the chapter's logo sits in the middle of it, held in place while the reel lifts, so the field's
 //     edge wipes up over it (Joanna, 2026-12-22);
 //   - a short line in the bottom-right corner, the chapter in five words, fading in with the action (Joanna,
-//     2026-12-22).
+//     2026-12-22);
+//   - the chapter's name rides after the title's star, set exactly like a night's date (Switzer semibold at the
+//     cap line), so the title has the device every night has (Joanna, 2026-12-22: placement 3 of the six on
+//     /explorations). It is part of the title line: it comes in with the title and lights with the star. On a
+//     phone the line would not fit, so below a 36rem container the name takes its own line one step under the
+//     title, at the title's left edge.
 // While the intro plays, <html> carries data-intro and the site header stays hidden (Nav.astro); it comes
 // back as the action fades in.
 // Markup is the settled state: field, settled ink, lines visible, no cover. The animated start state is applied
@@ -43,6 +48,8 @@ export interface Night { title: string; date: string }
 interface Props {
   /** The headline without its full stop; the star takes its place. */
   title: string;
+  /** The chapter's name, after the star, set like a night's date; on a phone, its own line under the title. */
+  brand?: string;
   nights: Night[];
   /** The corner line, bottom-right. */
   tagline?: string;
@@ -59,7 +66,7 @@ interface Props {
   fill?: boolean;
   headingId?: string;
 }
-const { title, tagline, nights, nightsHref = "#rush", primary, secondary, field = "orange", reel, fill = false, headingId = "hero-title" } = Astro.props;
+const { title, brand, tagline, nights, nightsHref = "#rush", primary, secondary, field = "orange", reel, fill = false, headingId = "hero-title" } = Astro.props;
 const grainId = `grain-${headingId}`;
 ---
 
@@ -96,6 +103,9 @@ const grainId = `grain-${headingId}`;
     <div class:list={["px-5 pb-6 @5xl:px-12 @5xl:pb-10", fill ? "pt-[7rem] md:pt-[5.5rem] @5xl:pt-[6.5rem]" : "pt-10 @5xl:pt-16"]}>
       <h1 id={headingId} class="kt-line kt-display -ml-2 whitespace-nowrap text-[min(41px,9.45cqw)] tracking-[-0.03em] @5xl:-ml-6 @5xl:text-[7.83cqw]">
         {title}<span aria-hidden="true" class="kt-star">*</span>
+        {brand && (
+          <span class="kt-brand kt-date kt-sans relative block text-[min(16px,3.6cqw)] font-semibold tracking-normal @xl:ml-2 @xl:inline-block @5xl:ml-3 @5xl:text-[1.8cqw]">{brand}</span>
+        )}
       </h1>
       <ul class="kt-stack mt-1 pl-4 @5xl:mt-2 @5xl:pl-[8.5cqw]" aria-label="Rush week">
         {nights.map((night) => (
@@ -145,6 +155,11 @@ const grainId = `grain-${headingId}`;
   /* the date rides at the cap line, the same distance up on every line */
   .kt-date { top: -1.5em; }
   @container (min-width: 64rem) { .kt-date { top: -2.2em; } }
+  /* the chapter's name: on a phone, its own line one step under the title at the title's edge; from 36rem the
+     title is capped at 41px and the line fits, so it rides after the star like a date */
+  .kt-brand { top: 0; margin-top: 4px; }
+  @container (min-width: 36rem) { .kt-brand { top: -1.5em; margin-top: 0; } }
+  @container (min-width: 64rem) { .kt-brand { top: -2.2em; } }
   /* the star: bigger than the type it follows, pulled down so it sits on the cap height, not above it */
   .kt-star { display: inline-block; font-size: 1.45em; line-height: 0; vertical-align: top; translate: 0.02em 0.2em; }
   .kt-grade { filter: grayscale(0.6) contrast(1.1) brightness(0.85); }
@@ -159,7 +174,7 @@ const grainId = `grain-${headingId}`;
   @container (min-width: 64rem) {
     .kt-item:hover .kt-part, .kt-item:has(:focus-visible) .kt-part, .kt-item.is-hot .kt-part { translate: 8.5cqw 0; }
   }
-  .kt-item:hover .kt-date, .kt-item:has(:focus-visible) .kt-date, .kt-item.is-hot .kt-date, h1:hover .kt-star { color: var(--fire-yellow); }
+  .kt-item:hover .kt-date, .kt-item:has(:focus-visible) .kt-date, .kt-item.is-hot .kt-date, h1:hover .kt-star, h1:hover .kt-brand { color: var(--fire-yellow); }
   /* the animated start state, only where the script will run: reel showing, lines and action hidden, vermilion ink
      over the reel. The script sets the inline values that take over from here. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

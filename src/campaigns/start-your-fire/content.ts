@@ -59,6 +59,10 @@ const EVENTS: Event[] = RUSH_NIGHTS.map(({ day, date, title, time, location, inv
  *  No eyebrow, lede or event line: the stack is the whole hero. */
 export const HERO = {
   title: "START YOUR FIRE",
+  /** The chapter's name, after the title's star, set like the nights' dates (Joanna's pick, 2026-12-22: placement 3
+   *  of the six on /explorations). The kinetic hero is the homepage's alone since 2026-12-22, so this is the only
+   *  hero that carries it; a page that renders KineticHero again passes HERO.brand with the rest of HERO. */
+  brand: "SIGMA ETA PI",
   /** The corner line, bottom-right of the hero (website-copy.md §01; Joanna, 2026-12-22). */
   tagline: "UCLA's co-ed entrepreneurship fraternity",
   nights: RUSH_NIGHTS.map(({ title, date }) => ({ title: HERO_BREAKS[title] ?? title, date })),
