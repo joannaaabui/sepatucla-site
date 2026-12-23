@@ -1,0 +1,149 @@
+---
+// "Kinetic intro, re-sequenced" (Joanna, 2026-12-23): the production hero (KineticHero.astro) with a new intro,
+// after Nike After Dark's sequencing. Markup, type and styles are the production ones so this ports as one file.
+//   1. The reel plays full-bleed. The top line is SIGMA ETA PI, set exactly like the title (top-left, display
+//      face, vermilion). No header.
+//   2. The reel slides up (0.5 s, ease in and out) and reveals the campaign black; the chapter's logo holds
+//      still and is wiped. SIGMA ETA PI sets off upward in one continuous move, from its place as the top line
+//      to clear of the top edge, so it never stops and restarts at the edge.
+//   3. The orange field slides up from the bottom edge on the same curve, past full by a little (Nike's globe
+//      rising past its rest); the name is gone by the time the field reaches the top.
+//   4. The field slides back down into place (Nike's globe sinking), and the stack falls with it from above the
+//      top edge: the lowest line first through the edge, each line above a beat later, the title last on top,
+//      every fall 0.5 s on the same ease, stopping where the stack's bottom lands.
+//   5. The settled hero: START YOUR FIRE* SIGMA ETA PI at the top, the nights under it, the action fading in,
+//      the header back, the scripted hover pass.
+// No held poses, no springs: every move is one quick acceleration in and out. The timeline is built by
+// ./sequence.ts from a config (DEFAULT_CONFIG there); /explorations/kinetic-tuner edits that config live
+// on this same component and exports it.
+import { HERO } from "../../content";
+import CampaignCta from "../../CampaignCta.astro";
+import logo from "../../sep-logo.png";
+
+interface Props { headingId?: string; /** true: do not autoplay; the tuner builds the timeline itself */ manual?: boolean }
+const { headingId = "seq-title", manual = false } = Astro.props;
+const { title, brand, tagline, nights, nightsHref, primary, secondary, reel } = HERO;
+const grainId = `grain-${headingId}`;
+---
+
+<section
+  data-kt-seq
+  data-kt-reel
+  data-kt-manual={manual || undefined}
+  aria-labelledby={headingId}
+  class="kt @container relative h-full min-h-[560px] w-full overflow-hidden bg-[var(--fire-black)] text-[var(--kt-ink)]"
+  style="--kt-ink-settled: var(--fire-burgundy);"
+>
+  <!-- the orange field: a panel taller than the hero, so it can rise past full and settle back; its top part is
+       the flyer field exactly, the rest the field's edge colour -->
+  <div aria-hidden="true" class="kt-panel absolute inset-x-0 top-0 z-0 h-full overflow-hidden">
+    <div class="kt-field absolute inset-x-0 top-0 h-full"></div>
+    <div class="kt-field kt-field-mirror absolute inset-x-0 top-full h-full"></div>
+  </div>
+
+  <!-- the reel, full-bleed, over the field; it lifts first -->
+  <div aria-hidden="true" class="kt-cover pointer-events-none absolute inset-0 z-10 hidden overflow-hidden">
+    <img src={reel.poster} alt="" class="kt-grade absolute inset-0 h-full w-full object-cover" />
+    <video class="kt-grade absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="auto" tabindex="-1">
+      <source src={reel.src} type="video/webm" />
+    </video>
+    <div class="absolute inset-0 bg-[var(--fire-burgundy)]/35 mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-[var(--fire-black)]/35"></div>
+    <!-- the logo holds still while the reel lifts: the cover's edge wipes up over it -->
+    <div class="kt-logo absolute inset-0 grid place-items-center">
+      <img src={logo.src} width={logo.width} height={logo.height} alt="" class="w-[min(16cqw,7rem)]" />
+    </div>
+  </div>
+
+  <!-- the type -->
+  <div class="kt-scroll absolute inset-0 z-20 overflow-y-auto overflow-x-hidden">
+    <div class="px-5 pb-6 pt-[7rem] md:pt-[5.5rem] @5xl:px-12 @5xl:pb-10 @5xl:pt-[6.5rem]">
+      <div class="relative">
+        <!-- the intro's top line: the chapter's name set like the title, over the reel; it leaves before the stack falls -->
+        <p aria-hidden="true" class="kt-brand-intro kt-line kt-display absolute left-0 top-0 -ml-2 whitespace-nowrap text-[min(41px,9.45cqw)] tracking-[-0.03em] text-[var(--fire-vermilion)] @5xl:-ml-6 @5xl:text-[7.83cqw]">{brand}</p>
+        <h1 id={headingId} class="kt-line kt-display -ml-2 whitespace-nowrap text-[min(41px,9.45cqw)] tracking-[-0.03em] @5xl:-ml-6 @5xl:text-[7.83cqw]">
+          {title}<span aria-hidden="true" class="kt-star">*</span>
+          <span class="kt-brand kt-date kt-sans relative block text-[min(16px,3.6cqw)] font-semibold tracking-normal @xl:ml-2 @xl:inline-block @5xl:ml-3 @5xl:text-[1.8cqw]">{brand}</span>
+        </h1>
+      </div>
+      <ul class="kt-stack mt-1 pl-4 @5xl:mt-2 @5xl:pl-[8.5cqw]" aria-label="Rush week">
+        {nights.map((night) => (
+          <li class="kt-item">
+            <a href={nightsHref} class="kt-line kt-display block text-[min(49px,9.5cqw)] tracking-[-0.025em] @5xl:text-[7.65cqw]">
+              {night.title.split("\n").map((part, i, parts) => (
+                <span class="kt-part block">
+                  {part}{i === parts.length - 1 && (
+                    <span class="kt-date kt-sans relative ml-2 inline-block text-[min(16px,3.2cqw)] font-semibold tracking-normal @5xl:ml-3 @5xl:text-[1.8cqw]">{night.date}</span>
+                  )}
+                </span>
+              ))}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="kt-cta-row kt-sans mt-8 flex items-center gap-6 @5xl:mt-12">
+        <CampaignCta href={primary.href} label={primary.label} tone="field" />
+        <a href={secondary.href} class="whitespace-nowrap text-base font-semibold transition-colors duration-fast ease-standard hover:text-[var(--fire-yellow)] @5xl:text-xl">{secondary.label} ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="kt-tag kt-sans pointer-events-none absolute bottom-5 right-5 z-20 max-w-[12rem] text-right text-sm font-semibold @5xl:bottom-10 @5xl:right-12 @5xl:max-w-none @5xl:text-base">{tagline}</p>
+
+  <!-- film grain, as on the flyers -->
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 z-30 h-full w-full mix-blend-overlay opacity-[0.18]">
+    <filter id={grainId}><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" /></filter>
+    <rect width="100%" height="100%" filter={`url(#${grainId})`}></rect>
+  </svg>
+</section>
+
+<style>
+  .kt { --kt-ink: var(--kt-ink-settled); }
+  .kt-field { background: var(--fire-field); }
+  /* the panel continues below the field as the field mirrored, so the join is seamless when it shows */
+  .kt-field-mirror { transform: scaleY(-1); }
+  .kt-display { font-family: var(--font-campaign-display); font-weight: 700; text-transform: uppercase; }
+  .kt-sans { font-family: var(--font-campaign-sans); }
+  /* jenga: each line's box is cap height to baseline; line-height 0.76 = cap height + ~4px at the phone size */
+  .kt-line, .kt-part { line-height: 0.76; text-box: trim-both cap alphabetic; }
+  .kt-part { white-space: nowrap; }
+  /* one step of the 4px scale between lines: 4px on a phone, 8px on desktop */
+  .kt-item + .kt-item, .kt-part + .kt-part { margin-top: 4px; }
+  @container (min-width: 64rem) { .kt-item + .kt-item, .kt-part + .kt-part { margin-top: 8px; } }
+  /* the date rides at the cap line, the same distance up on every line */
+  .kt-date { top: -1.5em; }
+  @container (min-width: 64rem) { .kt-date { top: -2.2em; } }
+  /* the chapter's name after the star: on a phone its own line one step under the title */
+  .kt-brand { top: 0; margin-top: 4px; }
+  @container (min-width: 36rem) { .kt-brand { top: -1.5em; margin-top: 0; } }
+  @container (min-width: 64rem) { .kt-brand { top: -2.2em; } }
+  /* the star: bigger than the type it follows, pulled down so it sits on the cap height, not above it */
+  .kt-star { display: inline-block; font-size: 1.45em; line-height: 0; vertical-align: top; translate: 0.02em 0.2em; }
+  .kt-grade { filter: grayscale(0.6) contrast(1.1) brightness(0.85); }
+  .kt-scroll { scrollbar-width: none; }
+  .kt-scroll::-webkit-scrollbar { display: none; }
+  /* Nike's hover: each line of the night slides sideways 8.5% of the width on Nike's curve, after a beat */
+  .kt-part { transition: translate 0.4s cubic-bezier(0.34, 0.19, 0.15, 1) 0.1s; }
+  .kt-part + .kt-part { transition-delay: 0.18s; }
+  .kt-date, .kt-star { transition: color 0.2s ease-out 0.1s; }
+  @container (min-width: 64rem) {
+    .kt-item:hover .kt-part, .kt-item:has(:focus-visible) .kt-part, .kt-item.is-hot .kt-part { translate: 8.5cqw 0; }
+  }
+  .kt-item:hover .kt-date, .kt-item:has(:focus-visible) .kt-date, .kt-item.is-hot .kt-date, h1:hover .kt-star, h1:hover .kt-brand { color: var(--fire-yellow); }
+  /* the intro's top line exists only while the intro plays */
+  .kt-brand-intro { display: none; }
+  /* the animated start state, only where the script will run: reel showing with the name over it, lines and
+     action hidden. The script sets the inline values that take over from here. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .kt[data-kt-reel] .kt-cover { display: block; }
+    .kt[data-kt-reel] .kt-brand-intro { display: block; }
+    .kt .kt-line, .kt .kt-cta-row, .kt .kt-tag { opacity: 0; }
+    .kt .kt-brand-intro { opacity: 1; }
+  }
+  .kt .kt-cta-row:focus-within { opacity: 1 !important; }
+</style>
+
+<script>
+  import { autoplay } from "./sequence";
+  autoplay();
+</script>

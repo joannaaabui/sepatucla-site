@@ -1,0 +1,451 @@
+---
+// The intro's timing, editable live (Joanna, 2026-12-23: "a tool that allows me to adjust the curve for the motion
+// and timing of the text"). The same Sequence component the frames show, rebuilt from the config on every change;
+// each move has its duration, its offset from the beat before it and its ease (a GSAP ease, or a curve drawn by
+// hand, through CustomEase). The settings persist in the URL and in this browser; "Copy settings" gives the JSON
+// to paste into chat, and whoever ports it drops those values into DEFAULT_CONFIG (sequence.ts) and the hero.
+// Preview only: /explorations/kinetic-tuner, nothing here is imported by a production page.
+import Sequence from "./Sequence.astro";
+---
+
+<div data-tuner class="tuner">
+  <div class="tuner-stage" data-stage>
+    <div class="tuner-fit" data-fit>
+      <div class="tuner-frame" data-frame>
+        <Sequence manual headingId="tuner-title" />
+      </div>
+    </div>
+  </div>
+
+  <aside class="tuner-panel" aria-label="Intro timing">
+    <header>
+      <h1>Intro timing</h1>
+      <p>The homepage intro, rebuilt on every change. Drag a value, pick a curve or draw one, scrub the timeline. When it is right, copy the settings and paste them in chat.</p>
+    </header>
+
+    <section aria-label="Playback" class="tuner-transport">
+      <div class="row">
+        <button type="button" data-replay>Replay</button>
+        <button type="button" data-toggle>Pause</button>
+        <select data-speed aria-label="Speed">
+          <option value="1">Full speed</option>
+          <option value="0.5">Half speed</option>
+          <option value="0.25">Quarter speed</option>
+        </select>
+        <select data-size aria-label="Frame size">
+          <option value="1440x900">1440 × 900</option>
+          <option value="1024x768">1024 × 768</option>
+          <option value="390x844">390 × 844</option>
+        </select>
+        <label class="check"><input type="checkbox" data-loop /> Loop</label>
+      </div>
+      <input type="range" data-scrub min="0" max="5" step="0.01" value="0" aria-label="Time" />
+      <p class="time" data-time>0.00 s</p>
+      <div class="tl" data-timeline>
+        <div class="tl-labels" data-tl-labels></div>
+        <div class="tl-lanes" data-tl-lanes></div>
+      </div>
+    </section>
+
+    <section aria-label="Moves" class="tuner-tracks" data-tracks></section>
+
+    <section aria-label="Curve" class="tuner-curve">
+      <h2>Curve for <span data-curve-track>the reel</span></h2>
+      <canvas data-curve width="640" height="640" aria-label="Easing curve: drag the two handles"></canvas>
+      <div class="row">
+        <select data-presets aria-label="Ease"></select>
+        <input type="text" data-ease spellcheck="false" aria-label="Ease, as GSAP reads it" />
+      </div>
+      <div class="row">
+        <button type="button" data-draw>Draw a custom curve</button>
+        <button type="button" data-apply-all>Use this curve for every move</button>
+      </div>
+    </section>
+
+    <section aria-label="Settings" class="tuner-export">
+      <h2>Settings</h2>
+      <textarea data-json readonly rows="16" aria-label="Settings as JSON"></textarea>
+      <div class="row">
+        <button type="button" data-copy>Copy settings</button>
+        <button type="button" data-link>Copy link</button>
+        <button type="button" data-reset>Reset to defaults</button>
+      </div>
+      <p>Keys: space plays and pauses, R replays, the arrow keys step 0.05 s.</p>
+    </section>
+  </aside>
+</div>
+
+<style is:global>
+  .tuner { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100dvh; font-family: var(--font-campaign-sans); color: var(--ink); }
+  .tuner-stage { display: grid; place-items: center; min-width: 0; min-height: 0; padding: 24px; }
+  .tuner-fit { overflow: hidden; outline: 1px solid var(--line); }
+  .tuner-frame { transform-origin: top left; }
+  .tuner-panel { display: grid; align-content: start; gap: 28px; min-height: 0; overflow-y: auto; border-left: 1px solid var(--line); background: var(--surface); padding: 20px 20px 48px; }
+  .tuner-panel h1 { font-size: 18px; font-weight: 600; }
+  .tuner-panel h2, .tuner-panel h3 { font-size: 13px; font-weight: 600; }
+  .tuner-panel p { margin-top: 6px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .tuner-panel section { display: grid; gap: 10px; }
+  .tuner .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .tuner button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tuner button:hover { border-color: var(--ink); }
+  .tuner select, .tuner input[type="text"], .tuner input[type="number"], .tuner textarea { padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; }
+  .tuner select option { color: #000; }
+  .tuner input[type="number"] { width: 72px; }
+  .tuner input[type="text"] { flex: 1; min-width: 160px; }
+  .tuner input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .tuner .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+  .tuner .time { margin: 0; font-variant-numeric: tabular-nums; }
+  /* the timeline: one lane per move, the playhead over them */
+  .tuner .tl { display: grid; grid-template-columns: 96px 1fr; gap: 0 8px; margin-top: 4px; }
+  .tuner .tl-labels, .tuner .tl-lanes { display: grid; align-content: start; gap: 4px; }
+  .tuner .tl-labels div, .tuner .tl-lane { height: 12px; font-size: 11px; line-height: 12px; }
+  .tuner .tl-labels div { color: var(--muted); white-space: nowrap; }
+  .tuner .tl-lanes { position: relative; cursor: ew-resize; touch-action: none; }
+  .tuner .tl-lane { position: relative; background: color-mix(in srgb, var(--line) 45%, transparent); }
+  .tuner .tl-bar { position: absolute; top: 0; height: 100%; background: var(--accent); }
+  .tuner .tl-bar.is-on { background: var(--fire-yellow); }
+  .tuner .tl-ruler { position: relative; height: 14px; font-size: 10px; color: var(--muted); }
+  .tuner .tl-tick { position: absolute; top: 0; height: 100%; padding-left: 3px; border-left: 1px solid var(--line); line-height: 14px; }
+  .tuner .tl-head { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink); pointer-events: none; }
+  /* the moves */
+  .tuner .trk { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .tuner .trk header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .tuner .trk header span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tuner .fld { display: grid; grid-template-columns: 1fr 72px; align-items: center; gap: 2px 10px; }
+  .tuner .fld > span { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+  .tuner .fld output { font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+  .tuner .trk .row select { flex: 1; }
+  .tuner .trk .row button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  /* the curve */
+  .tuner canvas { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--line); touch-action: none; cursor: crosshair; }
+  .tuner textarea { width: 100%; resize: vertical; line-height: 1.4; font-size: 12px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) {
+    .tuner { grid-template-columns: 1fr; grid-template-rows: minmax(0, 50dvh) minmax(0, 1fr); }
+    .tuner-panel { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  import { DEFAULT_CONFIG, buildSequence, resetSequence, resolveEase, tracks, type SeqConfig } from "./sequence";
+
+  type Path = string[];
+  interface Field { path: Path; label: string; min: number; max: number; step: number; unit?: "%" }
+  interface TrackUi { key: keyof SeqConfig; label: string; ease?: boolean; fields: Field[] }
+  const TRACKS: TrackUi[] = [
+    { key: "start", label: "Reel alone", fields: [{ path: ["start"], label: "plays alone for", min: 0, max: 4, step: 0.05 }] },
+    { key: "cover", label: "Reel lifts", ease: true, fields: [{ path: ["cover", "dur"], label: "takes", min: 0.1, max: 2, step: 0.05 }] },
+    { key: "name", label: "Name leaves", ease: true, fields: [
+      { path: ["name", "lag"], label: "starts this long after the reel starts lifting (negative: before)", min: -1, max: 1.5, step: 0.05 },
+      { path: ["name", "dur"], label: "takes", min: 0.1, max: 2.5, step: 0.05 },
+    ] },
+    { key: "field", label: "Field rises", ease: true, fields: [
+      { path: ["field", "lag"], label: "starts this long after the reel has cleared (negative: overlapping)", min: -1, max: 1.5, step: 0.05 },
+      { path: ["field", "over"], label: "rises past full by", min: 0, max: 1, step: 0.05, unit: "%" },
+      { path: ["field", "dur"], label: "takes", min: 0.1, max: 2, step: 0.05 },
+    ] },
+    { key: "settle", label: "Field settles", ease: true, fields: [
+      { path: ["settle", "lag"], label: "starts this long after the peak", min: -1, max: 1.5, step: 0.05 },
+      { path: ["settle", "dur"], label: "takes", min: 0.1, max: 2, step: 0.05 },
+    ] },
+    { key: "fall", label: "Stack falls", ease: true, fields: [
+      { path: ["fall", "lag"], label: "starts this long after the settle starts", min: -1, max: 1.5, step: 0.05 },
+      { path: ["fall", "stagger"], label: "each line starts this long after the one below it", min: 0, max: 0.6, step: 0.01 },
+      { path: ["fall", "dur"], label: "each line takes", min: 0.1, max: 2, step: 0.05 },
+    ] },
+    { key: "cta", label: "Action fades in", fields: [
+      { path: ["cta", "lag"], label: "starts this long after the last line lands", min: -1, max: 1.5, step: 0.05 },
+      { path: ["cta", "dur"], label: "takes", min: 0, max: 1.5, step: 0.05 },
+    ] },
+  ];
+  const EASED = TRACKS.filter((t) => t.ease).map((t) => t.key);
+  // GSAP's named eases, with the cubic-bezier that comes closest, for "Draw a custom curve"
+  const PRESETS: [string, [number, number, number, number]][] = [
+    ["power1.inOut", [0.45, 0, 0.55, 1]], ["power2.inOut", [0.65, 0, 0.35, 1]], ["power3.inOut", [0.83, 0, 0.17, 1]],
+    ["power4.inOut", [0.86, 0, 0.07, 1]], ["expo.inOut", [0.87, 0, 0.13, 1]], ["circ.inOut", [0.85, 0, 0.15, 1]],
+    ["sine.inOut", [0.37, 0, 0.63, 1]], ["power2.out", [0.33, 1, 0.68, 1]], ["power3.out", [0.22, 1, 0.36, 1]],
+    ["expo.out", [0.16, 1, 0.3, 1]], ["power2.in", [0.32, 0, 0.67, 0]], ["power3.in", [0.64, 0, 0.78, 0]],
+    ["back.out(1.2)", [0.34, 1.3, 0.64, 1]], ["none", [0.25, 0.25, 0.75, 0.75]],
+  ];
+  const KEY = "kt-tuner-config";
+
+  const q = <T extends Element>(sel: string, from: ParentNode = document) => {
+    const el = from.querySelector<T>(sel);
+    if (!el) throw new Error(`tuner: missing ${sel}`);
+    return el;
+  };
+  const tuner = q<HTMLElement>("[data-tuner]");
+  const hero = q<HTMLElement>("[data-kt-seq]", tuner);
+  const stage = q<HTMLElement>("[data-stage]", tuner);
+  const fit = q<HTMLElement>("[data-fit]", tuner);
+  const frame = q<HTMLElement>("[data-frame]", tuner);
+  const lineCount = hero.querySelectorAll(".kt-item").length + 1;
+
+  // --- the config: URL hash, then this browser, then the defaults
+  const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
+  const merge = (base: any, over: any): any => {
+    if (typeof base !== "object" || base === null || typeof over !== "object" || over === null) return over ?? base;
+    const out: any = { ...base };
+    for (const k of Object.keys(over)) out[k] = k in base ? merge(base[k], over[k]) : over[k];
+    return out;
+  };
+  const load = (): SeqConfig => {
+    const m = location.hash.match(/c=([^&]+)/);
+    try { if (m) return merge(clone(DEFAULT_CONFIG), JSON.parse(atob(m[1]))); } catch {}
+    try { const s = localStorage.getItem(KEY); if (s) return merge(clone(DEFAULT_CONFIG), JSON.parse(s)); } catch {}
+    return clone(DEFAULT_CONFIG);
+  };
+  let cfg = load();
+  const get = (path: Path) => path.reduce((o: any, k) => o[k], cfg) as number;
+  const set = (path: Path, v: number | string) => { const o = path.slice(0, -1).reduce((o: any, k) => o[k], cfg); o[path[path.length - 1]] = v; };
+  const json = () => JSON.stringify(cfg, null, 2);
+  let linkTimer = 0;
+  const save = () => {
+    localStorage.setItem(KEY, JSON.stringify(cfg));
+    q<HTMLTextAreaElement>("[data-json]").value = json();
+    clearTimeout(linkTimer); // the link follows a beat later, so a drag does not rewrite the URL on every move
+    linkTimer = setTimeout(() => history.replaceState(null, "", `#c=${btoa(JSON.stringify(cfg))}`), 300) as unknown as number;
+  };
+
+  // --- the frame: the hero at a real size, scaled to the stage
+  let size: [number, number] = [1440, 900];
+  const layout = () => {
+    const [w, h] = size;
+    frame.style.width = `${w}px`; frame.style.height = `${h}px`;
+    const s = Math.min((stage.clientWidth - 48) / w, (stage.clientHeight - 48) / h, 1);
+    frame.style.transform = `scale(${s})`;
+    fit.style.width = `${w * s}px`; fit.style.height = `${h * s}px`;
+  };
+  new ResizeObserver(layout).observe(stage);
+
+  // --- the timeline
+  let tl: gsap.core.Timeline | undefined;
+  let speed = 1;
+  let loop = false;
+  const rebuild = (keep = false) => {
+    const t = keep && tl ? tl.time() : 0;
+    const paused = keep && tl ? tl.paused() : false;
+    resetSequence(hero);
+    tl = buildSequence(hero, cfg, { nav: false });
+    tl.timeScale(speed);
+    tl.eventCallback("onComplete", () => { if (loop) rebuild(); });
+    if (keep) { tl.pause(Math.min(t, tl.duration())); if (!paused) tl.play(); }
+    drawTimeline();
+  };
+
+  const scrub = q<HTMLInputElement>("[data-scrub]");
+  const timeEl = q<HTMLElement>("[data-time]");
+  const toggle = q<HTMLButtonElement>("[data-toggle]");
+  const lanes = q<HTMLElement>("[data-tl-lanes]");
+  const labels = q<HTMLElement>("[data-tl-labels]");
+  let bars: { el: HTMLElement; at: number; end: number }[] = [];
+  let head: HTMLElement;
+  const drawTimeline = () => {
+    const end = tl?.duration() || 1;
+    const rows = tracks(cfg, lineCount);
+    labels.innerHTML = rows.map((r) => `<div>${r.label}</div>`).join("");
+    lanes.innerHTML = rows.map((r) => `<div class="tl-lane"><div class="tl-bar" style="left:${(r.at / end) * 100}%;width:${(r.dur / end) * 100}%"></div></div>`).join("")
+      + `<div class="tl-ruler">${Array.from({ length: Math.floor(end / 0.5) + 1 }, (_, i) => `<div class="tl-tick" style="left:${((i * 0.5) / end) * 100}%">${(i * 0.5).toFixed(1)}</div>`).join("")}</div>`
+      + `<div class="tl-head"></div>`;
+    bars = rows.map((r, i) => ({ el: lanes.children[i].firstElementChild as HTMLElement, at: r.at, end: r.at + r.dur }));
+    head = q<HTMLElement>(".tl-head", lanes);
+    scrub.max = String(end);
+  };
+  const seekFrom = (e: PointerEvent) => {
+    if (!tl) return;
+    const r = lanes.getBoundingClientRect();
+    tl.pause(gsap.utils.clamp(0, tl.duration(), ((e.clientX - r.left) / r.width) * tl.duration()));
+  };
+  lanes.addEventListener("pointerdown", (e) => { lanes.setPointerCapture(e.pointerId); seekFrom(e); });
+  lanes.addEventListener("pointermove", (e) => { if (lanes.hasPointerCapture(e.pointerId)) seekFrom(e); });
+
+  gsap.ticker.add(() => {
+    if (!tl) return;
+    const t = tl.time(), end = tl.duration();
+    scrub.value = String(t);
+    timeEl.textContent = `${t.toFixed(2)} s of ${end.toFixed(2)} s`;
+    if (head) head.style.left = `${(t / end) * 100}%`;
+    bars.forEach((b) => b.el.classList.toggle("is-on", t >= b.at && t <= b.end));
+    toggle.textContent = tl.paused() || tl.progress() === 1 ? "Play" : "Pause";
+  });
+
+  const playPause = () => {
+    if (!tl) return;
+    if (tl.progress() === 1) rebuild();
+    else if (tl.paused()) tl.play();
+    else tl.pause();
+  };
+  scrub.addEventListener("input", () => tl?.pause(Number(scrub.value)));
+  q<HTMLButtonElement>("[data-replay]").addEventListener("click", () => rebuild());
+  toggle.addEventListener("click", playPause);
+  q<HTMLSelectElement>("[data-speed]").addEventListener("change", (e) => { speed = Number((e.target as HTMLSelectElement).value); tl?.timeScale(speed); });
+  q<HTMLSelectElement>("[data-size]").addEventListener("change", (e) => {
+    size = (e.target as HTMLSelectElement).value.split("x").map(Number) as [number, number];
+    layout(); rebuild();
+  });
+  q<HTMLInputElement>("[data-loop]").addEventListener("change", (e) => { loop = (e.target as HTMLInputElement).checked; });
+  addEventListener("keydown", (e) => {
+    const tag = (e.target as HTMLElement).tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === " ") { e.preventDefault(); playPause(); }
+    if (e.key === "r" || e.key === "R") rebuild();
+    if (e.key === "ArrowRight" && tl) tl.pause(Math.min(tl.duration(), tl.time() + 0.05));
+    if (e.key === "ArrowLeft" && tl) tl.pause(Math.max(0, tl.time() - 0.05));
+  });
+
+  // --- the moves
+  const fmt = (f: Field, v: number) => (f.unit === "%" ? `${Math.round(v * 100)}%` : `${v.toFixed(2)} s`);
+  const presetOptions = (current: string) => PRESETS.map(([n]) => `<option value="${n}" ${n === current ? "selected" : ""}>${n}</option>`).join("")
+    + `<option value="custom" ${PRESETS.some(([n]) => n === current) ? "" : "selected"}>custom curve</option>`;
+  const trackEnd = (key: keyof SeqConfig) => { const r = tracks(cfg, lineCount).find((r) => r.key === key)!; return `${r.at.toFixed(2)} to ${(r.at + r.dur).toFixed(2)} s`; };
+  const renderTracks = () => {
+    q<HTMLElement>("[data-tracks]").innerHTML = TRACKS.map((t) => `
+      <div class="trk" data-trk="${t.key}">
+        <header><h3>${t.label}</h3><span data-span="${t.key}">${trackEnd(t.key)}</span></header>
+        ${t.fields.map((f) => { const p = f.path.join("."); const v = get(f.path); return `
+          <label class="fld">
+            <span>${f.label}</span>
+            <input type="range" data-path="${p}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v}" />
+            <output data-out="${p}">${fmt(f, v)}</output>
+          </label>`; }).join("")}
+        ${t.ease ? `<div class="row">
+          <select data-ease-for="${t.key}" aria-label="Ease for ${t.label}">${presetOptions((cfg[t.key] as any).ease)}</select>
+          <button type="button" data-edit="${t.key}" aria-pressed="${editing === t.key}">Curve</button>
+        </div>` : ""}
+      </div>`).join("");
+  };
+  const refreshSpans = () => TRACKS.forEach((t) => { q<HTMLElement>(`[data-span="${t.key}"]`).textContent = trackEnd(t.key); });
+  tuner.addEventListener("input", (e) => {
+    const el = e.target as HTMLInputElement;
+    if (!el.dataset.path) return;
+    const path = el.dataset.path.split(".");
+    const f = TRACKS.flatMap((t) => t.fields).find((f) => f.path.join(".") === el.dataset.path)!;
+    set(path, Number(el.value));
+    q<HTMLElement>(`[data-out="${el.dataset.path}"]`).textContent = fmt(f, Number(el.value));
+    refreshSpans(); save(); rebuild(true);
+  });
+  tuner.addEventListener("change", (e) => {
+    const el = e.target as HTMLSelectElement;
+    if (!el.dataset.easeFor) return;
+    const key = el.dataset.easeFor as keyof SeqConfig;
+    if (el.value === "custom") { editing = key; draw(); return; }
+    (cfg[key] as any).ease = el.value;
+    editing = key; syncCurve(); save(); rebuild(true);
+  });
+  tuner.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-edit]");
+    if (!b) return;
+    editing = b.dataset.edit as keyof SeqConfig;
+    tuner.querySelectorAll("[data-edit]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    syncCurve();
+  });
+
+  // --- the curve editor: the selected move's ease, drawn; two handles when it is a cubic-bezier
+  let editing: keyof SeqConfig = "cover";
+  const canvas = q<HTMLCanvasElement>("[data-curve]");
+  const ctx = canvas.getContext("2d")!;
+  const easeInput = q<HTMLInputElement>("[data-ease]");
+  const presetSel = q<HTMLSelectElement>("[data-presets]");
+  const easeOf = () => (cfg[editing] as any).ease as string;
+  const bezierOf = (e = easeOf()) => { const m = e.match(/^cubic-bezier\(([^)]+)\)$/); return m ? (m[1].split(",").map(Number) as [number, number, number, number]) : null; };
+  const setEase = (e: string) => {
+    (cfg[editing] as any).ease = e;
+    q<HTMLSelectElement>(`[data-ease-for="${editing}"]`).innerHTML = presetOptions(e);
+    syncCurve(); save(); rebuild(true);
+  };
+  const PAD = 56, Y0 = -0.3, Y1 = 1.3; // the plotted range: a little above and below, so overshoot shows
+  const W = canvas.width;
+  const px = (x: number) => PAD + x * (W - 2 * PAD);
+  const py = (y: number) => W - PAD - ((y - Y0) / (Y1 - Y0)) * (W - 2 * PAD);
+  const ux = (p: number) => (p - PAD) / (W - 2 * PAD);
+  const uy = (p: number) => Y0 + ((W - PAD - p) / (W - 2 * PAD)) * (Y1 - Y0);
+  const css = (name: string) => getComputedStyle(tuner).getPropertyValue(name).trim();
+  const draw = () => {
+    const e = easeOf();
+    ctx.clearRect(0, 0, W, W);
+    ctx.lineWidth = 2; ctx.strokeStyle = css("--line");
+    ctx.strokeRect(px(0), py(1), px(1) - px(0), py(0) - py(1));
+    ctx.font = "22px " + css("--font-campaign-sans"); ctx.fillStyle = css("--muted");
+    ctx.fillText("time", px(0.5) - 24, W - 14); ctx.save(); ctx.translate(18, py(0.5) + 40); ctx.rotate(-Math.PI / 2); ctx.fillText("distance", 0, 0); ctx.restore();
+    const fn = gsap.parseEase(resolveEase(e) as any);
+    ctx.beginPath(); ctx.lineWidth = 4; ctx.strokeStyle = css("--ink");
+    for (let i = 0; i <= 120; i++) { const t = i / 120; const y = fn(t); i ? ctx.lineTo(px(t), py(y)) : ctx.moveTo(px(t), py(y)); }
+    ctx.stroke();
+    const b = bezierOf(e);
+    if (b) {
+      ctx.lineWidth = 2; ctx.strokeStyle = css("--accent");
+      ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(b[0]), py(b[1])); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px(1), py(1)); ctx.lineTo(px(b[2]), py(b[3])); ctx.stroke();
+      ctx.fillStyle = css("--accent");
+      [[b[0], b[1]], [b[2], b[3]]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(px(x), py(y), 14, 0, Math.PI * 2); ctx.fill(); });
+    }
+    if (tl) { // the dot: where this move is right now, if it is running
+      const r = tracks(cfg, lineCount).find((r) => r.key === editing)!;
+      const t = tl.time();
+      if (t >= r.at && t <= r.at + r.dur && r.dur > 0) {
+        const u = editing === "fall" ? Math.min(1, (t - r.at) / cfg.fall.dur) : (t - r.at) / r.dur;
+        ctx.fillStyle = css("--fire-yellow"); ctx.beginPath(); ctx.arc(px(u), py(fn(u)), 10, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  };
+  gsap.ticker.add(draw);
+  const syncCurve = () => {
+    const e = easeOf();
+    q<HTMLElement>("[data-curve-track]").textContent = TRACKS.find((t) => t.key === editing)!.label.toLowerCase();
+    presetSel.innerHTML = presetOptions(e);
+    easeInput.value = e;
+    tuner.querySelectorAll("[data-edit]").forEach((x) => x.setAttribute("aria-pressed", String((x as HTMLElement).dataset.edit === editing)));
+    draw();
+  };
+  presetSel.addEventListener("change", () => {
+    if (presetSel.value === "custom") { const b = PRESETS.find(([n]) => n === easeOf())?.[1] ?? [0.65, 0, 0.35, 1]; setEase(`cubic-bezier(${b.join(", ")})`); }
+    else setEase(presetSel.value);
+  });
+  easeInput.addEventListener("change", () => {
+    try { gsap.parseEase(resolveEase(easeInput.value.trim()) as any); setEase(easeInput.value.trim()); } catch { easeInput.value = easeOf(); }
+  });
+  q<HTMLButtonElement>("[data-draw]").addEventListener("click", () => {
+    if (bezierOf()) return;
+    const b = PRESETS.find(([n]) => n === easeOf())?.[1] ?? [0.65, 0, 0.35, 1];
+    setEase(`cubic-bezier(${b.join(", ")})`);
+  });
+  q<HTMLButtonElement>("[data-apply-all]").addEventListener("click", () => {
+    const e = easeOf();
+    EASED.forEach((k) => { (cfg[k] as any).ease = e; q<HTMLSelectElement>(`[data-ease-for="${k}"]`).innerHTML = presetOptions(e); });
+    save(); rebuild(true); draw();
+  });
+  let dragging: 0 | 1 | null = null;
+  const toUser = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); return [ux(((e.clientX - r.left) / r.width) * W), uy(((e.clientY - r.top) / r.height) * W)]; };
+  canvas.addEventListener("pointerdown", (e) => {
+    const b = bezierOf(); if (!b) return;
+    const [x, y] = toUser(e);
+    const d = (hx: number, hy: number) => Math.hypot((x - hx) * (W - 2 * PAD), (y - hy) * (W - 2 * PAD) / (Y1 - Y0));
+    dragging = d(b[0], b[1]) <= d(b[2], b[3]) ? 0 : 1;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (dragging === null) return;
+    const b = bezierOf()!;
+    const [x, y] = toUser(e);
+    const r2 = (n: number) => Math.round(n * 100) / 100;
+    b[dragging * 2] = r2(gsap.utils.clamp(0, 1, x)); b[dragging * 2 + 1] = r2(gsap.utils.clamp(-0.5, 1.5, y));
+    setEase(`cubic-bezier(${b.join(", ")})`);
+  });
+  const stopDrag = () => { dragging = null; };
+  canvas.addEventListener("pointerup", stopDrag); canvas.addEventListener("pointercancel", stopDrag);
+
+  // --- export
+  const copy = async (text: string, btn: HTMLButtonElement, done: string) => {
+    try { await navigator.clipboard.writeText(text); } catch { q<HTMLTextAreaElement>("[data-json]").select(); document.execCommand("copy"); }
+    const was = btn.textContent; btn.textContent = done; setTimeout(() => { btn.textContent = was; }, 1200);
+  };
+  q<HTMLButtonElement>("[data-copy]").addEventListener("click", (e) => copy(json(), e.currentTarget as HTMLButtonElement, "Copied"));
+  q<HTMLButtonElement>("[data-link]").addEventListener("click", (e) => copy(location.href, e.currentTarget as HTMLButtonElement, "Link copied"));
+  q<HTMLButtonElement>("[data-reset]").addEventListener("click", () => { cfg = clone(DEFAULT_CONFIG); renderTracks(); syncCurve(); save(); rebuild(); });
+
+  // --- go
+  renderTracks();
+  syncCurve();
+  save();
+  document.fonts.ready.then(() => { layout(); rebuild(); });
+</script>
