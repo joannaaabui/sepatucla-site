@@ -1,6 +1,6 @@
 // START YOUR FIRE — approved campaign copy, transcribed from docs/website-copy.md (approved 2026-12-22).
 // Do not paraphrase the locked lines; change the doc first, then this file.
-import type { Action, Event, Project } from "../../data/types";
+import type { Action, Event, Project, Feature } from "../../data/types";
 
 /** A candid for the homepage: the image, its crop, and the shot the approved copy asked for (website-copy.md
  *  §03 and §05). Until the photo shoot, the images are frames from the chapter's own reel
@@ -154,14 +154,40 @@ export const HOMEPAGE = {
   },
 };
 
-// /about: the chapter itself, and what it is building (the Building page's job, folded in here on
-// 2026-12-22). §03 Positioning opens the page, then §04 Work, §05 Community and §06 as the close.
+// /about, labelled "Why SEP": the case page (Joanna, 2026-12-22; docs/information-architecture.md, "Why us").
+// Five moves: §03 Positioning opens it, then What you get, §04 Work and §05 Community as the proof,
+// This is for you if, and §06 as the close. The two new sections' copy is PROPOSED in website-copy.md
+// ("Why SEP page"); Joanna supplies the real list and the real self-portrait.
 export const ABOUT = {
-  title: "About",
+  title: "Why SEP",
   description: CAMPAIGN.positioning,
   positioning: HOMEPAGE.positioning,
+  // PROPOSED COPY (2026-12-22): what members get, concrete and numbered. Joanna replaces with the chapter's own list.
+  whatYouGet: {
+    title: "What you get.",
+    items: [
+      { figure: "01", title: "A room that's already building", body: "Members who are starting companies, releasing music and shipping products, and who'll show you how they did it." },
+      { figure: "02", title: "People who take your side project seriously", body: "Bring a half-idea to a chapter meeting and leave with a team, a deadline and someone's older sibling's phone number." },
+      { figure: "03", title: "Alumni who pick up", body: "Thirty-plus companies on the other end of an introduction, from founders to the people who hire at them." },
+      { figure: "04", title: "A pledge class", body: "The eight to twelve people you go through it with, and know for the rest of your life." },
+      { figure: "05", title: "A reason to ship", body: "Pitch nights, demo days and chapter deadlines you would never set for yourself." },
+      { figure: "06", title: "Somewhere to be on a Thursday", body: "Dinners, trips and the parties afterwards. A fraternity, not a club." },
+    ] as Feature[],
+  },
   work: HOMEPAGE.work,
   community: HOMEPAGE.community,
+  // PROPOSED COPY (2026-12-22): the self-portrait, written as an invitation, never as criteria (creative brief:
+  // the explorer is put off by anything that reads as a bar). The last line leaves room for being unsure.
+  forYou: {
+    title: "This is for you if…",
+    lines: [
+      "You're already making something and want people who'll take it seriously.",
+      "You have a half-idea and no team.",
+      "You have more than one thing going on and don't want to pick.",
+      "You'd rather be in the room than read about it afterwards.",
+      "You're not sure yet. That counts.",
+    ],
+  },
   finalCta: HOMEPAGE.finalCta,
 };
 
