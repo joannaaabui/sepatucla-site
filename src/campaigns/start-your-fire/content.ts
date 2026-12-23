@@ -34,7 +34,7 @@ export const CAMPAIGN = {
 
 /** How a night's title breaks in the kinetic hero only; "\n" is a line break there (Joanna, 2026-12-22:
  *  NIGHT on its own line, still part of PROFESSIONAL). The schedule keeps the one-line titles. */
-const HERO_BREAKS: Record<string, string> = { "Professional Night": "Professional\nNight" };
+const HERO_BREAKS: Record<string, string> = { "Meet the Chapter": "Meet the\nChapter", "Professional Night": "Professional\nNight" };
 
 /** The four rush nights (website-copy.md §02; the chapter's announcement of 2026-09-22). One source for the
  *  hero's stack (title + short date) and the timeline (day-first date, time, place, entry). */
@@ -59,6 +59,8 @@ const EVENTS: Event[] = RUSH_NIGHTS.map(({ day, date, title, time, location, inv
  *  No eyebrow, lede or event line: the stack is the whole hero. */
 export const HERO = {
   title: "START YOUR FIRE",
+  /** The corner line, bottom-right of the hero (website-copy.md §01; Joanna, 2026-12-22). */
+  tagline: "UCLA's co-ed entrepreneurship fraternity",
   nights: RUSH_NIGHTS.map(({ title, date }) => ({ title: HERO_BREAKS[title] ?? title, date })),
   nightsHref: "#rush",
   primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
