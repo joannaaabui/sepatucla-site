@@ -5,7 +5,8 @@
 //     stepped in to the right, their dates as superscripts, the action last; a night may break into two lines
 //     with "\n" in its title (PROFESSIONAL / NIGHT), the second line tight under the first in the same item;
 //   - sizes (Joanna, 2026-12-22, up 35% then everything × 0.9): fluid with the hero's width so the longest single line, MEET THE
-//     CHAPTER, always fits; on a phone they cap so PROFESSIONAL fits on its own;
+//     CHAPTER, always fits; on a phone they cap so the widest line and its date fit together (Joanna, 2026-12-22:
+//     no date dropping to its own line);
 //   - the title comes in first, from above the hero's top edge, in the same held poses as the nights, and
 //     waits top-left with a little of it cut off by that edge; then the nights rise, and it drops the rest of
 //     the way as the first night comes up under it, so the two collide (Joanna, 2026-12-22);
@@ -99,11 +100,11 @@ const grainId = `grain-${headingId}`;
       <ul class="kt-stack mt-1 pl-4 @5xl:mt-2 @5xl:pl-[8.5cqw]" aria-label="Rush week">
         {nights.map((night) => (
           <li class="kt-item">
-            <a href={nightsHref} class="kt-line kt-display block text-[min(49px,10.8cqw)] tracking-[-0.025em] @5xl:text-[7.65cqw]">
+            <a href={nightsHref} class="kt-line kt-display block text-[min(49px,9.5cqw)] tracking-[-0.025em] @5xl:text-[7.65cqw]">
               {night.title.split("\n").map((part, i, parts) => (
                 <span class="kt-part block">
                   {part}{i === parts.length - 1 && (
-                    <span class="kt-date kt-sans relative ml-2 inline-block text-[min(16px,3.6cqw)] font-semibold tracking-normal @5xl:ml-3 @5xl:text-[1.8cqw]">{night.date}</span>
+                    <span class="kt-date kt-sans relative ml-2 inline-block text-[min(16px,3.2cqw)] font-semibold tracking-normal @5xl:ml-3 @5xl:text-[1.8cqw]">{night.date}</span>
                   )}
                 </span>
               ))}
@@ -136,6 +137,8 @@ const grainId = `grain-${headingId}`;
   .kt-sans { font-family: var(--font-campaign-sans); }
   /* jenga: each line's box is cap height to baseline; line-height 0.76 = cap height + ~4px at the phone size */
   .kt-line, .kt-part { line-height: 0.76; text-box: trim-both cap alphabetic; }
+  /* a line and its date stay together: on a phone the sizes above are set so the widest line still fits */
+  .kt-part { white-space: nowrap; }
   /* one step of the 4px scale between lines: 4px on a phone, 8px on desktop */
   .kt-item + .kt-item, .kt-part + .kt-part { margin-top: 4px; }
   @container (min-width: 64rem) { .kt-item + .kt-item, .kt-part + .kt-part { margin-top: 8px; } }
