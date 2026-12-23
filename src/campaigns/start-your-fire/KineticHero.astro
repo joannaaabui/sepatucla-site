@@ -1,23 +1,31 @@
 ---
 // The kinetic hero: production cut of the "Kinetic intro" exploration
-// (src/campaigns/start-your-fire/explorations/kinetic/Intro.astro; Joanna's final cut, 2026-12-22).
+// (src/campaigns/start-your-fire/explorations/kinetic/Intro.astro; Joanna's final cut, 2026-12-22), with the
+// intro re-sequenced after Nike After Dark (explorations/kinetic/Sequence.astro; Joanna, 2026-12-23).
 //   - the title line top-left (pulled past the nights' edge) with a star for rank, the nights huge under it
 //     stepped in to the right, their dates as superscripts, the action last; a night may break into two lines
 //     with "\n" in its title (PROFESSIONAL / NIGHT), the second line tight under the first in the same item;
 //   - sizes (Joanna, 2026-12-22, up 35% then everything × 0.9): fluid with the hero's width so the longest single line, MEET THE
 //     CHAPTER, always fits; on a phone they cap so the widest line and its date fit together (Joanna, 2026-12-22:
 //     no date dropping to its own line);
-//   - the title comes in first, from above the hero's top edge, in the same held poses as the nights, and
-//     waits top-left with a little of it cut off by that edge; then the nights rise, and it drops the rest of
-//     the way as the first night comes up under it, so the two collide (Joanna, 2026-12-22);
 //   - jenga: every line's box is trimmed cap height to baseline (text-box), one step of the 4px scale between
 //     lines (4px phone, 8px desktop); the nights step in from the title's edge by the hover distance;
-//   - with a reel: it plays full-bleed for two seconds while the nights come up from the bottom edge over it, in
-//     held poses (stop motion), each landing on a soft spring; every line launches from the same edge, so the
-//     higher it sits the further it travels; a landing nudges the lines above. The reel is the last domino: it
-//     lifts in the same held poses, clearing right before the last night finishes rising, and reveals the orange
-//     flyer field; the ink snaps from vermilion to burgundy as it clears (no vermilion text on orange);
-//   - without a reel (the /recruitment opener): the same rise over the field, the ink never changes;
+//   - the intro, with a reel (Joanna, 2026-12-23, after Nike After Dark's sequencing):
+//       1. the reel plays full-bleed for 1.2 s; the only line on it is SIGMA ETA PI, set exactly like the title
+//          (top-left, display face, vermilion), no header;
+//       2. the reel slides up in one 0.5 s acceleration in and out and reveals the campaign black; the name shifts
+//          up with it and waits at the top edge with 35% of its height cut off; the chapter's logo holds still
+//          and is wiped;
+//       3. the orange field slides up from the bottom edge on the same curve, past full by 30% (Nike's globe
+//          rising past its rest): a panel holding the field and a mirrored copy, so the join is seamless; the name
+//          slides up and out with it;
+//       4. the field slides back down into place, and the stack falls with it from above the top edge, the lowest
+//          line leading: COFFEE CHATS first, each line above starting 0.12 s later, START YOUR FIRE last, on top;
+//          every fall is the same 0.5 s on the same curve, so no line can land before the one beneath it;
+//       5. the action fades in as the title lands, the header comes back, then the scripted hover pass.
+//     No held poses, no springs, no knocks: every move is one 0.5 s ease in and out (CONFIG.ease). The stack is
+//     never seen over the reel, so the ink is the settled ink from the first frame it shows;
+//   - without a reel (a hero that opens on the field): a beat, then the same fall onto the field;
 //   - hover on a night slides it sideways after a 100 ms beat, Nike's move on Nike's curve, and lights its date
 //     (the title's star, likewise) in yellow; a two-line night slides line by line, the second a beat after the
 //     first (Joanna, 2026-12-22);
@@ -29,15 +37,15 @@
 //     2026-12-22);
 //   - the chapter's name rides after the title's star, set exactly like a night's date (Switzer semibold at the
 //     cap line), so the title has the device every night has (Joanna, 2026-12-22: placement 3 of the six on
-//     /explorations). It is part of the title line: it comes in with the title and lights with the star. On a
+//     /explorations). It is part of the title line: it falls with the title and lights with the star. On a
 //     phone the line would not fit, so below a 36rem container the name takes its own line one step under the
 //     title, at the title's left edge.
 // While the intro plays, <html> carries data-intro and the site header stays hidden (Nav.astro); it comes
 // back as the action fades in.
-// Markup is the settled state: field, settled ink, lines visible, no cover. The animated start state is applied
-// only under `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`, so without JS or with
-// reduced motion the page is simply the settled hero (video paused by the script). The button is in the DOM
-// from the first frame and shows itself when focused.
+// Markup is the settled state: field, settled ink, lines visible, no cover, no intro line. The animated start
+// state is applied only under `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)`, so
+// without JS or with reduced motion the page is simply the settled hero (video paused by the script). The
+// button is in the DOM from the first frame and shows itself when focused.
 // Fallback note: `text-box: trim-both cap alphabetic` needs Chrome 133+ / Safari 18.2+; Firefox keeps normal
 // line boxes, so the stack gains a little air there and nothing breaks.
 import type { Action } from "../../data/types";
@@ -48,7 +56,8 @@ export interface Night { title: string; date: string }
 interface Props {
   /** The headline without its full stop; the star takes its place. */
   title: string;
-  /** The chapter's name, after the star, set like a night's date; on a phone, its own line under the title. */
+  /** The chapter's name, after the star, set like a night's date; on a phone, its own line under the title.
+   *  With a reel it is also the intro's only line over the reel, set like the title. */
   brand?: string;
   nights: Night[];
   /** The corner line, bottom-right. */
@@ -76,13 +85,21 @@ const grainId = `grain-${headingId}`;
   data-curtain-ink
   aria-labelledby={headingId}
   class:list={[
-    "kt @container relative min-h-[560px] w-full overflow-hidden text-[var(--kt-ink)]",
+    "kt @container relative min-h-[560px] w-full overflow-hidden bg-[var(--fire-black)] text-[var(--kt-ink)]",
     fill ? "h-[100svh]" : "h-[calc(100svh-5.75rem)] md:h-[calc(100svh-4rem)]",
-    field === "orange" ? "kt-field" : "bg-[var(--fire-black)]",
   ]}
   style={`--kt-ink-settled: ${field === "orange" ? "var(--fire-burgundy)" : "var(--fire-vermilion)"};`}
 >
-  <!-- the reel, full-bleed, over the field; it lifts away last, like one more line -->
+  <!-- the orange field: a panel taller than the hero, so it can rise past full and settle back; its top part is
+       the flyer field exactly, the rest the field mirrored, so the join is seamless when it shows -->
+  {field === "orange" && (
+    <div aria-hidden="true" class="kt-panel absolute inset-x-0 top-0 z-0 h-full overflow-hidden">
+      <div class="kt-field absolute inset-x-0 top-0 h-full"></div>
+      <div class="kt-field kt-field-mirror absolute inset-x-0 top-full h-full"></div>
+    </div>
+  )}
+
+  <!-- the reel, full-bleed, over the field; it lifts first -->
   {reel && (
     <div aria-hidden="true" class="kt-cover pointer-events-none absolute inset-0 z-10 hidden overflow-hidden">
       <img src={reel.poster} alt="" class="kt-grade absolute inset-0 h-full w-full object-cover" />
@@ -101,12 +118,18 @@ const grainId = `grain-${headingId}`;
   <!-- the type -->
   <div class="kt-scroll absolute inset-0 z-20 overflow-y-auto overflow-x-hidden">
     <div class:list={["px-5 pb-6 @5xl:px-12 @5xl:pb-10", fill ? "pt-[7rem] md:pt-[5.5rem] @5xl:pt-[6.5rem]" : "pt-10 @5xl:pt-16"]}>
-      <h1 id={headingId} class="kt-line kt-display -ml-2 whitespace-nowrap text-[min(41px,9.45cqw)] tracking-[-0.03em] @5xl:-ml-6 @5xl:text-[7.83cqw]">
-        {title}<span aria-hidden="true" class="kt-star">*</span>
-        {brand && (
-          <span class="kt-brand kt-date kt-sans relative block text-[min(16px,3.6cqw)] font-semibold tracking-normal @xl:ml-2 @xl:inline-block @5xl:ml-3 @5xl:text-[1.8cqw]">{brand}</span>
+      <div class="relative">
+        <!-- the intro's top line: the chapter's name set like the title, over the reel; it leaves before the stack falls -->
+        {reel && brand && (
+          <p aria-hidden="true" class="kt-brand-intro kt-line kt-display absolute left-0 top-0 -ml-2 whitespace-nowrap text-[min(41px,9.45cqw)] tracking-[-0.03em] text-[var(--fire-vermilion)] @5xl:-ml-6 @5xl:text-[7.83cqw]">{brand}</p>
         )}
-      </h1>
+        <h1 id={headingId} class="kt-line kt-display -ml-2 whitespace-nowrap text-[min(41px,9.45cqw)] tracking-[-0.03em] @5xl:-ml-6 @5xl:text-[7.83cqw]">
+          {title}<span aria-hidden="true" class="kt-star">*</span>
+          {brand && (
+            <span class="kt-brand kt-date kt-sans relative block text-[min(16px,3.6cqw)] font-semibold tracking-normal @xl:ml-2 @xl:inline-block @5xl:ml-3 @5xl:text-[1.8cqw]">{brand}</span>
+          )}
+        </h1>
+      </div>
       <ul class="kt-stack mt-1 pl-4 @5xl:mt-2 @5xl:pl-[8.5cqw]" aria-label="Rush week">
         {nights.map((night) => (
           <li class="kt-item">
@@ -143,6 +166,8 @@ const grainId = `grain-${headingId}`;
 <style>
   .kt { --kt-ink: var(--kt-ink-settled); }
   .kt-field { background: var(--fire-field); }
+  /* the panel continues below the field as the field mirrored, so the join is seamless when it shows */
+  .kt-field-mirror { transform: scaleY(-1); }
   .kt-display { font-family: var(--font-campaign-display); font-weight: 700; text-transform: uppercase; }
   .kt-sans { font-family: var(--font-campaign-sans); }
   /* jenga: each line's box is cap height to baseline; line-height 0.76 = cap height + ~4px at the phone size */
@@ -175,12 +200,15 @@ const grainId = `grain-${headingId}`;
     .kt-item:hover .kt-part, .kt-item:has(:focus-visible) .kt-part, .kt-item.is-hot .kt-part { translate: 8.5cqw 0; }
   }
   .kt-item:hover .kt-date, .kt-item:has(:focus-visible) .kt-date, .kt-item.is-hot .kt-date, h1:hover .kt-star, h1:hover .kt-brand { color: var(--fire-yellow); }
-  /* the animated start state, only where the script will run: reel showing, lines and action hidden, vermilion ink
-     over the reel. The script sets the inline values that take over from here. */
+  /* the intro's top line exists only while the intro plays */
+  .kt-brand-intro { display: none; }
+  /* the animated start state, only where the script will run: reel showing with the name over it, lines and
+     action hidden. The script sets the inline values that take over from here. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .kt[data-kt-reel] .kt-cover { display: block; }
-    .kt[data-kt-reel] { --kt-ink: var(--fire-vermilion); }
+    .kt[data-kt-reel] .kt-brand-intro { display: block; }
     .kt .kt-line, .kt .kt-cta-row, .kt .kt-tag { opacity: 0; }
+    .kt .kt-brand-intro { opacity: 1; }
   }
   /* the action is reachable from the first frame: focusing it shows it */
   .kt .kt-cta-row:focus-within { opacity: 1 !important; }
@@ -188,93 +216,106 @@ const grainId = `grain-${headingId}`;
 
 <script>
   import gsap from "gsap";
-  import { CustomEase } from "gsap/CustomEase";
 
   // One timeline per [data-kt]; everything tunable is in CONFIG (real seconds).
   const CONFIG = {
-    start: 1.2,                        // with a reel: it plays alone this long before the first line launches
-    startBare: 0.2,                    // without a reel: a beat on the field before the first line
-    poses: 7,                          // held poses on the way up: stop motion
-    rise: 0.45,                        // from the bottom edge to just past the line's place
-    land: 0.32,                        // the drop back: a soft spring, one small overshoot
-    landEase: "M0,0 C0.2,0 0.3,1.12 0.55,1.02 C0.75,1 0.85,1 1,1",
-    over: 0.1,                         // overshoot, as a fraction of the line's height
-    stagger: 0.08,                     // between nights: each launches while the one before is still rising (a ripple)
-    title: { enter: 0.35, cut: 0.35, drop: 0.8 },
-                                       // the title: how long it takes to come in from above the edge (held poses);
-                                       // how much of its height stays cut off while it waits; when it drops,
-                                       // as a fraction of the first night's rise ("almost there")
-    knock: { amount: 0.06, duration: 0.25, ease: "M0,0 C0.1,0 0.2,1.15 0.45,1 C0.6,0.97 0.8,1 1,1" },
-    cover: { lift: 0.38 },             // the reel is the last domino: it clears just before the last night lands
+    start: 1.2,                  // with a reel: it plays alone this long, the name over it, before the reel lifts
+    startBare: 0.2,              // without a reel: a beat on the field before the stack falls
+    move: 0.5,                   // every slide: one quick acceleration in and out
+    ease: "power2.inOut",
+    brand: { cut: 0.35 },        // how much of SIGMA ETA PI's height stays cut off after it shifts up with the reel
+    field: { over: 0.3, lag: -0.1 }, // the field rises this far past full (as a fraction of the hero's height);
+                                 // it launches this long before the reel has cleared (negative: overlapping)
+    settle: { lag: 0 },          // the beat between the field reaching its peak and sliding back down
+    fall: { stagger: 0.12 },     // each line starts falling this long after the one below it
     cta: 0.3,
     demo: { after: 0.05, step: 0.4, hold: 0.34 }, // the scripted hover pass: starts as the action fades in, then each
                                                   // night lit in turn, held this long, the next starting as it returns
   };
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  gsap.registerPlugin(CustomEase);
-  const landEase = CustomEase.create("ktLand", CONFIG.landEase);
-  const knockEase = CustomEase.create("ktKnock", CONFIG.knock.ease);
+
+  // distance from the hero's top edge, through the offsetParent chain
+  const topIn = (el: HTMLElement, root: HTMLElement) => {
+    let y = 0; let n: HTMLElement | null = el;
+    while (n && n !== root) { y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
+    return y;
+  };
 
   const settle = (root: HTMLElement) => {
     document.documentElement.removeAttribute("data-intro");
     root.querySelectorAll(".is-hot").forEach((el) => el.classList.remove("is-hot"));
     root.querySelectorAll("video").forEach((v) => v.pause());
     gsap.set(root.querySelectorAll(".kt-line, .kt-cta-row, .kt-tag"), { opacity: 1, clearProps: "transform" });
-    root.style.setProperty("--kt-ink", "var(--kt-ink-settled)");
+    gsap.set(root.querySelectorAll(".kt-panel, .kt-field"), { clearProps: "all" });
     root.querySelector<HTMLElement>(".kt-cover")?.style.setProperty("display", "none");
+    root.querySelector<HTMLElement>(".kt-brand-intro")?.style.setProperty("display", "none");
   };
 
   const play = (root: HTMLElement) => {
     const cover = root.querySelector<HTMLElement>(".kt-cover");
+    const logo = cover?.querySelector<HTMLElement>(".kt-logo");
     const video = root.querySelector<HTMLVideoElement>("video");
-    const scroll = root.querySelector<HTMLElement>(".kt-scroll")!;
+    const panel = root.querySelector<HTMLElement>(".kt-panel");
+    const intro = root.querySelector<HTMLElement>(".kt-brand-intro");
     // the links, not the items: GSAP folds an element's own translate into its transform, and the hover slide lives on the item
     const lines = [root.querySelector<HTMLElement>("h1")!, ...root.querySelectorAll<HTMLElement>(".kt-item > .kt-line")];
     const cta = [root.querySelector<HTMLElement>(".kt-cta-row")!, ...root.querySelectorAll<HTMLElement>(".kt-tag")];
-    const H = scroll.clientHeight;
-    const tl = gsap.timeline();
-    const t0 = cover ? CONFIG.start : CONFIG.startBare;
+    const H = root.clientHeight;
+    const { move, ease } = CONFIG;
     document.documentElement.setAttribute("data-intro", "");
-    // the title comes in first, from above the hero's edge, and waits with a little of it still cut off
-    const title = lines[0];
-    const titleUp = -(title.offsetTop + title.offsetHeight * CONFIG.title.cut);
-    const titleOut = -(title.offsetTop + title.offsetHeight * 1.2);
-    gsap.set(title, { opacity: 1, y: titleOut });
-    tl.to(title, { y: titleUp, duration: CONFIG.title.enter, ease: `steps(${CONFIG.poses})` }, t0);
-    const t1 = t0 + CONFIG.title.enter;
-    lines.forEach((el, i) => {
-      if (i === 0) return;
-      // launch from the bottom edge of the hero: the higher the line sits, the further it travels
-      const from = ((H - el.offsetTop) / el.offsetHeight) * 100 + 10;
-      const at = t1 + (i - 1) * CONFIG.stagger;
-      tl.set(el, { opacity: 1 }, at);
-      tl.fromTo(el, { yPercent: from }, { yPercent: -CONFIG.over * 100, duration: CONFIG.rise, ease: `steps(${CONFIG.poses})` }, at);
-      const landAt = at + CONFIG.rise;
-      tl.to(el, { yPercent: 0, duration: CONFIG.land, ease: landEase }, landAt);
-      if (i === 1) {
-        // the collision: as the first night is almost in place, the title drops onto it on the same soft spring
-        tl.to(title, { y: 0, duration: CONFIG.land, ease: landEase }, at + CONFIG.rise * CONFIG.title.drop);
-      }
-      // a landing nudges the lines above; the title's own drop is its nudge for the first night
-      for (let j = i - 1; j >= (i === 1 ? 1 : 0); j--) {
-        tl.fromTo(lines[j], { yPercent: (-CONFIG.knock.amount * 100) / (i - j) }, { yPercent: 0, duration: CONFIG.knock.duration, ease: knockEase }, landAt + 0.05 * (i - j));
-      }
-    });
-    const lastRiseEnd = t1 + (lines.length - 2) * CONFIG.stagger + CONFIG.rise;
+    const tl = gsap.timeline();
+
+    // when the field has settled and the stack may fall
+    let t2 = CONFIG.startBare;
     if (cover) {
-      // the reel lifts in the same held poses, ending right before the last line finishes its rise
-      tl.to(cover, { yPercent: -100, duration: CONFIG.cover.lift, ease: `steps(${CONFIG.poses})` }, lastRiseEnd - CONFIG.cover.lift);
-      const logo = cover.querySelector<HTMLElement>(".kt-logo");
-      if (logo) tl.to(logo, { yPercent: 100, duration: CONFIG.cover.lift, ease: `steps(${CONFIG.poses})` }, lastRiseEnd - CONFIG.cover.lift);
-      tl.call(() => root.style.setProperty("--kt-ink", "var(--kt-ink-settled)"), undefined, lastRiseEnd);
-      tl.call(() => { video?.pause(); cover.style.display = "none"; }, undefined, lastRiseEnd + 0.1);
+      // the panel: the field exactly in its top part, then the field mirrored below it, so it can rise past full
+      if (panel) {
+        panel.style.height = `${(1 + CONFIG.field.over) * 100}%`;
+        const fieldH = `${100 / (1 + CONFIG.field.over)}%`;
+        panel.querySelectorAll<HTMLElement>(".kt-field").forEach((f, i) => {
+          f.style.height = fieldH;
+          if (i) f.style.top = `calc(${fieldH} - 1px)`; // the mirror overlaps the join by a pixel: no seam
+        });
+        gsap.set(panel, { y: H });
+      }
+      // 2. the reel lifts; the name shifts up with it and waits at the edge, a little of it cut off
+      const t0 = CONFIG.start;
+      const introTop = intro ? topIn(intro, root) : 0;
+      tl.to(cover, { yPercent: -100, duration: move, ease }, t0);
+      if (logo) tl.to(logo, { yPercent: 100, duration: move, ease }, t0);
+      if (intro) tl.to(intro, { y: -(introTop + intro.offsetHeight * CONFIG.brand.cut), duration: move, ease }, t0);
+      tl.call(() => video?.pause(), undefined, t0 + move);
+      tl.set(cover, { display: "none" }, t0 + move);
+      // 3. the field rises past full; the name slides up and out with it
+      const t1 = t0 + move + CONFIG.field.lag;
+      if (panel) tl.to(panel, { y: -CONFIG.field.over * H, duration: move, ease }, t1);
+      if (intro) {
+        tl.to(intro, { y: -(introTop + intro.offsetHeight * 1.2), duration: move, ease }, t1);
+        tl.set(intro, { display: "none" }, t1 + move);
+      }
+      // 4. the field settles back down
+      t2 = t1 + move + CONFIG.settle.lag;
+      if (panel) tl.to(panel, { y: 0, duration: move, ease }, t2);
     }
-    tl.fromTo(cta, { opacity: 0 }, { opacity: 1, duration: CONFIG.cta, ease: "none" }, lastRiseEnd + 0.2);
-    tl.call(() => document.documentElement.removeAttribute("data-intro"), undefined, lastRiseEnd + 0.2);
-    // the scripted hover pass, top to bottom, once the action is in
+    // the stack falls from above the top edge. Every line starts the same distance up (the stack's bottom edge,
+    // so the whole column waits just above the top) and the lowest line leads: it is the first through the edge
+    // and the first to stop, at the stack's bottom boundary; each line above starts a beat later and lands on the
+    // one below, the title last, on top. (A line that comes from above can only land after the lines beneath it,
+    // or it would fall through them.)
+    const last = lines[lines.length - 1];
+    const drop = topIn(last, root) + last.offsetHeight;
+    lines.forEach((el, i) => {
+      const at = t2 + (lines.length - 1 - i) * CONFIG.fall.stagger;
+      tl.set(el, { opacity: 1 }, at);
+      tl.fromTo(el, { y: -drop }, { y: 0, duration: move, ease }, at);
+    });
+    const landed = t2 + (lines.length - 1) * CONFIG.fall.stagger + move;
+    // 5. the action fades in, the header comes back, then the hover pass
+    tl.fromTo(cta, { opacity: 0 }, { opacity: 1, duration: CONFIG.cta, ease: "none" }, landed - 0.1);
+    tl.call(() => document.documentElement.removeAttribute("data-intro"), undefined, landed - 0.1);
     const items = root.querySelectorAll<HTMLElement>(".kt-item");
-    const demoAt = lastRiseEnd + 0.2 + CONFIG.demo.after;
+    const demoAt = landed + CONFIG.demo.after;
     items.forEach((item, i) => {
       const on = demoAt + i * CONFIG.demo.step;
       tl.call(() => item.classList.add("is-hot"), undefined, on);
@@ -284,8 +325,10 @@ const grainId = `grain-${headingId}`;
   };
 
   document.querySelectorAll<HTMLElement>("[data-kt]").forEach((root) => {
+    if (root.hasAttribute("data-kt-ready")) return;
+    root.setAttribute("data-kt-ready", "");
     if (reduce) { settle(root); return; }
-    // measure once the display face is in, so the launch distances come from the real layout
+    // measure once the display face is in, so the distances come from the real layout
     document.fonts.ready.then(() => {
       try { play(root); } catch (e) { settle(root); console.error(e); }
     });
