@@ -200,7 +200,7 @@ const frame = "mx-4 mt-6 rounded-lg border border-dashed border-line";
     </ul>
 
     <h3 class="mt-8 font-medium">Nav, Footer and Curtain</h3>
-    <p class="mt-2 text-sm text-muted">Nav and Footer are rendered once per page by the Base layout; see the top and bottom of this page. The page is a sheet: scroll to the end to see it lift off the pinned footer and the wordmark. The Curtain (the opener the sheet slides over, with the header floating in its ink) is on the homepage only; it cannot be previewed inside another page.</p>
+    <p class="mt-2 text-sm text-muted">Nav and Footer are rendered once per page by the Base layout; see the top and bottom of this page. The page is a sheet: scroll to the end to see it lift off the pinned footer and the wordmark. The Curtain (the homepage opener, with the header floating in its ink; following a nav link plays its exit) is on the homepage only; it cannot be previewed inside another page.</p>
   </section>
 
   <!-- =========================== SECTIONS =========================== -->
@@ -274,7 +274,7 @@ const frame = "mx-4 mt-6 rounded-lg border border-dashed border-line";
   <div class={frame}>
     <p class={label}>ProjectShowcase · rows (default): numbered, a thumbnail, the title at the statement step</p>
     <ProjectShowcase id="ds-projects" title="What we're building." subtitle="Things members are putting into the world." projects={PROJECTS.slice(0, 4)}>
-      <Button href="/building" variant="secondary">Everything we're building</Button>
+      <Button href="/about#work" variant="secondary">Everything we're building</Button>
     </ProjectShowcase>
   </div>
 

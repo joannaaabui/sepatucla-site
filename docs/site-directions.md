@@ -119,10 +119,12 @@ scrolls, with scroll moves that fit Hybrid, the campaign and a contemporary, you
 
 Decided: one idea, used twice. The page is an opaque sheet with 1.5rem corners (`--radius-xl`).
 
-- **Top: the Curtain** (`src/components/Curtain.astro`, used through Base's `curtain` slot). The opener is
-  pinned and fills the viewport (`KineticHero fill`). Scrolling the first viewport covers it with the sheet
-  while it recedes: scale to 92%, corners to the sheet radius, a dim toward ink at 45%. Once covered it stops
-  painting and the reel pauses.
+- **Top: the Curtain** (`src/components/Curtain.astro`, used through Base's `curtain` slot). The opener
+  fills the viewport (`KineticHero fill`) and, since later on 2026-12-22, is the whole homepage. Following
+  About, Recruitment or People covers it with the rising sheet while it recedes: scale to 92%, corners to the
+  sheet radius, a dim toward ink at 45%; then the page loads on that surface. (It began as a scroll-driven
+  recession under the homepage's sections; Joanna then made the homepage the hero alone, so the same move
+  became the exit.)
 - **The header floats** (`Nav variant="overlay"`): fixed, no surface, in the ink the opener is showing (the
   hero lends its live colour through `data-curtain-ink`: vermilion over the reel, burgundy on the field, so
   the no-vermilion-on-orange rule holds). It settles onto its 85% surface and blur the moment the sheet
@@ -132,4 +134,32 @@ Decided: one idea, used twice. The page is an opaque sheet with 1.5rem corners (
   edge is the separation.
 - Nothing else moves on scroll. Rows, tiles and faces arrive as they are; the site directions' restraint
   stands, and the three moves are structural (where the page is), not decorative.
-- Reduced motion: the opener is still covered by the sheet but does not recede; the header still settles.
+- Reduced motion: the link is simply followed; the footer reveal has no motion of its own.
+
+## Exits: six scroll morphs on Mobbin, three closings for the hero (2026-12-22)
+
+Joanna asked for six scroll-morph examples and three directions for the transition between pages,
+especially the closing of the hero. Mobbin holds stills, so each morph is read from its frame.
+
+| # | Reference | The morph |
+| --- | --- | --- |
+| 1 | Oryzo, hero | The full-bleed image splits along a horizontal seam on "scroll to continue"; the halves part |
+| 2 | Readymag, examples | Pages fan out as a tilted stack, each covering the last, as the list scrolls |
+| 3 | Phantom, hero | The hero is an inset card with rounded corners inside the page, not full bleed: the state a full hero shrinks to |
+| 4 | Glide, hero | A rounded hero card with the page sheet already rising beneath it |
+| 5 | metic., studio | Lines converge to a labelled vanishing point; the page is counted ("01/07", "9/15 found") as it scrolls |
+| 6 | Doordash Design, packing | One object centred on white with a progress counter at the corner; the scroll morphs the object |
+| + | Slack, footer | The surface rolls over the footer on a curved edge; Maze's field dissolves into scattered tiles |
+
+Three directions, each the real homepage with the real links, on `/directions` as round 3
+(`src/explorations/site/Exit.astro`; the shipped exit is `Curtain.astro`, the sheet rising while the hero
+recedes). All three run --p on the slow token stretched by half; the header settles as before.
+
+| # | Exit | What happens | From |
+| --- | --- | --- | --- |
+| 13 | Split (`/directions/exit-split`) | The hero tears along a seam at its middle; the next page's surface opens in the gap and widens until the hero is gone | Oryzo (1) |
+| 14 | Iris (`/directions/exit-iris`) | The hero contracts to a rounded card, then to a point at the centre, over the next page's surface | metic. (5), Doordash (6), Phantom (3) |
+| 15 | Push (`/directions/exit-push`) | A scroll, not a wipe: the sheet rises as if scrolled while the hero drifts up at a third of the speed and dims | Glide (4), Slack |
+
+Open question for Joanna: which exit ships, and whether the exit should run longer than the slow token
+(the explorations use 1.5× slow, 600ms; the shipped one uses slow, 400ms).

@@ -5,11 +5,12 @@
 // No rule under the header; the current page is marked by weight.
 // cta: the header action; defaults to APPLY so it is on every page (docs/information-architecture.md).
 // variant "sticky": the header sticks on its own surface. "overlay" (a page with a Curtain opener): the
-// header is fixed and stays out of the opener entirely (Joanna, 2026-12-22: no bar over the hero, it was
-// colliding with the title); Curtain.astro removes data-over once the page sheet passes under it, and the
-// header fades in on its surface.
+// header is fixed and floats over the opener with no surface, in the ink the opener lends it as --nav-ink
+// (--nav-ink-on for the action; the hero pads its type below the header when it fills the viewport);
+// Curtain.astro removes data-over as the exit sheet reaches it, and the header settles onto its surface.
 // While a kinetic intro plays, the hero sets data-intro on <html> and the header stays hidden in either
-// variant until the intro is done (Joanna, 2026-12-22); it is simply visible without JS or with reduced motion.
+// variant until the intro is done, then it is visible (Joanna, 2026-12-22); it is simply visible without JS
+// or with reduced motion.
 import type { Action } from "../data/types";
 import { APPLY } from "../data/site";
 import Button from "./Button.astro";
@@ -22,12 +23,13 @@ interface Props {
 const { current, cta = APPLY, variant = "sticky" } = Astro.props;
 const overlay = variant === "overlay";
 
-// Order follows the visitor motivations: belonging (People, Alumni), then action (Recruitment, Apply).
-// Recruitment is its own page (/recruitment, built 2026-12-22); the homepage keeps the schedule at #rush.
+// Three pages beside the homepage (Joanna, 2026-12-22): About (the chapter, and what it is building),
+// Recruitment (the events and the application) and People. The wordmark is the only way back to the
+// homepage's hero state. Alumni stays a route, linked from About, not from here.
 export const NAV_ITEMS = [
-  { href: "/people", label: "People" },
-  { href: "/alumni", label: "Alumni" },
+  { href: "/about", label: "About" },
   { href: "/recruitment", label: "Recruitment" },
+  { href: "/people", label: "People" },
 ];
 ---
 
@@ -38,7 +40,7 @@ export const NAV_ITEMS = [
     "top-0 z-20 bg-surface/85 text-ink backdrop-blur-md transition-[opacity,visibility,background-color,color] duration-base ease-standard",
     "[[data-intro]_&]:pointer-events-none [[data-intro]_&]:invisible [[data-intro]_&]:opacity-0",
     overlay
-      ? "fixed inset-x-0 data-over:pointer-events-none data-over:invisible data-over:opacity-0"
+      ? "fixed inset-x-0 data-over:bg-transparent data-over:text-[var(--nav-ink,var(--ink))] data-over:backdrop-blur-none"
       : "sticky",
   ]}
 >
@@ -65,6 +67,7 @@ export const NAV_ITEMS = [
       <Button
         href={cta.href}
         size="sm"
+        class={overlay ? "[[data-over]_&]:bg-[var(--nav-ink,var(--ink))] [[data-over]_&]:text-[var(--nav-ink-on,var(--surface))]" : ""}
       >
         {cta.label}
       </Button>

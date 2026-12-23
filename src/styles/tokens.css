@@ -94,6 +94,15 @@
   --display-font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* --- scroll progress: the Curtain's recession (src/components/Curtain.astro), registered so that it
+   transitions like any other property. Declared here because a component <style> that holds only an
+   at-rule is dropped by Astro's scoping. ------------------------------------------------------------ */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 /* --- motion utilities: duration-* has no theme namespace in Tailwind 4 ----- */
 @utility duration-fast { transition-duration: var(--duration-fast); }
 @utility duration-base { transition-duration: var(--duration-base); }

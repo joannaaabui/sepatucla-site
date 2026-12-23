@@ -11,7 +11,7 @@ before changing anything visual. `AGENTS.md` has the Astro dev-server notes.
 - `src/layouts/Base.astro` — the page shell. Takes `title`, `description`, optional `theme`.
 - `src/data/` — shared typed data (`members.ts`) and content types (`types.ts`).
 - `src/campaigns/<slug>/` — one folder per recruitment cycle: `theme.css`, `content.ts`, bespoke sections.
-- `src/pages/` — routes. A campaign landing page is `src/pages/<slug>.astro`.
+- `src/pages/` — routes: `/` (the hero alone), `/about`, `/recruitment`, `/people`, `/alumni` (unlisted); see `docs/information-architecture.md`.
 - `src/pages/design-system.astro` — the preview route. Keep it current when adding tokens, variants or sections.
 - `src/campaigns/<slug>/explorations/` + `src/pages/explorations.astro` — design explorations. Preview only;
   nothing here is imported by a production page.

@@ -1,8 +1,9 @@
 ---
 // Shared page shell: <head>, nav, the page sheet, footer.
-// The page is a sheet (site directions, scroll, 2026-12-22): an opaque surface that slides over a Curtain
-// opener (the `curtain` slot, rounded top corners) and lifts off the footer at the end (rounded bottom
-// corners; the footer is pinned beneath it). `nav` picks the header variant: "overlay" floats it over the
+// The page is a sheet (site directions, scroll, 2026-12-22): an opaque surface that lifts off the footer
+// at the end (rounded bottom corners; the footer is pinned beneath it). A page that is only an opener
+// (the homepage) passes it in the `curtain` slot and nothing in the default slot: the Curtain then plays
+// the sheet as the exit to the next page. `nav` picks the header variant: "overlay" floats it over the
 // opener. `theme` sets data-theme on <html> for a page that is entirely on a campaign theme; the matching
 // CSS lives in src/campaigns/<slug>/theme.css and must be imported by the page that uses it.
 import "../styles/global.css";
@@ -31,6 +32,7 @@ const {
   footer = true,
 } = Astro.props;
 const hasCurtain = Astro.slots.has("curtain");
+const hasSheet = Astro.slots.has("default");
 ---
 
 <html lang="en" data-theme={theme}>
@@ -47,9 +49,11 @@ const hasCurtain = Astro.slots.has("curtain");
     <Nav current={Astro.url.pathname} cta={navCta} variant={nav} />
     <main id="main" class="relative z-10">
       {hasCurtain && <slot name="curtain" />}
-      <div class:list={["relative z-10 bg-surface", hasCurtain && "rounded-t-xl", footer && "rounded-b-xl"]}>
-        <slot />
-      </div>
+      {hasSheet && (
+        <div class:list={["relative z-10 bg-surface", footer && "rounded-b-xl"]}>
+          <slot />
+        </div>
+      )}
     </main>
     {footer && <Footer />}
   </body>
