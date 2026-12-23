@@ -1,6 +1,8 @@
 ---
 // Heading + one-line lede at the top of a page section. The heading sits at the display step so a
-// section opens with the same confidence as the hero (site directions, round 2: "large").
+// section opens with the same confidence as the hero (site directions, round 2: "large"), capped at 20ch
+// of its own size (the cap sat on the header at the body size until 2026-12-23, about 200px, so every
+// title wrapped into three lines); the lede keeps the lede width.
 import Heading from "./Heading.astro";
 interface Props {
   id: string;
@@ -11,8 +13,8 @@ interface Props {
 const { id, title, subtitle, size = "display" } = Astro.props;
 ---
 
-<header class="mb-10 max-w-[20ch]">
-  <Heading level={2} size={size} id={id}>{title}</Heading>
+<header class="mb-10">
+  <Heading level={2} size={size} id={id} class="max-w-[20ch]">{title}</Heading>
   {subtitle && <p class="mt-5 max-w-lede text-lg text-muted">{subtitle}</p>}
   <slot />
 </header>

@@ -1,0 +1,85 @@
+---
+// The campaign's system on one band (the campaign page, 2026-12-23): the palette as swatches with the flyer
+// field, the contrast rule as three tiles on the field, and the type pairing as specimens. Campaign-only, so
+// it may use the --fire-* primitives and the campaign faces directly (theme.css); layout, type steps and the
+// muted/ink/line tokens are the chapter's. No shadows, no gradients but the field itself, no labels in corners.
+import SectionHeader from "../../components/SectionHeader.astro";
+import Heading from "../../components/Heading.astro";
+import type { CAMPAIGN_PAGE } from "./content";
+
+type System = typeof CAMPAIGN_PAGE.system;
+interface Props extends System { id?: string }
+const { id = "system", title, body, palette, field, rule, type } = Astro.props;
+const meta = "text-[0.9375rem] text-muted";
+---
+
+<section aria-labelledby={id} class="mx-auto max-w-site px-4 py-[var(--spacing-section)]">
+  <SectionHeader id={id} title={title} subtitle={body} />
+
+  <!-- the palette -->
+  <ul class="grid grid-cols-4 gap-4 md:grid-cols-8">
+    {palette.map((c) => (
+      <li>
+        <div class="aspect-square rounded-sm border border-line" style={`background: var(${c.token})`}></div>
+        <p class="mt-2 font-medium">{c.name}</p>
+        <p class={meta}>{c.hex}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-6">
+    <div class="sys-field aspect-[21/9] rounded-sm md:aspect-[4/1]"></div>
+    <p class="mt-2 font-medium">{field.name}</p>
+    <p class={meta}>{field.note}</p>
+  </div>
+
+  <!-- the contrast rule -->
+  <div class="mt-16 grid gap-8 lg:grid-cols-2 lg:gap-12">
+    <div>
+      <Heading level={3} size="title" id={`${id}-rule`} class="max-w-[16ch]">{rule.title}</Heading>
+      <p class="mt-5 max-w-lede text-lg text-muted">{rule.body}</p>
+    </div>
+    <ul aria-labelledby={`${id}-rule`} class="grid grid-cols-3 gap-4">
+      {rule.pairs.map((p) => (
+        <li>
+          <div class="sys-field flex aspect-square items-center justify-center rounded-sm" style={`color: var(${p.ink})`}>
+            {p.text ? (
+              <span class="sys-display text-[clamp(1.5rem,4vw,3rem)] leading-none">Sep 28</span>
+            ) : (
+              <span aria-hidden="true" class="size-[18%] rounded-full bg-current"></span>
+            )}
+          </div>
+          <p class="mt-2 font-medium">{p.label}</p>
+          <p class={meta}>{p.text ? "Text" : "Marks only"}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- the type pairing -->
+  <ol class="mt-16 divide-y divide-line border-y border-line">
+    {type.map((t) => (
+      <li class="grid gap-x-6 gap-y-2 py-6 md:grid-cols-[1fr_16rem] md:items-baseline">
+        <p
+          class:list={[
+            "leading-none",
+            t.style === "display" && "sys-display uppercase text-[clamp(2.5rem,7vw,6rem)] tracking-[-0.03em]",
+            t.style === "sans" && "sys-sans text-[clamp(1.5rem,3.5vw,3rem)] font-semibold tracking-[-0.01em]",
+            t.style === "chapter" && "text-statement leading-[1.15]",
+          ]}
+        >
+          {t.sample}
+        </p>
+        <div>
+          <p class="font-medium">{t.face}</p>
+          <p class={meta}>{t.role}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .sys-field { background: var(--fire-field); }
+  .sys-display { font-family: var(--font-campaign-display); font-weight: 700; }
+  .sys-sans { font-family: var(--font-campaign-sans); }
+</style>

@@ -1,0 +1,32 @@
+---
+// The campaign on the chapter's Instagram (the campaign page, 2026-12-23): four frames from the reel, then the
+// posts as a ruled list of outbound links and the handle. Frames are 9:16, as posted.
+import SectionHeader from "../../components/SectionHeader.astro";
+import Link from "../../components/Link.astro";
+import type { CAMPAIGN_PAGE } from "./content";
+
+type Social = typeof CAMPAIGN_PAGE.social;
+interface Props extends Social { id?: string }
+const { id = "instagram", title, body, handle, posts, frames } = Astro.props;
+---
+
+<section aria-labelledby={id} class="mx-auto max-w-site px-4 py-[var(--spacing-section)]">
+  <SectionHeader id={id} title={title} subtitle={body} />
+  <ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
+    {frames.map((f) => (
+      <li class="aspect-[9/16] overflow-hidden rounded-sm bg-surface-alt">
+        <img src={f.src} alt="" loading="lazy" class="h-full w-full object-cover" style={`object-position:${f.pos}`} />
+      </li>
+    ))}
+  </ul>
+  <ol class="mt-12 divide-y divide-line border-y border-line">
+    {posts.map((p) => (
+      <li class="grid items-baseline gap-x-6 gap-y-1 py-5 md:grid-cols-[9rem_1fr_auto]">
+        <p class="text-[0.9375rem] text-muted">{p.date}</p>
+        <h3 class="text-statement font-medium"><Link href={p.href} external>{p.label}</Link></h3>
+        <p class="text-[0.9375rem] md:text-right"><Link href={p.href} variant="arrow" external>Open</Link></p>
+      </li>
+    ))}
+  </ol>
+  <p class="mt-8"><Link href={handle.href} variant="arrow" external>{handle.label}</Link></p>
+</section>

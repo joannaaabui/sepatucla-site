@@ -72,9 +72,9 @@ tiles and the footer are the second convergence of the site directions (`docs/si
 globally, so components never need their own reduced-motion branch.
 
 **Scroll and the exit.** The page is an opaque sheet (`Base.astro`) with `rounded-xl` corners that
-lifts off the pinned footer at the end. The homepage is an opener alone (`Curtain`, the header floating
-in the opener's ink): following a link to another page plays the exit, the sheet rising while the
-opener recedes, on `duration-slow` and `ease-emphasized`. Those are the only scroll- or
+lifts off the pinned footer at the end. The homepage opens with the hero pinned at full viewport (`Curtain`, the header floating in the
+opener's ink): scrolling covers it with the sheet as it recedes, and following a link to another page plays
+the same recession as the exit, the sheet rising on `duration-slow` and `ease-emphasized`. Those are the only scroll- or
 navigation-driven moves; sections, rows and tiles arrive as they are. Decided in
 `docs/site-directions.md`, "Scroll", and `docs/design-decisions.md`.
 
@@ -92,14 +92,14 @@ fetches or knows which campaign it is on.
 | `Button` | `primary` `secondary` `ghost` × `sm` `md` `lg`, `disabled` | Pills at weight 500; `secondary` is a surface-alt pill. Renders `<a>` with `href`, else `<button>` |
 | `Link` | `default` (weight 500, no underline) `arrow` | `external` adds rel/target |
 | `Heading` | `level` 1–6 × `size` giant/display/title/statement/md/sm | Level is semantics, size is looks. No eyebrow prop |
-| `SectionHeader` | `size` display/title | Heading (display by default) + one lede line, capped at 20ch, 40px above the content |
+| `SectionHeader` | `size` display/title | Heading (display by default), capped at 20ch of its own size, + one lede line at the lede width, 40px above the content |
 | `EventCard` | `tile` (`tone` alt/ink) `row` | `tile`: square-cornered, the day number read off the end of `date` at up to 8rem, the rest of the date and the time under it, the title at the bottom; `inviteOnly` is one more meta phrase. `row`: date, title at the statement step, meta right, in a ruled list |
 | `Media` | `video` `square` `portrait` (4:5) `landscape` (4:3) `wide` | Image via `src`, anything else via slot |
 | `MemberCard` | filled / with `role` / placeholder | Vue, shared by directory and sections. 4:5 photo at 8px, no well, no border; name at 600 over one muted line. The directory lays cards in a regular 2 / 3 / 4 grid under a title-step class heading |
 | `ProjectReel` | `fit` viewport/parent | Vue. The Building page's looping, scroll-driven list of projects, after auge-xp.com/works: wheel, drag and arrow keys move it, a click jumps, the active title grows to the title step beside the media, a band of ink tracks progress and the text inverts over it. Takes `projects: Project[]`, `title`, `subtitle` |
-| `Nav` | `sticky` `overlay` | Rendered once by `Base.astro`: People, Alumni and Recruitment left, wordmark centred, Apply right (default from `src/data/site.ts`, overridable per campaign), no rule. `overlay` (a page with a Curtain) is fixed with no surface, visible once the kinetic intro is done, in the colour the opener lends it as `--nav-ink` / `--nav-ink-on`, until the Curtain removes `data-over` on the exit |
-| `Footer` | — | Rendered once by `Base.astro`, pinned beneath the sheet on the alt surface: one row of links, the email and the copyright, then the wordmark at 17vw cut off the bottom of the page (decorative, `aria-hidden`). No rule: the sheet's edge separates them |
-| `Curtain` | — | The homepage opener and the way off it: full viewport; following a site link plays the exit, the sheet rising from the bottom while the opener scales to 92%, rounds to `rounded-xl` and dims (`--p`, registered in `tokens.css`), then the page loads. Use through Base's `curtain` slot with nothing in the default slot. An element in it marked `data-curtain-ink` lends the overlay header its live text colour. Under reduced motion the link is simply followed |
+| `Nav` | `sticky` `overlay` | Rendered once by `Base.astro`: Recruitment and People left, wordmark centred, Apply right (default from `src/data/site.ts`, overridable per campaign), no rule. `overlay` (a page with a Curtain) is fixed with no surface, visible once the kinetic intro is done, in the colour the opener lends it as `--nav-ink` / `--nav-ink-on`, until the Curtain removes `data-over` on the exit |
+| `Footer` | — | Rendered once by `Base.astro`, pinned beneath the sheet on the alt surface: one row of links (Home, the header's items, then `FOOTER_ITEMS` and `INSTAGRAM` from `src/data/site.ts`), the email and the copyright, then the wordmark at 17vw cut off the bottom of the page (decorative, `aria-hidden`). No rule: the sheet's edge separates them |
+| `Curtain` | — | The homepage opener and the way off it: full viewport, pinned; scrolling covers it with the page sheet while it scales to 92%, rounds to `rounded-xl` and dims (`--p`, registered in `tokens.css`), and the overlay header settles as the sheet passes; following a site link plays the same recession as the exit, the sheet rising from the bottom, then the page loads. Use through Base's `curtain` slot with the page in the default slot. An element in it marked `data-curtain-ink` lends the overlay header its live text colour. Under reduced motion the link is simply followed |
 
 Variant pattern: a `base` class string plus a `variants` map keyed by prop. Add a variant by
 adding a key. Add a new component only when no variant of an existing one fits.
@@ -111,7 +111,7 @@ Pages are lists of sections.
 
 | Section | Content in | Variation |
 | --- | --- | --- |
-| `Hero` | `title`, default slot (lede), `actions` slot, optional `media` slot | `align`, `size` display/giant; media slot switches to two columns. The chapter pages' opener; the campaign hero is bespoke |
+| `Hero` | `title`, default slot (lede), `actions` slot, optional `media` slot | `align`, `size` display/giant, `level` 1/2 with `id` for a statement under a bespoke h1; media slot switches to two columns. The chapter pages' opener; the campaign hero is bespoke |
 | `EditorialSplit` | `title`, default slot, optional `media` slot, optional `below` slot (full width) | Title left at the display step, copy right at 20px; with `media` the copy sits under the title; `reverse` |
 | `FeatureGrid` | `items: Feature[]` | `columns` 2/3/4; each item under a hairline, figure at the title step |
 | `RecruitmentTimeline` | `events: Event[]`, default slot (closing line + action, laid out as one row) | `layout` tiles (two-pixel grid, tones alternating ink / alt) or rows (ruled list) |

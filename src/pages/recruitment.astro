@@ -1,14 +1,16 @@
 ---
 // /recruitment: one page about the events and the application (Joanna, 2026-12-22). The title and the dates
-// line open it with the primary action, then the four nights as tiles (#rush) and the closing, all from the
-// campaign's content.ts (website-copy.md §02 and §06). One primary action at the top and one in the closing;
-// the tiles carry no button. The kinetic hero is the homepage's alone, so this page is on the chapter tokens.
+// line open it with the primary action, then the four nights as tiles (#rush), the week as a flow (the open
+// nights, the deadline, the invite-only nights; 2026-12-23) and the closing, all from the campaign's content.ts
+// (website-copy.md §02 and §06). One primary action at the top and one in the closing; the tiles carry no
+// button. The kinetic hero is the homepage's, so this page is on the chapter tokens.
 import Base from "../layouts/Base.astro";
 import Hero from "../sections/Hero.astro";
 import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
 import CTA from "../sections/CTA.astro";
 import Button from "../components/Button.astro";
-import { HOMEPAGE, RECRUITMENT } from "../campaigns/start-your-fire/content";
+import ApplicationFlow from "../campaigns/start-your-fire/ApplicationFlow.astro";
+import { CAMPAIGN, HOMEPAGE, RECRUITMENT, RUSH_NIGHTS, FLOW_CAPTION } from "../campaigns/start-your-fire/content";
 
 const { rush, finalCta, primary } = RECRUITMENT;
 ---
@@ -21,6 +23,9 @@ const { rush, finalCta, primary } = RECRUITMENT;
 
   <!-- The four nights -->
   <RecruitmentTimeline id="rush" title={rush.title} subtitle={rush.body} events={rush.events} />
+
+  <!-- The week as a flow: come to the open nights, apply by the deadline, the rest is by invitation -->
+  <ApplicationFlow nights={RUSH_NIGHTS} closes={CAMPAIGN.dates.applicationsDue} caption={FLOW_CAPTION} />
 
   <!-- The application -->
   <CTA id="apply" title={finalCta.title} body={finalCta.body} primary={finalCta.primary} note={finalCta.closes} />

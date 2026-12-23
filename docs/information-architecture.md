@@ -116,3 +116,62 @@ Typed data, no CMS. `src/data/types.ts` defines `Action`, `Event`, `Project`, `F
 `src/data/members.ts` defines members (name, class, photo, major, year, role, building, link).
 Most member fields are empty today; the explorations' "what they are building" lines depend on
 `building` being filled in. `Event.inviteOnly` is used for the Wed and Thu rush events.
+
+## 2026-12-23: IA and navigation review (Implementation; Joanna: "people typically tend to scroll down")
+
+Written from the structure above as it stood that morning, with the creative-direction decision that the
+case lives on the homepage, and Joanna's note the same day that the homepage must not be the hero alone.
+This section records what was there, where a prospective member got lost, and what the PR of 2026-12-23
+changed. The Routes table and the Navigation section above are Creative direction's to fold it into.
+
+**What was there.** `/` was the kinetic hero alone, nothing under it. `/about` ("Why SEP") was the case in
+seven moves: §03 Positioning with three candids, What you get (six proposed rows), §04 Work (four placeholder
+rows), §05 Community with twelve faces and the alumni figure, This is for you if (five proposed lines), §06
+the close; about 420 words. `/recruitment` was the title, the dates line, the tiles and the close. `/people`
+and `/alumni` (unlisted) as now; `/building` built and linked from nowhere. Header: Why SEP · Recruitment ·
+People, the wordmark, Apply. Footer: Home, the same three, the email.
+
+**Where a prospective member got lost.**
+
+1. The homepage ended at the hero. A visitor from Instagram on a phone scrolls and found nothing under
+   START YOUR FIRE; the ways on were the header, hidden for the intro's five seconds, and See schedule.
+2. The case was behind a nav label and long: seven moves before the action, two of them still proposed copy
+   and two of them placeholder data.
+3. Nothing pointed back at Instagram, where the campaign runs and the traffic comes from.
+4. `/alumni` was reachable only from the foot of Why SEP; `/building` from nowhere.
+5. People and Alumni close with copy that is in no doc ("Recruitment happens every fall. Come to an info
+   night or apply directly."); the schedule has no "info night".
+6. Apply is live on every page although nobody can apply before two nights (decided above; not built, the
+   dates are pending).
+7. No page presented the campaign itself, which Joanna needs for the interview.
+
+**What changed (PR of 2026-12-23).**
+
+- **The homepage is the hero and the case in one scroll**, as decided above. The sections carry over from
+  `/about`, cut to approved copy plus the invitation: 02 §03 Positioning with the candids (`#who`); 03 §04 Work
+  and §05 Community with the faces, the alumni figure and the Alumni link (`#proof`, `#community`); 04 This is
+  for you if (`#for-you`); 05 §02 as tiles, the week as a flow, §06 the close (`#rush`, `#apply`). What you get
+  is not rendered (its rows assert facts Joanna has not confirmed; the data stays in `content.ts` as
+  `WHAT_YOU_GET`). The four objections are not written. The hero recedes under the page sheet on scroll
+  (`Curtain.astro`, restored) and the header settles onto its surface as the sheet passes; a link off the page
+  still plays the exit. The hero's nights and See schedule point at `#rush` on the page.
+- **`/about` is retired**: `src/pages/about.astro` is gone and `astro.config.mjs` redirects `/about` to `/#who`.
+- **Header: Recruitment · People**, the wordmark home, Apply, as decided above.
+- **Footer: Home, Recruitment, People, Alumni, Start Your Fire, Instagram, the email.** Alumni and the campaign
+  page are footer destinations (`FOOTER_ITEMS` in `src/data/site.ts`): neither is something a visitor needs
+  during rush week. Instagram (`INSTAGRAM`) because that is where the campaign lives.
+- **New route `/start-your-fire`**, the campaign page, unlisted in the header, linked from the footer. Add it
+  to the Routes table as: ships, unlisted; `src/pages/start-your-fire.astro`, on the campaign tokens; the
+  production hero live over the page's own schedule, the idea with the reel, the system (palette, the contrast
+  rule, the type pairing), the intro frame by frame, @sepatucla, the nights, the close. Content is
+  `CAMPAIGN_PAGE` in `content.ts`; its section titles and ledes are draft copy in `docs/website-copy.md`.
+- **The week as a flow** (`src/campaigns/start-your-fire/ApplicationFlow.astro`) sits between the tiles and
+  the close on the homepage and on Recruitment: the two open nights as filled marks on one rule, the deadline
+  as a tick after the Tuesday, the two invite-only nights as rings. The tiles say when; the flow says in what
+  order (come, apply, invitation). One sentence over it is draft copy.
+- **`/recruitment`** is otherwise unchanged and stays the link-in-bio destination during the week.
+
+**Left for the owners.** The People and Alumni closing copy (Creative direction); removing `/building` (when
+the project list is confirmed); the Apply-disabled rule and the next-night primary action (when the dates
+land); the objections copy; confirming What you get; the stills on the campaign page are from the capture of
+PR 15 (the hover pass has since moved 1 s earlier), to retake with the real dates.

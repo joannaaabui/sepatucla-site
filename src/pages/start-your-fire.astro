@@ -1,0 +1,66 @@
+---
+// /start-your-fire: the page about the campaign itself (2026-12-23; docs/information-architecture.md). On the
+// campaign tokens throughout. It opens with the production hero, playing its intro over this page's own
+// schedule, then shows the campaign's idea (with the reel), its system (palette, the contrast rule, the type
+// pairing), the intro as a filmstrip, the chapter's Instagram, the nights and the close. Content in content.ts
+// (CAMPAIGN_PAGE); its section titles and ledes are draft copy in docs/website-copy.md for Joanna's approval.
+import Base from "../layouts/Base.astro";
+import KineticHero from "../campaigns/start-your-fire/KineticHero.astro";
+import CampaignSystem from "../campaigns/start-your-fire/CampaignSystem.astro";
+import CampaignIntroFrames from "../campaigns/start-your-fire/CampaignIntroFrames.astro";
+import CampaignSocial from "../campaigns/start-your-fire/CampaignSocial.astro";
+import EditorialSplit from "../sections/EditorialSplit.astro";
+import RecruitmentTimeline from "../sections/RecruitmentTimeline.astro";
+import CTA from "../sections/CTA.astro";
+import "../campaigns/start-your-fire/theme.css";
+import { CAMPAIGN, CAMPAIGN_PAGE, HERO, HOMEPAGE } from "../campaigns/start-your-fire/content";
+
+const { idea, system, intro, social } = CAMPAIGN_PAGE;
+const { rush, finalCta } = HOMEPAGE;
+---
+
+<Base title={CAMPAIGN_PAGE.title} description={CAMPAIGN_PAGE.description} navCta={HOMEPAGE.navCta} theme={CAMPAIGN.slug}>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin />
+  </Fragment>
+
+  <!-- The hero, live -->
+  <KineticHero
+    title={HERO.title}
+    brand={HERO.brand}
+    tagline={HERO.tagline}
+    nights={HERO.nights}
+    nightsHref={HERO.nightsHref}
+    primary={HERO.primary}
+    secondary={HERO.secondary}
+    reel={HERO.reel}
+    field="orange"
+  />
+
+  <!-- The idea, with the reel -->
+  <EditorialSplit id="idea" title={idea.title}>
+    {idea.paragraphs.map((p) => <p>{p}</p>)}
+    <div slot="media" class="mx-auto aspect-[9/16] max-w-xs overflow-hidden rounded-sm bg-surface-alt lg:ml-auto lg:mr-0">
+      <video class="h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" poster={HERO.reel.poster} aria-label="The campaign reel">
+        <source src={HERO.reel.src} type="video/webm" />
+      </video>
+    </div>
+    <ul slot="below" class="divide-y divide-line border-y border-line">
+      {idea.lines.map((line) => <li class="py-4 text-statement">{line}</li>)}
+    </ul>
+  </EditorialSplit>
+
+  <!-- The system: palette, the contrast rule, the type pairing -->
+  <CampaignSystem {...system} />
+
+  <!-- The intro, frame by frame -->
+  <CampaignIntroFrames {...intro} />
+
+  <!-- Instagram -->
+  <CampaignSocial {...social} />
+
+  <!-- The nights and the close -->
+  <RecruitmentTimeline id="rush" title={rush.title} subtitle={rush.body} events={rush.events} />
+  <CTA id="apply" title={finalCta.title} body={finalCta.body} primary={finalCta.primary} secondary={finalCta.secondary} note={finalCta.closes} />
+</Base>

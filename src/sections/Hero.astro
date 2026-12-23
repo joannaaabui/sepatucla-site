@@ -1,20 +1,26 @@
 ---
 // Page opener for the chapter pages. align: left | center.  With a `media` slot it becomes two columns.
 // Slots: default (lede paragraph), actions (buttons), media (optional image/video).
+// level 2 with an `id` lets the same opener start a move further down a page whose h1 is a bespoke hero
+// (the homepage's positioning statement under the kinetic hero, 2026-12-23).
 import Heading from "../components/Heading.astro";
 
 interface Props {
   title: string;
   align?: "left" | "center";
   size?: "giant" | "display";
+  /** 1 (default) for a page's opener; 2 for a statement under a bespoke h1. */
+  level?: 1 | 2;
+  /** The heading's id; "hero-title" by default. */
+  id?: string;
 }
-const { title, align = "left", size = "display" } = Astro.props;
+const { title, align = "left", size = "display", level = 1, id = "hero-title" } = Astro.props;
 const hasMedia = Astro.slots.has("media");
 const centred = align === "center" && !hasMedia;
 ---
 
 <section
-  aria-labelledby="hero-title"
+  aria-labelledby={id}
   class:list={[
     "mx-auto max-w-site px-4 pb-12 pt-16 md:pt-24",
     hasMedia && "grid items-center gap-10 md:grid-cols-2",
@@ -22,7 +28,7 @@ const centred = align === "center" && !hasMedia;
   ]}
 >
   <div class:list={[centred && "mx-auto"]}>
-    <Heading level={1} size={size} id="hero-title">{title}</Heading>
+    <Heading level={level} size={size} id={id}>{title}</Heading>
     {Astro.slots.has("default") && (
       <div class:list={["mt-5 max-w-lede text-lg text-muted", centred && "mx-auto"]}>
         <slot />

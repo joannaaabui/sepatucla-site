@@ -23,12 +23,11 @@ interface Props {
 const { current, cta = APPLY, variant = "sticky" } = Astro.props;
 const overlay = variant === "overlay";
 
-// Three pages beside the homepage (Joanna, 2026-12-22): Why SEP at /about (the case page: the chapter, what it
-// is building, what you get and who it's for; the label changed from About later the same day),
-// Recruitment (the events and the application) and People. The wordmark is the only way back to the
-// homepage's hero state. Alumni stays a route, linked from About, not from here.
+// Two destinations beside the homepage (Joanna, 2026-12-23; docs/information-architecture.md, "Navigation"):
+// Recruitment (the full schedule and the application) and People (the room). The case for SEP is the homepage
+// scroll under the hero, so Why SEP left the nav with its page (/about redirects home). The wordmark goes
+// home. Alumni and the campaign page are footer links (src/data/site.ts).
 export const NAV_ITEMS = [
-  { href: "/about", label: "Why SEP" },
   { href: "/recruitment", label: "Recruitment" },
   { href: "/people", label: "People" },
 ];

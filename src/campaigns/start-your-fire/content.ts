@@ -66,17 +66,21 @@ export const HERO = {
   /** The corner line, bottom-right of the hero (website-copy.md §01; Joanna, 2026-12-22). */
   tagline: "UCLA's co-ed entrepreneurship fraternity",
   nights: RUSH_NIGHTS.map(({ title, date }) => ({ title: HERO_BREAKS[title] ?? title, date })),
-  nightsHref: "/recruitment#rush",
+  /** The nights and See schedule point at the schedule on the same page (#rush): from 2026-12-23 the homepage
+   *  carries the case and the nights under the hero (docs/information-architecture.md), and the campaign page
+   *  renders the hero over its own schedule. */
+  nightsHref: "#rush",
   primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
-  secondary: { href: "/recruitment", label: "See schedule" } as Action,
+  secondary: { href: "#rush", label: "See schedule" } as Action,
   /** The chapter's reel: an 8 s, 480 px stand-in capture (seconds 29.5–37.5) until the real export lands. */
   reel: { src: "/campaign/start-your-fire/rush.webm", poster: "/campaign/start-your-fire/rush-poster.jpg" },
 };
 
-// The approved homepage sections (website-copy.md §01–§06). From 2026-12-22 the homepage itself is the
-// kinetic hero alone; §02 and §06 make the Recruitment page and §03–§05 (with §06) make the About page
-// (docs/information-architecture.md). One idea throughout — SEP is people who are genuinely excited
-// about what they do, and who make each other's lives more interesting.
+// The approved homepage sections (website-copy.md §01–§06). From 2026-12-23 the homepage is the kinetic hero
+// and the case in one scroll (docs/information-architecture.md, "The homepage carries the case"): §03
+// Positioning, §04 Work and §05 Community as the proof, This is for you if, then §02 the nights and §06 the
+// close. §02 and §06 also make the Recruitment page. One idea throughout — SEP is people who are genuinely
+// excited about what they do, and who make each other's lives more interesting.
 // Everything in [brackets] is a placeholder to replace with verified SEP assets before publishing.
 export const HOMEPAGE = {
   navCta: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
@@ -143,41 +147,13 @@ export const HOMEPAGE = {
     ] as Candid[],
     indexHeading: "Who's in the room",
     more: { href: "/people", label: "Everyone" } as Action,
+    /** The alumni figure (approved on the People page) and the link to the roster. */
+    alumni: { figure: "30+ companies", label: "Alumni destinations", more: { href: "/alumni", label: "Alumni" } as Action },
   },
 
-  finalCta: {
-    title: "Start somewhere.",
-    body: "Whether you're pursuing something you love or still figuring out what that is, we'd love to meet you.",
-    primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
-    secondary: { href: "/recruitment#rush", label: "See the schedule" } as Action,
-    closes: `Applications close ${CAMPAIGN.dates.applicationsDue}.`,
-  },
-};
-
-// /about, labelled "Why SEP": the case page (Joanna, 2026-12-22; docs/information-architecture.md, "Why us").
-// Five moves: §03 Positioning opens it, then What you get, §04 Work and §05 Community as the proof,
-// This is for you if, and §06 as the close. The two new sections' copy is PROPOSED in website-copy.md
-// ("Why SEP page"); Joanna supplies the real list and the real self-portrait.
-export const ABOUT = {
-  title: "Why SEP",
-  description: CAMPAIGN.positioning,
-  positioning: HOMEPAGE.positioning,
-  // PROPOSED COPY (2026-12-22): what members get, concrete and numbered. Joanna replaces with the chapter's own list.
-  whatYouGet: {
-    title: "What you get.",
-    items: [
-      { figure: "01", title: "A room that's already building", body: "Members who are starting companies, releasing music and shipping products, and who'll show you how they did it." },
-      { figure: "02", title: "People who take your side project seriously", body: "Bring a half-idea to a chapter meeting and leave with a team, a deadline and someone's older sibling's phone number." },
-      { figure: "03", title: "Alumni who pick up", body: "Thirty-plus companies on the other end of an introduction, from founders to the people who hire at them." },
-      { figure: "04", title: "A pledge class", body: "The eight to twelve people you go through it with, and know for the rest of your life." },
-      { figure: "05", title: "A reason to ship", body: "Pitch nights, demo days and chapter deadlines you would never set for yourself." },
-      { figure: "06", title: "Somewhere to be on a Thursday", body: "Dinners, trips and the parties afterwards. A fraternity, not a club." },
-    ] as Feature[],
-  },
-  work: HOMEPAGE.work,
-  community: HOMEPAGE.community,
   // PROPOSED COPY (2026-12-22): the self-portrait, written as an invitation, never as criteria (creative brief:
   // the explorer is put off by anything that reads as a bar). The last line leaves room for being unsure.
+  // Homepage move 04 (docs/information-architecture.md); the four objections that go with it are not written yet.
   forYou: {
     title: "This is for you if…",
     lines: [
@@ -188,7 +164,31 @@ export const ABOUT = {
       "You're not sure yet. That counts.",
     ],
   },
-  finalCta: HOMEPAGE.finalCta,
+
+  finalCta: {
+    title: "Start somewhere.",
+    body: "Whether you're pursuing something you love or still figuring out what that is, we'd love to meet you.",
+    primary: { href: CAMPAIGN.cta.href, label: "Apply" } as Action,
+    // The schedule on the same page: the homepage and Recruitment both carry #rush.
+    secondary: { href: "#rush", label: "See the schedule" } as Action,
+    closes: `Applications close ${CAMPAIGN.dates.applicationsDue}.`,
+  },
+};
+
+// What you get: PROPOSED COPY (2026-12-22), not rendered since 2026-12-23. It made the case page's second move;
+// it is off the homepage scroll until Joanna confirms the facts in it (the class size, the pitch nights and
+// demo days) and approves the rows (docs/design-decisions.md, 2026-12-23). Kept so the section can come back
+// as a FeatureGrid under the positioning when it does.
+export const WHAT_YOU_GET = {
+  title: "What you get.",
+  items: [
+    { figure: "01", title: "A room that's already building", body: "Members who are starting companies, releasing music and shipping products, and who'll show you how they did it." },
+    { figure: "02", title: "People who take your side project seriously", body: "Bring a half-idea to a chapter meeting and leave with a team, a deadline and someone's older sibling's phone number." },
+    { figure: "03", title: "Alumni who pick up", body: "Thirty-plus companies on the other end of an introduction, from founders to the people who hire at them." },
+    { figure: "04", title: "A pledge class", body: "The eight to twelve people you go through it with, and know for the rest of your life." },
+    { figure: "05", title: "A reason to ship", body: "Pitch nights, demo days and chapter deadlines you would never set for yourself." },
+    { figure: "06", title: "Somewhere to be on a Thursday", body: "Dinners, trips and the parties afterwards. A fraternity, not a club." },
+  ] as Feature[],
 };
 
 // /recruitment: one page about the events and the application (website-copy.md §02 and §06); no copy of
@@ -201,3 +201,95 @@ export const RECRUITMENT = {
   rush: HOMEPAGE.rush,
   finalCta: HOMEPAGE.finalCta,
 };
+
+// /start-your-fire: the page about the campaign itself (Joanna presents it; docs/information-architecture.md,
+// 2026-12-23). It renders the production hero over its own schedule, then the idea, the system, the intro, the
+// chapter's Instagram and the nights. The brief's lines are verbatim (docs/creative-brief.md); the section
+// titles and ledes are DRAFT COPY (2026-12-23) in docs/website-copy.md, "Campaign page", for Joanna's approval.
+// Colour values are the ones theme.css renders.
+const INTRO = "/campaign/start-your-fire/intro/";
+
+export const CAMPAIGN_PAGE = {
+  title: "The campaign",
+  description: "START YOUR FIRE, Sigma Eta Pi's Fall 2026 recruitment campaign: the idea, the palette, the type and the hero.",
+
+  idea: {
+    title: "Passion is contagious.", // the first sentence of the brief's concept
+    paragraphs: [
+      "The people we surround ourselves with introduce us to new interests, expand our ambitions and inspire us to pursue things we might have never considered.",
+      CAMPAIGN.promise,
+      CAMPAIGN.positioning,
+    ],
+    lines: CAMPAIGN.supporting,
+  },
+
+  system: {
+    title: "The system.",
+    body: "The palette is sampled from the chapter's five Fall 2026 flyers. The campaign sets Clash Display and Switzer; the chapter's pages stay in Geist.",
+    palette: [
+      { name: "Vermilion", token: "--fire-vermilion", hex: "#E43C20" },
+      { name: "Orange", token: "--fire-orange", hex: "#FF7A24" },
+      { name: "Amber", token: "--fire-amber", hex: "#FFB64D" },
+      { name: "Yellow", token: "--fire-yellow", hex: "#FFD100" },
+      { name: "Burgundy", token: "--fire-burgundy", hex: "#6F1727" },
+      { name: "Brown", token: "--fire-brown", hex: "#5C3512" },
+      { name: "Black", token: "--fire-black", hex: "#171311" },
+      { name: "Cream", token: "--fire-cream", hex: "#FFF3DE" },
+    ],
+    field: { name: "The flyer field", note: "#F6A54C to #B16021, the gradient of the chapter's flyers, under film grain" },
+    rule: {
+      title: "Vermilion is never text on the orange field.",
+      body: "The pairing measures 1.75:1, under the 3:1 floor for large text. Text on orange is brown or burgundy; vermilion is for marks only.",
+      pairs: [
+        { ink: "--fire-brown", label: "Brown", text: true },
+        { ink: "--fire-burgundy", label: "Burgundy", text: true },
+        { ink: "--fire-vermilion", label: "Vermilion", text: false },
+      ],
+    },
+    type: [
+      { face: "Clash Display Bold", role: "The headline and the nights", sample: "START YOUR FIRE", style: "display" },
+      { face: "Switzer Semibold", role: "The dates, the actions and the corner line", sample: "Sep 28 · See schedule", style: "sans" },
+      { face: "Geist", role: "Everything on the chapter's pages", sample: CAMPAIGN.positioning, style: "chapter" },
+    ],
+  },
+
+  intro: {
+    title: "The intro.",
+    body: "The reel plays first. It lifts, the orange field rises, and the nights fall into place from the bottom up; the title lands last.",
+    // Stills from the capture of 2026-12-23 (docs/screenshots/hero-timing-2026-12-23), at 1440 wide.
+    frames: [
+      { src: INTRO + "1.65s.jpg", time: "1.65 s" },
+      { src: INTRO + "2.0s.jpg", time: "2.0 s" },
+      { src: INTRO + "2.5s.jpg", time: "2.5 s" },
+      { src: INTRO + "3.3s.jpg", time: "3.3 s" },
+      { src: INTRO + "4.0s.jpg", time: "4.0 s" },
+      { src: INTRO + "settled.jpg", time: "Settled" },
+    ],
+    // The beats, from KineticHero.astro's CONFIG (Joanna's timing from the tuner, 2026-12-23).
+    beats: [
+      { when: "0 – 1.6 s", what: "The reel plays. The only line on it is SIGMA ETA PI, set like the title." },
+      { when: "1.5 – 2.1 s", what: "The name sets off upward in one move; the reel lifts; the orange field rises from the bottom edge and settles." },
+      { when: "1.9 – 3.5 s", what: "The stack falls from above the top edge, Coffee Chats first, each line a beat later, the title last." },
+      { when: "2.1 – 3.6 s", what: "A scripted hover pass lights each night from the bottom up as it lands." },
+      { when: "4.8 s", what: "Apply fades in and the header comes back." },
+    ],
+    live: { href: "/", label: "See it live" } as Action,
+  },
+
+  social: {
+    title: "On @sepatucla.",
+    body: "The campaign ran on the chapter's Instagram: the rush announcement on Sep 22, the reel on Sep 26.",
+    handle: { href: "https://www.instagram.com/sepatucla/", label: "@sepatucla" } as Action,
+    posts: [
+      { href: "https://www.instagram.com/p/DdnC-g5GLq1/", label: "Rush announcement", date: "Sep 22" },
+      { href: "https://www.instagram.com/p/Ddw7RumSZve/", label: "Campaign reel", date: "Sep 26" },
+    ],
+    // Four frames from the reel (public/campaign/start-your-fire/frames).
+    frames: HOMEPAGE.community.photos,
+  },
+};
+
+/** The line over the week-as-a-flow figure (ApplicationFlow.astro) on the homepage and Recruitment. DRAFT COPY
+ *  (2026-12-23; docs/website-copy.md, "Campaign page"): the funnel in one sentence, from the IA decision that
+ *  applicants come to two nights before they apply and that Wednesday and Thursday are invite-only. */
+export const FLOW_CAPTION = `Come to the open nights, then apply by ${CAMPAIGN.dates.applicationsDue}. Wednesday and Thursday are by invitation.`;
