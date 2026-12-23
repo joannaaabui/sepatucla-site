@@ -12,6 +12,7 @@ in this hero (they stay approved for any hero that has room for them).
 | Nights | Meet the Chapter · Sep 28, Social Night · Sep 29, Professional Night · Sep 30, Coffee Chats · Oct 1 | Approved (the §02 titles and dates, verbatim; each links to `#rush`) |
 | Primary button | Apply | Approved. Joanna's decision of 2026-12-22 for this hero: shortened from "Apply to SEP", which stays the label everywhere else |
 | Secondary link | See schedule → `#rush` | Approved. Joanna's decision of 2026-12-22 for this hero: shortened from "See the schedule", which stays the label everywhere else |
+| Chapter name | SIGMA ETA PI | Approved (Joanna, 2026-12-22): rides after the star in the headline, set like the nights' dates; on a phone it takes its own line under the headline. Placement 3 of the six on `/explorations`. The full name in caps, like the rest of the hero's type; the header keeps "Sigma Eta Pi" |
 # Website copy
 
 **Owner:** Creative direction chat. **Rule:** this file is the approved copy. Implementation
