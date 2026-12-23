@@ -44,7 +44,7 @@ export function pickMembers(n: number): Member[] {
 
 export interface SiteDirection {
   n: number;
-  round: 1 | 2;
+  round: 1 | 2 | 3;
   slug: string;
   name: string;
   premise: string;
@@ -67,6 +67,12 @@ export interface Knobs {
 
 export const ROUNDS = [
   {
+    n: 3,
+    title: "Round 3: three exits for the hero",
+    note:
+      "The homepage is the hero alone; following a link closes it. The shipped exit (Curtain.astro) rises the page sheet while the hero recedes. These three are other closings, each the real homepage with the real links, so the hand-off to the next page is judged for real. Mobbin scroll-morph references in docs/site-directions.md, \"Exits\".",
+  },
+  {
     n: 2,
     title: "Round 2: six refinements of the converged system",
     note:
@@ -81,6 +87,27 @@ export const ROUNDS = [
 ];
 
 export const DIRECTIONS: SiteDirection[] = [
+  {
+    n: 13, round: 3, slug: "exit-split", name: "Split",
+    premise: "The hero tears along a seam at its middle; the next page's surface opens in the gap and widens until the hero is gone.",
+    from: "Oryzo's hero, which splits on scroll; the Zara editorial cover's cut",
+    why: "The most graphic of the three and the closest to the campaign's flyer energy: a tear, not a fade. The seam is at the type's height, so the headline is the last thing to go.",
+    risk: "A single element cannot move two halves apart, so the halves stay put and the gap eats them; on a slow machine it can read as a glitch.",
+  },
+  {
+    n: 14, round: 3, slug: "exit-iris", name: "Iris",
+    premise: "The hero contracts to a rounded card, then to a point at the centre, over the next page's surface.",
+    from: "metic.'s vanishing point, Doordash Design's centred object with a counter, Phantom's inset hero card",
+    why: "The literal closing of the hero: it becomes a card, then a point. The rounded corners tie it to the page sheet and the shipped exit.",
+    risk: "The centre of the hero is the reel's or the field's least interesting area, so the last frames are a dim square; the type is clipped off early.",
+  },
+  {
+    n: 15, round: 3, slug: "exit-push", name: "Push",
+    premise: "A scroll, not a wipe: the page sheet rises as if scrolled while the hero drifts up at a third of the speed and dims.",
+    from: "Glide's hero card with the sheet beneath it, Slack's curved footer roll",
+    why: "What Joanna first asked for, the scroll-down, played as the exit: no scaling, so the hero keeps its full size until the sheet covers it, the way a page scrolls.",
+    risk: "The least distinct from an ordinary navigation; the parallax is subtle enough to miss, and the dim does most of the work.",
+  },
   {
     n: 1,
     round: 1,

@@ -1,0 +1,106 @@
+---
+// Exit explorations (2026-12-22): three ways the homepage hero can close when a visitor follows a link,
+// beside the shipped one (Curtain.astro: the page sheet rises while the hero recedes). Each page here is the
+// real homepage (the kinetic hero under the floating header) with a different exit; the links go to the
+// real pages, so the hand-off to the next page is judged for real. --p runs 0 to 1 on the slow token
+// stretched by half; the mode decides what --p does to the hero. Preview only, and self-contained so it runs
+// on any branch: --p is registered from the script if tokens.css has not, and the header is shown on its
+// surface over the hero rather than depending on the overlay variant's current treatment.
+//   split  the hero tears along a seam at its middle; the next page's surface opens in the gap and widens
+//          until the hero is gone (after Oryzo's hero on Mobbin, which splits on scroll).
+//   iris   the hero contracts to a rounded card, then to a point at the centre, over the next page's
+//          surface (after metic.'s vanishing point and Doordash Design's centred object).
+//   push   a scroll, not a wipe: the page sheet rises as if scrolled while the hero drifts up at a third of
+//          the speed and dims (after Glide's hero card with the sheet beneath it, and Slack's footer roll).
+import Base from "../../layouts/Base.astro";
+import KineticHero from "../../campaigns/start-your-fire/KineticHero.astro";
+import "../../campaigns/start-your-fire/theme.css";
+import { CAMPAIGN, HERO, HOMEPAGE } from "../../campaigns/start-your-fire/content";
+
+interface Props { mode: "split" | "iris" | "push" }
+const { mode } = Astro.props;
+
+const frame = {
+  split: "[clip-path:inset(calc(var(--p)*50%)_0_calc(var(--p)*50%)_0)]",
+  iris: "[clip-path:inset(calc(var(--p)*50%)_round_calc(var(--p)*4*var(--radius-xl)))] [transform:scale(calc(1-0.1*var(--p)))]",
+  push: "[translate:0_calc(var(--p)*-35%)]",
+}[mode];
+const dim = { split: 0.3, iris: 0.45, push: 0.35 }[mode];
+---
+
+<Base title={`Exit: ${mode}`} description={CAMPAIGN.positioning} navCta={HOMEPAGE.navCta} nav="overlay" footer={false}>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href="/fonts/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin />
+  </Fragment>
+
+  <div
+    slot="curtain"
+    data-curtain
+    data-exit={mode}
+    class="relative h-[100svh] bg-surface [--p:0] [transition:--p_calc(var(--duration-slow)*1.5)_var(--ease-emphasized)]"
+  >
+    <div class:list={["relative h-full origin-center overflow-hidden will-change-transform", frame]}>
+      <div data-theme={CAMPAIGN.slug} class="h-full">
+        <KineticHero
+          title={HERO.title}
+          tagline={HERO.tagline}
+          nights={HERO.nights}
+          nightsHref={HERO.nightsHref}
+          primary={HERO.primary}
+          secondary={HERO.secondary}
+          reel={HERO.reel}
+          field="orange"
+          fill
+        />
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-40 bg-ink" style={`opacity: calc(var(--p) * ${dim})`}></div>
+    </div>
+    {mode === "push" && (
+      <div
+        data-curtain-sheet
+        aria-hidden="true"
+        class="pointer-events-none fixed inset-0 z-10 translate-y-full rounded-t-xl bg-surface transition-transform ease-emphasized [transition-duration:calc(var(--duration-slow)*1.5)]"
+      ></div>
+    )}
+  </div>
+</Base>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const nav = document.querySelector<HTMLElement>('[data-nav="overlay"]');
+  const curtain = document.querySelector<HTMLElement>("[data-curtain]");
+  const sheet = curtain?.querySelector<HTMLElement>("[data-curtain-sheet]");
+
+  if (curtain) {
+    try { CSS.registerProperty({ name: "--p", syntax: "<number>", inherits: true, initialValue: 0 }); } catch {}
+    nav?.removeAttribute("data-over");
+    const rest = () => {
+      curtain.style.setProperty("--p", "0");
+      if (sheet) sheet.style.translate = "";
+    };
+    const leave = (href: string) => {
+      curtain.style.setProperty("--p", "1");
+      if (sheet) sheet.style.translate = "0 0";
+      let left = false;
+      const done = () => {
+        if (left) return;
+        left = true;
+        location.assign(href);
+      };
+      curtain.addEventListener("transitionend", done, { once: true });
+      setTimeout(done, 1000);
+    };
+    document.addEventListener("click", (e) => {
+      if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest("a[href]");
+      if (!a || a.getAttribute("target") === "_blank" || a.hasAttribute("download")) return;
+      const url = new URL((a as HTMLAnchorElement).href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      e.preventDefault();
+      leave(url.href);
+    });
+    addEventListener("pageshow", (e) => { if (e.persisted) rest(); });
+  }
+</script>

@@ -133,3 +133,31 @@ Decided: one idea, used twice. The page is an opaque sheet with 1.5rem corners (
 - Nothing else moves on scroll. Rows, tiles and faces arrive as they are; the site directions' restraint
   stands, and the three moves are structural (where the page is), not decorative.
 - Reduced motion: the opener is still covered by the sheet but does not recede; the header still settles.
+
+## Exits: six scroll morphs on Mobbin, three closings for the hero (2026-12-22)
+
+Joanna asked for six scroll-morph examples and three directions for the transition between pages,
+especially the closing of the hero. Mobbin holds stills, so each morph is read from its frame.
+
+| # | Reference | The morph |
+| --- | --- | --- |
+| 1 | Oryzo, hero | The full-bleed image splits along a horizontal seam on "scroll to continue"; the halves part |
+| 2 | Readymag, examples | Pages fan out as a tilted stack, each covering the last, as the list scrolls |
+| 3 | Phantom, hero | The hero is an inset card with rounded corners inside the page, not full bleed: the state a full hero shrinks to |
+| 4 | Glide, hero | A rounded hero card with the page sheet already rising beneath it |
+| 5 | metic., studio | Lines converge to a labelled vanishing point; the page is counted ("01/07", "9/15 found") as it scrolls |
+| 6 | Doordash Design, packing | One object centred on white with a progress counter at the corner; the scroll morphs the object |
+| + | Slack, footer | The surface rolls over the footer on a curved edge; Maze's field dissolves into scattered tiles |
+
+Three directions, each the real homepage with the real links, on `/directions` as round 3
+(`src/explorations/site/Exit.astro`; the shipped exit is `Curtain.astro`, the sheet rising while the hero
+recedes). All three run --p on the slow token stretched by half; the header settles as before.
+
+| # | Exit | What happens | From |
+| --- | --- | --- | --- |
+| 13 | Split (`/directions/exit-split`) | The hero tears along a seam at its middle; the next page's surface opens in the gap and widens until the hero is gone | Oryzo (1) |
+| 14 | Iris (`/directions/exit-iris`) | The hero contracts to a rounded card, then to a point at the centre, over the next page's surface | metic. (5), Doordash (6), Phantom (3) |
+| 15 | Push (`/directions/exit-push`) | A scroll, not a wipe: the sheet rises as if scrolled while the hero drifts up at a third of the speed and dims | Glide (4), Slack |
+
+Open question for Joanna: which exit ships, and whether the exit should run longer than the slow token
+(the explorations use 1.5× slow, 600ms; the shipped one uses slow, 400ms).
