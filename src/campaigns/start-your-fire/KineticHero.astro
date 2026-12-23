@@ -26,7 +26,9 @@
 //          (`fall`), the lowest line leading: COFFEE CHATS first, each line above `fall.stagger` later, START
 //          YOUR FIRE last, on top; every fall is the same length on the same drawn curve, so no line can land
 //          before the one beneath it;
-//       5. the scripted hover pass runs over the nights (`demo`), starting while the title is still falling;
+//       5. the scripted hover pass runs over the nights (`demo`), starting while the stack is still falling, each
+//          night lit as it comes in (the slide is a CSS translate on the lines, the fall a transform on the link,
+//          so the two add);
 //          the action fades in `cta.lag` after the title lands and the header comes back with it.
 //     No held poses, no springs, no knocks: every move is one acceleration in and out. The stack is never seen
 //     over the reel, so the ink is the settled ink from the first frame it shows;
@@ -244,7 +246,7 @@ const grainId = `grain-${headingId}`;
     fall: { lag: 0.25, stagger: 0.19, dur: 0.85, ease: "cubic-bezier(0.53, 0.21, 0.17, 0.98)" }, // the stack, lowest line first
     cta: { lag: 1.25, dur: 0.15 },                // the action fades in after the title lands; the header comes back
     demo: {                                       // the scripted hover pass over the nights
-      after: -0.45, step: 0.4, hold: 0.34,
+      after: -1.45, step: 0.4, hold: 0.34,       // starts 1.45 s before the title lands: as COFFEE CHATS is still falling (Joanna, 2026-12-23)
       order: "up" as "down" | "up",               // "up": COFFEE CHATS first, the order the stack landed in (Joanna, 2026-12-23); "down": MEET THE CHAPTER first
       slide: { dur: 0.4, delay: 0.1, ease: "cubic-bezier(0.34, 0.19, 0.15, 1)" }, // the slide itself, a CSS transition
     },
