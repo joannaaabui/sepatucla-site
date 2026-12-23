@@ -3,23 +3,25 @@
 // after Nike After Dark's sequencing. Markup, type and styles are the production ones so this ports as one file.
 //   1. The reel plays full-bleed. The top line is SIGMA ETA PI, set exactly like the title (top-left, display
 //      face, vermilion). No header.
-//   2. The reel slides up (0.5 s, ease in and out) and reveals the campaign black; SIGMA ETA PI shifts up with
-//      it and waits at the top edge with a little of it cut off. The chapter's logo holds still and is wiped.
+//   2. The reel slides up (0.5 s, ease in and out) and reveals the campaign black; the chapter's logo holds
+//      still and is wiped. SIGMA ETA PI sets off upward in one continuous move, from its place as the top line
+//      to clear of the top edge, so it never stops and restarts at the edge.
 //   3. The orange field slides up from the bottom edge on the same curve, past full by a little (Nike's globe
-//      rising past its rest); SIGMA ETA PI slides up and out with it.
+//      rising past its rest); the name is gone by the time the field reaches the top.
 //   4. The field slides back down into place (Nike's globe sinking), and the stack falls with it from above the
-//      top edge: START YOUR FIRE first, then each night in the order it sits on screen, each starting while the
-//      one above is still falling, every fall 0.5 s on the same ease, stopping where the stack's bottom lands.
+//      top edge: the lowest line first through the edge, each line above a beat later, the title last on top,
+//      every fall 0.5 s on the same ease, stopping where the stack's bottom lands.
 //   5. The settled hero: START YOUR FIRE* SIGMA ETA PI at the top, the nights under it, the action fading in,
 //      the header back, the scripted hover pass.
-// No held poses, no springs: every move is one 0.5 s acceleration in and out (CONFIG.ease). Everything tunable
-// is in CONFIG.
+// No held poses, no springs: every move is one quick acceleration in and out. The timeline is built by
+// ./sequence.ts from a config (DEFAULT_CONFIG there); /explorations/kinetic-tuner edits that config live
+// on this same component and exports it.
 import { HERO } from "../../content";
 import CampaignCta from "../../CampaignCta.astro";
 import logo from "../../sep-logo.png";
 
-interface Props { headingId?: string }
-const { headingId = "seq-title" } = Astro.props;
+interface Props { headingId?: string; /** true: do not autoplay; the tuner builds the timeline itself */ manual?: boolean }
+const { headingId = "seq-title", manual = false } = Astro.props;
 const { title, brand, tagline, nights, nightsHref, primary, secondary, reel } = HERO;
 const grainId = `grain-${headingId}`;
 ---
@@ -27,6 +29,7 @@ const grainId = `grain-${headingId}`;
 <section
   data-kt-seq
   data-kt-reel
+  data-kt-manual={manual || undefined}
   aria-labelledby={headingId}
   class="kt @container relative h-full min-h-[560px] w-full overflow-hidden bg-[var(--fire-black)] text-[var(--kt-ink)]"
   style="--kt-ink-settled: var(--fire-burgundy);"
@@ -141,110 +144,6 @@ const grainId = `grain-${headingId}`;
 </style>
 
 <script>
-  import gsap from "gsap";
-
-  // One timeline per [data-kt]; everything tunable is in CONFIG (real seconds).
-  const CONFIG = {
-    start: 1.2,                  // the reel plays alone this long
-    move: 0.5,                   // every slide: one quick acceleration in and out
-    ease: "power2.inOut",
-    brand: { cut: 0.35 },        // how much of SIGMA ETA PI's height stays cut off after it shifts up with the reel
-    field: { over: 0.3, lag: -0.1 }, // the field rises this far past full (as a fraction of the hero's height);
-                                 // it launches this long before the reel has cleared (negative: overlapping)
-    settle: { lag: 0 },          // the beat between the field reaching its peak and sliding back down
-    fall: { stagger: 0.12 },     // each line starts falling this long after the one below it
-    cta: 0.3,
-    demo: { after: 0.05, step: 0.4, hold: 0.34 }, // the scripted hover pass
-  };
-
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // distance from the hero's top edge, through the offsetParent chain
-  const topIn = (el: HTMLElement, root: HTMLElement) => {
-    let y = 0; let n: HTMLElement | null = el;
-    while (n && n !== root) { y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
-    return y;
-  };
-
-  const settle = (root: HTMLElement) => {
-    document.documentElement.removeAttribute("data-intro");
-    root.querySelectorAll(".is-hot").forEach((el) => el.classList.remove("is-hot"));
-    root.querySelectorAll("video").forEach((v) => v.pause());
-    gsap.set(root.querySelectorAll(".kt-line, .kt-cta-row, .kt-tag"), { opacity: 1, clearProps: "transform" });
-    gsap.set(root.querySelector(".kt-panel"), { clearProps: "all" });
-    root.querySelector<HTMLElement>(".kt-cover")?.style.setProperty("display", "none");
-    root.querySelector<HTMLElement>(".kt-brand-intro")?.style.setProperty("display", "none");
-  };
-
-  const play = (root: HTMLElement) => {
-    const cover = root.querySelector<HTMLElement>(".kt-cover")!;
-    const logo = cover.querySelector<HTMLElement>(".kt-logo");
-    const video = root.querySelector<HTMLVideoElement>("video");
-    const panel = root.querySelector<HTMLElement>(".kt-panel")!;
-    const fields = panel.querySelectorAll<HTMLElement>(".kt-field");
-    const intro = root.querySelector<HTMLElement>(".kt-brand-intro")!;
-    // the links, not the items: GSAP folds an element's own translate into its transform, and the hover slide lives on the item
-    const lines = [root.querySelector<HTMLElement>("h1")!, ...root.querySelectorAll<HTMLElement>(".kt-item > .kt-line")];
-    const cta = [root.querySelector<HTMLElement>(".kt-cta-row")!, ...root.querySelectorAll<HTMLElement>(".kt-tag")];
-    const H = root.clientHeight;
-    const { move, ease } = CONFIG;
-    document.documentElement.setAttribute("data-intro", "");
-
-    // the panel: the field exactly in its top part, then the field mirrored below it, so it can rise past full
-    panel.style.height = `${(1 + CONFIG.field.over) * 100}%`;
-    const fieldH = `${100 / (1 + CONFIG.field.over)}%`;
-    fields.forEach((f, i) => { f.style.height = fieldH; if (i) f.style.top = `calc(${fieldH} - 1px)`; }); // the mirror overlaps the join by a pixel: no seam
-    gsap.set(panel, { y: H });
-
-    const tl = gsap.timeline();
-    // 2. the reel lifts; the name shifts up with it and waits at the edge, a little of it cut off
-    const t0 = CONFIG.start;
-    const introTop = topIn(intro, root);
-    tl.to(cover, { yPercent: -100, duration: move, ease }, t0);
-    if (logo) tl.to(logo, { yPercent: 100, duration: move, ease }, t0);
-    tl.to(intro, { y: -(introTop + intro.offsetHeight * CONFIG.brand.cut), duration: move, ease }, t0);
-    tl.call(() => video?.pause(), undefined, t0 + move);
-    tl.set(cover, { display: "none" }, t0 + move);
-    // 3. the field rises past full; the name slides up and out with it
-    const t1 = t0 + move + CONFIG.field.lag;
-    tl.to(panel, { y: -CONFIG.field.over * H, duration: move, ease }, t1);
-    tl.to(intro, { y: -(introTop + intro.offsetHeight * 1.2), duration: move, ease }, t1);
-    tl.set(intro, { display: "none" }, t1 + move);
-    // 4. the field settles back down; the stack falls with it from above the top edge. Every line starts the same
-    //    distance up (the stack's bottom edge, so the whole column waits just above the top) and the lowest line
-    //    leads: it is the first through the edge and the first to stop, at the stack's bottom boundary; each
-    //    line above starts a beat later and lands on the one below, the title last, on top. (A line that comes
-    //    from above can only land after the lines beneath it, or it would fall through them.)
-    const t2 = t1 + move + CONFIG.settle.lag;
-    tl.to(panel, { y: 0, duration: move, ease }, t2);
-    const last = lines[lines.length - 1];
-    const drop = topIn(last, root) + last.offsetHeight;
-    lines.forEach((el, i) => {
-      const at = t2 + (lines.length - 1 - i) * CONFIG.fall.stagger;
-      tl.set(el, { opacity: 1 }, at);
-      tl.fromTo(el, { y: -drop }, { y: 0, duration: move, ease }, at);
-    });
-    const landed = t2 + (lines.length - 1) * CONFIG.fall.stagger + move;
-    // 5. the action fades in, the header comes back, then the hover pass
-    tl.fromTo(cta, { opacity: 0 }, { opacity: 1, duration: CONFIG.cta, ease: "none" }, landed - 0.1);
-    tl.call(() => document.documentElement.removeAttribute("data-intro"), undefined, landed - 0.1);
-    const items = root.querySelectorAll<HTMLElement>(".kt-item");
-    const demoAt = landed + CONFIG.demo.after;
-    items.forEach((item, i) => {
-      const on = demoAt + i * CONFIG.demo.step;
-      tl.call(() => item.classList.add("is-hot"), undefined, on);
-      tl.call(() => item.classList.remove("is-hot"), undefined, on + CONFIG.demo.hold);
-    });
-    tl.play(0);
-    ((window as any).__ktSeq ||= []).push(tl);
-  };
-
-  document.querySelectorAll<HTMLElement>("[data-kt-seq]").forEach((root) => {
-    if (root.hasAttribute("data-kt-ready")) return;
-    root.setAttribute("data-kt-ready", "");
-    if (reduce) { settle(root); return; }
-    document.fonts.ready.then(() => {
-      try { play(root); } catch (e) { settle(root); console.error(e); }
-    });
-  });
+  import { autoplay } from "./sequence";
+  autoplay();
 </script>
